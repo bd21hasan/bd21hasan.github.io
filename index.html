@@ -310,6 +310,8 @@
     color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); white-space: nowrap;
   }
   .ff-option h3 { margin: 4px 0 0; font-size: clamp(18px, 2.2vw, 23px); font-weight: 800; line-height: 1.28; position: relative; z-index: 1; overflow-wrap: anywhere; }
+  .ff-option .opt-img { width: 100%; height: auto; aspect-ratio: 16/7; object-fit: cover; border-radius: 14px; display: block; position: relative; z-index: 1; }
+  @media (max-width: 640px) { .ff-option .opt-img { aspect-ratio: 16/9; } }
   .ff-option .opt-sub { margin: 0; color: #c6c9ea; font-size: 14.5px; line-height: 1.55; position: relative; z-index: 1; }
   .ff-option .opt-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-top: auto; padding-top: 8px; position: relative; z-index: 1; }
   .ff-option .opt-from { color: #b9bde0; font-size: 13.5px; font-weight: 600; }
@@ -3594,6 +3596,13 @@
       <div class="admin-toolbar">
         <p class="admin-count" id="adminPkgCount" style="margin:0;flex:1 1 200px"></p>
         <button class="admin-refresh" id="adminPkgRefreshBtn" type="button">↻ রিফ্রেশ</button>
+      </div>
+      <div class="admin-card" style="margin:12px 0;padding:14px">
+        <h3>🖼️ অপশন কার্ডের ছবি</h3>
+        <p>ছবির link বসিয়ে Save করুন। ছবি device অনুযায়ী auto resize হবে। খালি রাখলে default ছবি দেখাবে।</p>
+        <div id="adminOptionImages"></div>
+        <button type="button" class="admin-refresh" id="adminOptionImagesSave">💾 ছবি Save করুন</button>
+        <p class="admin-msg" id="adminOptionImagesMsg" role="status" aria-live="polite"></p>
       </div>
       <div id="adminPackagesContent"></div>
     </div>
@@ -8264,7 +8273,67 @@
       from: from ? from.textContent : ''
     };
   });
+
+  var OPTION_IMAGES_DEFAULT = { levelup:'img/hero.jpg', like:'img/giftcard.jpg', diamond:'img/diamonds.jpg', membership:'img/hero.jpg', airdrop:'img/giftcard.jpg', checker:'img/diamonds.jpg', playercard:'img/hero.jpg' };
+  var optionImages = {};
+  function optionImageFor(gid, name) {
+    if (optionImages[gid]) return optionImages[gid];
+    if (OPTION_IMAGES_DEFAULT[gid]) return OPTION_IMAGES_DEFAULT[gid];
+    var n = String(name || gid || '').toLowerCase();
+    if (n.indexOf('aura') >= 0) return 'img/giftcard.jpg';
+    if (n.indexOf('diamond') >= 0) return 'img/diamonds.jpg';
+    if (n.indexOf('member') >= 0) return 'img/hero.jpg';
+    return 'img/diamonds.jpg';
+  }
+  function paintOptionImage(card, gid, name) {
+    var sub = card.querySelector('.opt-sub');
+    if (sub) sub.hidden = true;
+    var img = card.querySelector('.opt-img');
+    if (!img) {
+      img = document.createElement('img');
+      img.className = 'opt-img'; img.loading = 'lazy'; img.decoding = 'async'; img.alt = '';
+      var h = card.querySelector('h3');
+      if (h && h.nextSibling) card.insertBefore(img, h.nextSibling); else card.appendChild(img);
+    }
+    var src = optionImageFor(gid, name);
+    if (img.getAttribute('src') !== src) img.src = src;
+  }
+  function loadOptionImages() {
+    return fetch(SB_URL + '/rest/v1/site_settings?select=value&key=eq.option_images', { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY } })
+      .then(function(r){ return r.json(); }).then(function(rows){
+        if (rows && rows[0] && rows[0].value) { optionImages = rows[0].value; updateHomeOptions(); }
+      }).catch(function(){});
+  }
+
+  function renderAdminOptionImages() {
+    var box = document.getElementById('adminOptionImages'); if (!box || box.children.length) return;
+    var groups = [['levelup','Level Up Pass'],['like','Like Top Up'],['diamond','Diamond UID Only'],['membership','Membership'],['airdrop','Airdrop'],['checker','FF ID Checker'],['playercard','Player Card Maker']];
+    try { (liveCustomGroups || []).forEach(function(g){ groups.push([g.id, cleanOptLabel(g.name)]); }); } catch(e) {}
+    groups.forEach(function(pair){
+      var row = el('div','admin-row');
+      var lab = el('label','',pair[1]+' ছবির link');
+      var inp = document.createElement('input');
+      inp.type='url'; inp.placeholder='https://.../picture.jpg'; inp.value = optionImages[pair[0]] || '';
+      inp.setAttribute('data-option-image', pair[0]); inp.style.width='100%';
+      row.appendChild(lab); row.appendChild(inp); box.appendChild(row);
+    });
+    var btn = document.getElementById('adminOptionImagesSave');
+    if (btn && !btn.dataset.wired) { btn.dataset.wired='1'; btn.addEventListener('click', function(){
+      var val = {};
+      box.querySelectorAll('[data-option-image]').forEach(function(inp){ var v=inp.value.trim(); if(v) val[inp.getAttribute('data-option-image')]=v; });
+      sbRestAuthed('/rest/v1/site_settings?on_conflict=key', { method:'POST', headers:{'Prefer':'resolution=merge-duplicates'}, body: JSON.stringify({key:'option_images', value:val}) })
+        .then(function(r){
+          var m=document.getElementById('adminOptionImagesMsg');
+          if (r.status===200||r.status===201||r.status===204){ optionImages=val; updateHomeOptions(); if(m)m.textContent='✅ ছবি save হয়েছে'; }
+          else if(m) m.textContent='❌ Save হয়নি — SQL টা চালানো হয়েছে কিনা দেখুন';
+        });
+    }); }
+  }
   function updateHomeOptions() {
+    try { renderAdminOptionImages(); } catch(e) {}
+    document.querySelectorAll('#sec-ffbd .ff-option').forEach(function(card){
+      paintOptionImage(card, card.getAttribute('data-ff-group'), card.querySelector('h3') ? card.querySelector('h3').textContent : '');
+    });
     var byGroup = {};
     ffGroups().forEach(function (g) { byGroup[g.id] = g; });
     /* Admin-created option cards are rebuilt from live packages each time. */
@@ -8316,8 +8385,7 @@
         top.appendChild(el('span', 'opt-icon', g.icon));
         card.appendChild(top);
         card.appendChild(el('h3', '', cleanOptLabel(g.name)));
-        card.appendChild(el('p', 'opt-sub', (g.sub || (cleanOptLabel(g.name) + ' প্যাকেজ — পছন্দেরটি বেছে অর্ডার করুন')) +
-          (g.purchaseType === 'idpass' ? ' • 🔐 ID + Password দিয়ে অর্ডার' : ' • UID দিয়ে অর্ডার')));
+        paintOptionImage(card, g.id, g.name);
         var foot = el('span', 'opt-foot');
         var fromSpan = el('span', 'opt-from');
         fromSpan.appendChild(document.createTextNode('From '));
