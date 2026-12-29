@@ -2884,7 +2884,7 @@
           </div>
         </div>
         <div class="slide">
-          <img loading="lazy" decoding="async" data-art="diamonds" src="img/diamonds.jpg" alt="Treasure chest full of blue diamonds with a golden membership card">
+          <img loading="lazy" decoding="async" data-art="diamonds" src="img/membership.jpg" alt="UID Membership">
           <div class="slide-shade"></div>
           <div class="slide-text">
             <p class="slide-kicker">Weekly &amp; Monthly Membership</p>
@@ -5283,7 +5283,9 @@
     box.textContent = '';
 
     var head = el('div', 'pv-head');
-    var imgWrap = el('div', 'pv-img', '', artImg(p, p.name));
+    var pvImg = artImg(p, p.name);
+    try { pvImg.src = optionImageFor(group.id, group.title || group.productName); pvImg.style.filter=''; } catch(e) {}
+    var imgWrap = el('div', 'pv-img', '', pvImg);
     imgWrap.appendChild(el('span', 'badge', badgeText(p)));
     if (!p.stock) imgWrap.appendChild(el('span', 'stock-out', 'Out of Stock'));
     head.appendChild(imgWrap);
