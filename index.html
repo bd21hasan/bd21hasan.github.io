@@ -12663,15 +12663,9 @@
   }
   function paintProfileBalance() {
     document.getElementById('profileBalance').textContent = taka(walletBalance);
-    var added = 0, spent = 0;
-    profileHistoryRows.forEach(function (o) {
-      if (o.status !== 'completed') return;
-      if (isWalletAddOrder(o)) added += Number(o.amount_taka) || 0;
-      else spent += Number(o.amount_taka) || 0;
-    });
-    document.getElementById('profileBalanceSub').textContent =
-      'মোট Add করা (সম্পন্ন): ' + taka(added) + ' • মোট অর্ডার (সম্পন্ন): ' + taka(spent) +
-      ' — Wallet ব্যালান্স দিয়ে অর্ডার করলে TrxID লাগে না।';
+    var sub = document.getElementById('profileBalanceSub');
+    sub.textContent = '';
+    sub.hidden = true;
   }
   function renderProfileHistory() {
     var box = document.getElementById('profileHistory');
@@ -13076,7 +13070,16 @@
     var wm = document.getElementById('walletMobile');
     if (wm && profile && profile.mobile && !wm.value) wm.value = profile.mobile;
   }
+  function walletCacheKey() { var u = currentUser(); return u ? 'bd21_wallet_' + u.id : ''; }
+  function paintCachedWallet() {
+    try {
+      var k = walletCacheKey(); if (!k) return;
+      var v = Number(localStorage.getItem(k));
+      if (isFinite(v) && v >= 0) { walletBalance = v; paintWallet(); paintProfileBalance(); }
+    } catch (e) {}
+  }
   function refreshWalletUI() {
+    paintCachedWallet();
     paintWallet();
     if (!currentUser() || walletFetching) return Promise.resolve(walletBalance);
     walletFetching = true;
@@ -13087,6 +13090,7 @@
           var w = computeWallet(r.data);
           walletBalance = w.balance;
           walletPendingAdd = w.pending;
+          try { localStorage.setItem(walletCacheKey(), String(w.balance)); } catch (e) {}
         }
         /* On a failed fetch the last server-computed balance stays;
            a browser-stored number is never trusted as money. */
@@ -13099,6 +13103,9 @@
         return walletBalance;
       });
   }
+  setInterval(function () { if (currentUser() && !document.hidden) refreshWalletUI(); }, 15000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && currentUser()) refreshWalletUI(); });
+  window.addEventListener('focus', function () { if (currentUser()) refreshWalletUI(); });
   /* Add Money request submit. Wired to BOTH the button click and the
      form submit (Enter key), with an in-flight guard, so the button
      always responds — including in in-app browsers where a plain form
