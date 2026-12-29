@@ -8487,7 +8487,9 @@
       if (count) count.textContent = bnNum(group.packs.length) + 'টি প্যাকেজ';
       if (sub && def) sub.textContent = def.liveSub +
         (group.purchaseType === 'idpass' ? ' • 🔐 ID + Password দিয়ে অর্ডার' : '');
-      if (from && prices.length) from.textContent = taka(Math.min.apply(null, prices));
+      if (from && prices.length) { var mn=Math.min.apply(null,prices), mx=Math.max.apply(null,prices);
+        from.textContent = mn===mx ? taka(mn) : taka(mn)+' - '+taka(mx);
+        if (from.parentNode && from.parentNode.firstChild && from.parentNode.firstChild.nodeType===3) from.parentNode.firstChild.textContent=''; }
     });
     /* Homepage cards for Admin-created (new) options, placed before
        FF ID Checker / Player Card Maker. */
@@ -8513,8 +8515,7 @@
         paintOptionImage(card, g.id, g.name);
         var foot = el('span', 'opt-foot');
         var fromSpan = el('span', 'opt-from');
-        fromSpan.appendChild(document.createTextNode('From '));
-        fromSpan.appendChild(el('strong', '', prices.length ? taka(Math.min.apply(null, prices)) : ''));
+        fromSpan.appendChild(el('strong', '', prices.length ? (Math.min.apply(null,prices)===Math.max.apply(null,prices) ? taka(Math.min.apply(null,prices)) : taka(Math.min.apply(null,prices))+' - '+taka(Math.max.apply(null,prices))) : ''));
         foot.appendChild(fromSpan);
         foot.appendChild(el("span", "opt-go", "View Packages →"));
         card.appendChild(foot);
