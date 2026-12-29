@@ -485,6 +485,10 @@
     .why-card:hover { transform: none; }
   }
 
+
+  .app-download{display:block;background:linear-gradient(180deg,#173a42,#102a33);border:1.5px solid rgba(255,180,0,.55);border-radius:28px;padding:22px}
+  .app-download-btn{display:flex;width:100%;min-height:74px;border-radius:24px;background:linear-gradient(180deg,#e8a91c,#d18f0a);color:#201500;font-size:clamp(22px,4vw,34px);font-weight:900;align-items:center;justify-content:center}
+  .app-download-note{color:#e8f2f4;font-size:clamp(16px,2.6vw,22px);line-height:1.55;margin:18px 4px 2px}
   /* ---------- App download (small, last homepage section, above footer) ---------- */
   .app-download {
     position: relative; overflow: hidden; margin-top: 24px;
@@ -912,6 +916,25 @@
   .pc-msg.is-ok { color: #0d7a43; font-weight: 700; }
   .pc-msg.is-wait { color: #9a5b00; font-weight: 700; }
   .pc-preview-wrap { margin-top: 24px; container-type: inline-size; }
+
+  .pc-idcard{display:none;background:#fff;color:#111;border-radius:24px;overflow:hidden;max-width:430px;margin:0 auto;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .pc-preview.style-idcard{background:#e9e9ee!important;padding:18px}
+  .pc-preview.style-idcard .pc-top,.pc-preview.style-idcard .pc-main,.pc-preview.style-idcard .pc-stats,.pc-preview.style-idcard .pc-foot{display:none}
+  .pc-preview.style-idcard .pc-idcard{display:block}
+  .idc-head{background:#0a0a0a;color:#fff;text-align:center;padding:14px 10px 18px}
+  .idc-hole{width:110px;height:22px;background:#e9e9ee;border-radius:20px;margin:0 auto 12px}
+  .idc-title{font-size:44px;font-weight:900;letter-spacing:2px;line-height:1}
+  .idc-sub{letter-spacing:8px;font-size:13px;margin:6px 0}
+  .idc-card{font-size:26px;font-weight:800;letter-spacing:4px}
+  .idc-body{padding:18px}
+  .idc-top{display:flex;gap:16px}
+  .idc-pic{flex:0 0 38%;aspect-ratio:3/4;border:2px solid #111;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;background:#ddd;cursor:pointer}
+  .idc-pic img{width:100%;height:100%;object-fit:cover}
+  .idc-fields{flex:1}.idc-fields p{border-bottom:1px solid #999;padding:6px 0;margin:0;font-size:14px}
+  .idc-rows{margin-top:14px}.idc-rows p{display:flex;justify-content:space-between;border-bottom:1px solid #999;padding:8px 2px;margin:0}
+  .idc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px}
+  .idc-logo{display:flex;gap:8px;align-items:center;font-weight:800;font-size:13px}.idc-logo img{width:46px;height:46px;border-radius:10px;object-fit:cover}
+  .idc-barcode{text-align:center}.idc-bars{height:44px;width:170px;background:repeating-linear-gradient(90deg,#111 0 3px,#fff 3px 6px,#111 6px 7px,#fff 7px 11px)}
   .pc-preview {
     --pc-accent: #ffb400;
     position: relative; overflow: hidden; aspect-ratio: 1200 / 630; border-radius: 20px;
@@ -2903,13 +2926,13 @@
           <span class="opt-top"><span class="opt-icon" aria-hidden="true">⭐</span><span class="opt-count">৭টি প্যাকেজ</span></span>
           <h3>Level Up Pass</h3>
           <p class="opt-sub">Level 6 থেকে Level 30 পর্যন্ত পাস — UID দিলেই সরাসরি অ্যাকাউন্টে ডেলিভারি, পাসওয়ার্ড লাগবে না।</p>
-          <span class="opt-foot"><span class="opt-from">From <strong>৳45</strong></span><span class="opt-go">প্যাকেজ দেখুন →</span></span>
+          <span class="opt-foot"><span class="opt-from">From <strong>৳45</strong></span><span class="opt-go">View Packages →</span></span>
         </button>
         <button class="ff-option wide" type="button" data-open-product="241" data-ff-group="like" aria-label="Like Top Up (BD Server) — প্যাকেজ দেখুন ও অর্ডার করুন">
           <span class="opt-top"><span class="opt-icon" aria-hidden="true">❤️</span><span class="opt-count">৬টি প্যাকেজ</span></span>
           <h3>Like Top Up</h3>
           <p class="opt-sub">BD Server-এ প্রোফাইল Like বাড়ান — 100 Like থেকে 6000 Like পর্যন্ত, শুধু UID দিলেই হবে।</p>
-          <span class="opt-foot"><span class="opt-from">From <strong>৳15</strong></span><span class="opt-go">প্যাকেজ দেখুন →</span></span>
+          <span class="opt-foot"><span class="opt-from">From <strong>৳15</strong></span><span class="opt-go">View Packages →</span></span>
         </button>
         <button class="ff-option wide tool-option" type="button" data-open-checker data-ff-group="checker" aria-label="FF ID Checker — UID দিয়ে প্লেয়ারের তথ্য চেক করুন">
           <span class="opt-top">
@@ -3090,13 +3113,8 @@
     </section>
 
     <section class="block app-download" aria-labelledby="appDownloadTitle">
-      <img loading="lazy" decoding="async" class="app-download-logo" src="img/logo.jpg" alt="BD21 Hasan logo" width="52" height="52" />
-      <div class="app-download-text">
-        <h2 id="appDownloadTitle">BD21 Hasan Shop অ্যাপ ডাউনলোড করুন</h2>
-        <p>২ ধরনের অ্যাপ আছে — PWA আর WebView। কোনটা কার জন্য ভালো, ডাউনলোড পেজে বিস্তারিত দেখে পছন্দেরটা নিন।</p>
-        <span class="app-download-pills"><span class="app-download-size"><i aria-hidden="true"></i>PWA</span><span class="app-download-size webview"><i aria-hidden="true"></i>WebView</span></span>
-      </div>
-      <button class="app-download-btn" type="button" data-open-app-download>📱 ডাউনলোড অপশন দেখুন</button>
+      <button class="app-download-btn" type="button" data-open-app-download id="appDownloadTitle">📱 অ্যাপ ডাউনলোড করো</button>
+      <p class="app-download-note">BD21 Hasan Shop অ্যাপ মোবাইলে ইনস্টল করে সহজে অর্ডার করুন — একই দোকান, একই দাম, দ্রুত অর্ডার।</p>
     </section>
 
   </main>
@@ -3366,8 +3384,17 @@
         <button type="button" class="pc-style-btn" data-pc-style="classic" aria-pressed="true">Classic</button>
         <button type="button" class="pc-style-btn" data-pc-style="centered" aria-pressed="false">Centered</button>
         <button type="button" class="pc-style-btn" data-pc-style="banner" aria-pressed="false">Banner</button>
+        <button type="button" class="pc-style-btn" data-pc-style="idcard" aria-pressed="false">🪪 ID Card</button>
       </div>
 
+      <div id="pcIdFields" hidden style="display:grid;gap:10px;margin:12px 0">
+        <label>Nickname FF <input id="pcNickname" type="text" maxlength="30" placeholder="Nickname" style="width:100%"></label>
+        <label>Favorite Character <input id="pcCharacter" type="text" maxlength="30" placeholder="Character Name" style="width:100%"></label>
+        <label>Match Type <select id="pcMatchType" style="width:100%"><option>Battle Royale</option><option>Clash Squad</option><option>Ranked</option></select></label>
+        <label>Join Date <input id="pcJoinDate" type="date" style="width:100%"></label>
+        <button type="button" class="pc-style-btn" id="pcPicUploadBtn">📷 ছবি Upload করুন (Pic)</button>
+        <input type="file" id="pcPicInput" accept="image/*" hidden>
+      </div>
       <div class="pc-step-head">
         <span class="pc-step-num" aria-hidden="true">4</span>
         <div><strong>Preview — আপনার কার্ড</strong><span class="pc-step-sub">কার্ড তৈরি হলে নিচ থেকে PNG ডাউনলোড বা শেয়ার করুন।</span></div>
@@ -3393,6 +3420,33 @@
             <div class="pc-stat"><b id="pcStatBr">—</b><span>BR Rank</span></div>
             <div class="pc-stat"><b id="pcStatCs">—</b><span>CS Rank</span></div>
             <div class="pc-stat"><b id="pcStatGuild">—</b><span>Guild</span></div>
+          </div>
+          
+          <div class="pc-idcard" id="pcIdCard">
+            <div class="idc-head"><div class="idc-hole"></div><div class="idc-title">FREE FIRE</div><div class="idc-sub">BATTLEGROUNDS</div><div class="idc-card">— ID CARD —</div></div>
+            <div class="idc-body">
+              <div class="idc-top">
+                <div class="idc-pic" id="pcIdPic"><span>📷<br>Pic Upload</span></div>
+                <div class="idc-fields">
+                  <p><b>NAME:</b><br><span id="idcName">Player Name</span></p>
+                  <p><b>NICKNAME FF:</b><br><span id="idcNickname">Nickname</span></p>
+                  <p><b>FAVORITE CHARACTER:</b><br><span id="idcCharacter">Character Name</span></p>
+                  <p><b>MATCH TYPE:</b><br><span id="idcMatch">Battle Royale</span></p>
+                </div>
+              </div>
+              <div class="idc-rows">
+                <p><span>UID</span><b id="idcUid">1234567890</b></p>
+                <p><span>GUILD</span><b id="idcGuild">Guild Name</b></p>
+                <p><span>REGION</span><b id="idcRegion">BD</b></p>
+                <p><span>LEVEL</span><b id="idcLevel">Lv. —</b></p>
+                <p><span>RANK</span><b id="idcRank">—</b></p>
+                <p><span>JOIN DATE</span><b id="idcJoin">—</b></p>
+              </div>
+              <div class="idc-foot">
+                <div class="idc-logo"><img src="img/logo.jpg" alt="BD21 Hasan logo"><span>BD21 HASAN<br>SHOP</span></div>
+                <div class="idc-barcode"><div class="idc-bars"></div><small>bd21hasan.github.io</small></div>
+              </div>
+            </div>
           </div>
           <div class="pc-foot"><span>BD21 Hasan Shop</span><span>Free Fire Player Card</span></div>
         </div>
@@ -6053,7 +6107,7 @@
   var pcDownloadBtn = document.getElementById('pcDownloadBtn');
   var pcShareBtn = document.getElementById('pcShareBtn');
   var pcUploadInput = document.getElementById('pcUploadInput');
-  var pcPlayer = null, pcBg = 'squad', pcStyle = 'classic', pcUploadDataUrl = '';
+  var pcPlayer = null, pcBg = 'squad', pcStyle = 'classic', pcUploadDataUrl = '', pcPicDataUrl = '';
   var PC_BGS = {
     squad:   { accent: '#ffb400', stops: ['#2b1055', '#5b21b6', '#7c2d12'] },
     violet:  { accent: '#e9d5ff', stops: ['#2e1065', '#6d28d9', '#a855f7'] },
@@ -6088,6 +6142,9 @@
     document.querySelectorAll('#pcStyleRow .pc-style-btn').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-pc-style') === pcStyle ? 'true' : 'false');
     });
+    var idf = document.getElementById('pcIdFields');
+    if (idf) idf.hidden = pcStyle !== 'idcard';
+    pcSyncIdCard();
   }
   document.querySelectorAll('#pcBgGrid .pc-bg-btn').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -6191,7 +6248,37 @@
       'Player card preview — ' + d.name + ', UID ' + d.uid + ', Level ' + d.level);
     pcDownloadBtn.disabled = false;
     pcShareBtn.disabled = false;
+    pcSyncIdCard();
   }
+
+  function pcSyncIdCard() {
+    var d = pcPlayer || {};
+    function set(id, v) { var e=document.getElementById(id); if(e) e.textContent=v; }
+    set('idcName', d.name || 'Player Name');
+    set('idcNickname', (document.getElementById('pcNickname')||{}).value || d.name || 'Nickname');
+    set('idcCharacter', (document.getElementById('pcCharacter')||{}).value || 'Character Name');
+    set('idcMatch', (document.getElementById('pcMatchType')||{}).value || 'Battle Royale');
+    set('idcUid', d.uid || '1234567890');
+    set('idcGuild', d.guild || 'Guild Name');
+    set('idcRegion', d.region || 'BD');
+    set('idcLevel', 'Lv. ' + (d.level || '—'));
+    set('idcRank', d.br || '—');
+    var jd=(document.getElementById('pcJoinDate')||{}).value;
+    set('idcJoin', jd ? jd.split('-').reverse().join('-') : '—');
+  }
+  ['pcNickname','pcCharacter','pcMatchType','pcJoinDate'].forEach(function(id){
+    var e=document.getElementById(id); if(e){ e.addEventListener('input', pcSyncIdCard); e.addEventListener('change', pcSyncIdCard); }
+  });
+  var pcPicInput=document.getElementById('pcPicInput');
+  function pcOpenPic(){ if(pcPicInput) pcPicInput.click(); }
+  var pcPicBtn=document.getElementById('pcPicUploadBtn'); if(pcPicBtn) pcPicBtn.addEventListener('click', pcOpenPic);
+  var pcIdPic=document.getElementById('pcIdPic'); if(pcIdPic) pcIdPic.addEventListener('click', pcOpenPic);
+  if(pcPicInput) pcPicInput.addEventListener('change', function(){
+    var f=pcPicInput.files&&pcPicInput.files[0]; pcPicInput.value=''; if(!f) return;
+    var r=new FileReader(); r.onload=function(){ pcPicDataUrl=String(r.result||'');
+      var box=document.getElementById('pcIdPic'); if(box){ box.textContent=''; var im=document.createElement('img'); im.src=pcPicDataUrl; im.alt='Player pic'; box.appendChild(im); }
+      pcSay('✅ আপনার ছবি ID Card-এ বসেছে।','ok'); }; r.readAsDataURL(f);
+  });
   pcForm.addEventListener('submit', function (e) {
     e.preventDefault();
     var uid = cleanUid(pcUidInput.value).replace(/\D/g, '');
@@ -6252,7 +6339,40 @@
     }
     return out;
   }
+
+  function pcDrawIdCard() {
+    var d = pcPlayer || {};
+    return Promise.all([pcLoadImg(pcPicDataUrl), pcLoadImg(pcLogoSrc())]).then(function(imgs){
+      var pic=imgs[0], logo=imgs[1];
+      var W=800,H=1250,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+      var ctx=canvas.getContext('2d');
+      ctx.fillStyle='#e9e9ee';ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#fff';pcRoundRect(ctx,25,25,W-50,H-50,36);ctx.fill();
+      ctx.fillStyle='#0a0a0a';pcRoundRect(ctx,25,25,W-50,300,36);ctx.fill();ctx.fillRect(25,250,W-50,75);
+      ctx.fillStyle='#e9e9ee';pcRoundRect(ctx,W/2-90,55,180,36,18);ctx.fill();
+      ctx.fillStyle='#fff';ctx.textAlign='center';
+      ctx.font='900 82px Arial';ctx.fillText('FREE FIRE',W/2,185);
+      ctx.font='400 26px Arial';ctx.fillText('B A T T L E G R O U N D S',W/2,228);
+      ctx.font='800 46px Arial';ctx.fillText('— ID CARD —',W/2,292);
+      ctx.textAlign='left';ctx.fillStyle='#111';
+      if(pic){ctx.save();pcRoundRect(ctx,55,355,270,360,22);ctx.clip();ctx.drawImage(pic,55,355,270,360);ctx.restore();}
+      else{ctx.strokeStyle='#111';ctx.lineWidth=3;pcRoundRect(ctx,55,355,270,360,22);ctx.stroke();ctx.font='700 30px Arial';ctx.textAlign='center';ctx.fillText('PIC',190,540);ctx.textAlign='left';}
+      function field(label,val,y){ctx.font='800 25px Arial';ctx.fillStyle='#111';ctx.fillText(label,355,y);ctx.font='400 27px Arial';ctx.fillText(pcFitText(ctx,String(val||'—'),'400',27,390,16),355,y+38);ctx.strokeStyle='#999';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(355,y+55);ctx.lineTo(745,y+55);ctx.stroke();}
+      field('NAME:',d.name,390);
+      field('NICKNAME FF:',(document.getElementById('pcNickname')||{}).value||d.name,485);
+      field('FAVORITE CHARACTER:',(document.getElementById('pcCharacter')||{}).value||'—',580);
+      field('MATCH TYPE:',(document.getElementById('pcMatchType')||{}).value||'Battle Royale',675);
+      var rows=[['UID',d.uid],['GUILD',d.guild],['REGION',d.region],['LEVEL','Lv. '+(d.level||'—')],['RANK',d.br],['JOIN DATE',((document.getElementById('pcJoinDate')||{}).value||'—').split('-').reverse().join('-')]];
+      rows.forEach(function(r,i){var y=770+i*58;ctx.font='800 27px Arial';ctx.fillText(r[0],70,y);ctx.font='400 27px Arial';ctx.fillText(pcFitText(ctx,String(r[1]||'—'),'400',27,400,16),330,y);ctx.strokeStyle='#999';ctx.beginPath();ctx.moveTo(55,y+16);ctx.lineTo(745,y+16);ctx.stroke();});
+      if(logo){ctx.save();pcRoundRect(ctx,55,1135,78,78,14);ctx.clip();ctx.drawImage(logo,55,1135,78,78);ctx.restore();}
+      ctx.font='800 25px Arial';ctx.fillText('BD21 HASAN',145,1170);ctx.fillText('SHOP',145,1202);
+      var x=470;ctx.fillStyle='#111';for(var i=0;i<70;i++){var w=(i*7)%4+1;ctx.fillRect(x,1135,w,62);x+=w+3;}
+      ctx.font='400 21px Arial';ctx.textAlign='center';ctx.fillText('bd21hasan.github.io',605,1225);
+      return canvas;
+    });
+  }
   function pcDrawCard() {
+    if (pcStyle === 'idcard') return pcDrawIdCard();
     var d = pcPlayer;
     var bgSrc = pcBg === 'squad' ? pcHeroSrc()
       : (pcBg === 'upload' && pcUploadDataUrl) ? pcUploadDataUrl : '';
@@ -8396,7 +8516,7 @@
         fromSpan.appendChild(document.createTextNode('From '));
         fromSpan.appendChild(el('strong', '', prices.length ? taka(Math.min.apply(null, prices)) : ''));
         foot.appendChild(fromSpan);
-        foot.appendChild(el('span', 'opt-go', 'দেখুন →'));
+        foot.appendChild(el("span", "opt-go", "View Packages →"));
         card.appendChild(foot);
         card.addEventListener('click', function () { openProduct(75, g.id); });
         if (checkerCard) optionsBox.insertBefore(card, checkerCard);
