@@ -8404,6 +8404,11 @@
     if (optionImages[gid]) return optionImages[gid];
     if (OPTION_IMAGES_DEFAULT[gid]) return OPTION_IMAGES_DEFAULT[gid];
     var n = String(name || gid || '').toLowerCase();
+    if (n.indexOf('airdrop') >= 0) return 'img/airdrop.jpg';
+    if (n.indexOf('level up') >= 0) return 'img/levelup.jpg';
+    if (n.indexOf('like') >= 0) return 'img/giftcard.jpg';
+    if (n.indexOf('checker') >= 0) return 'img/checker.jpg';
+    if (n.indexOf('player card') >= 0) return 'img/playercard.jpg';
     if (n.indexOf('efootball') >= 0 || n.indexOf('e football') >= 0) return 'img/efootball.jpg';
     if (n.indexOf('aura') >= 0) return 'img/giftcard.jpg';
     if (n.indexOf('diamond') >= 0) return 'img/diamonds.jpg';

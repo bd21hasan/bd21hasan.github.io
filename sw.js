@@ -1,5 +1,5 @@
-/* BD21 Hasan Shop service worker Version 11.5: network-first page, cache-first images/fonts. */
-var CACHE='bd21hasan-v11.5';
+/* BD21 Hasan Shop service worker Version 12.6: network-first page, cache-first images/fonts. */
+var CACHE='bd21hasan-v12.6';
 self.addEventListener('install',function(e){self.skipWaiting();});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(keys){return Promise.all(keys.map(function(k){return k===CACHE?null:caches.delete(k);}));}).then(function(){return clients.claim();}));});
 self.addEventListener('fetch',function(e){
