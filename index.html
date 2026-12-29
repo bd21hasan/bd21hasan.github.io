@@ -11656,20 +11656,6 @@
     menuItem('🏠', mt('হোম', 'Home'), 'BD21 Hasan Shop', function () { goHome('home'); });
     /* কেনাকাটা (Shop) section removed from the customer menu at the
        owner's request — shop options stay on the homepage cards. */
-    menuHead(mt('🧰 ফ্রি টুলস', '🧰 Free Tools'));
-    menuItem('🔍', 'FF ID Checker', mt('UID দিয়ে প্লেয়ারের তথ্য চেক করুন', 'Check player info by UID'), openChecker);
-    menuItem('🪪', 'Player Card Maker', mt('UID দিয়ে প্লেয়ার কার্ড বানান', 'Make a player card by UID'), openPlayerCard);
-    if (offersSectionEnabled) {
-      menuHead(mt('🎁 অফার ও আয়', '🎁 Offers & Earn'));
-      if (couponOptionEnabled) {
-        menuItem('🎟️', mt('অফার ও কুপন কোড', 'Offers & Coupon Code'), mt('ছাড়ের কুপন কপি করুন', 'Copy a discount coupon'), function () { goHome('couponCard'); });
-      }
-      var spinCardEl = document.getElementById('spinCard');
-      if (!spinCardEl || !spinCardEl.hidden) {
-        menuItem('🎡', 'Spin & Win', mt('প্রতিদিন Spin করে ডিসকাউন্ট জিতুন', 'Spin daily to win a discount'), function () { goHome('spinCard'); });
-      }
-      menuItem('👥', 'Refer & Earn', mt('বন্ধুকে invite করে বোনাস পান', 'Invite friends, earn bonus'), function () { goHome('referCard'); });
-    }
     menuHead(mt('👤 আমার অ্যাকাউন্ট', '👤 My Account'));
     /* Logged in, আমার অর্ডার sits in the account row at the very top
        of the menu; this entry stays only for logged-out visitors. */
@@ -11682,6 +11668,20 @@
     menuItem('🚚', mt('অর্ডার ট্র্যাকিং', 'Order Tracking'), mt('অর্ডার নম্বর দিয়ে স্ট্যাটাস দেখুন', 'Check status by order number'), function () { goHome('trackCard'); });
     menuItem('⭐', mt('কাস্টমার রিভিউ', 'Customer Reviews'), '', function () { goHome('sec-reviews'); });
     menuItem('❓', 'FAQ', mt('সাধারণ প্রশ্নের উত্তর', 'Common questions answered'), function () { goHome('sec-faq'); });
+    if (offersSectionEnabled) {
+      menuHead(mt('🎁 অফার ও আয়', '🎁 Offers & Earn'));
+      if (couponOptionEnabled) {
+        menuItem('🎟️', mt('অফার ও কুপন কোড', 'Offers & Coupon Code'), mt('ছাড়ের কুপন কপি করুন', 'Copy a discount coupon'), function () { goHome('couponCard'); });
+      }
+      var spinCardEl = document.getElementById('spinCard');
+      if (!spinCardEl || !spinCardEl.hidden) {
+        menuItem('🎡', 'Spin & Win', mt('প্রতিদিন Spin করে ডিসকাউন্ট জিতুন', 'Spin daily to win a discount'), function () { goHome('spinCard'); });
+      }
+      menuItem('👥', 'Refer & Earn', mt('বন্ধুকে invite করে বোনাস পান', 'Invite friends, earn bonus'), function () { goHome('referCard'); });
+    }
+    menuHead(mt('🧰 ফ্রি টুলস', '🧰 Free Tools'));
+    menuItem('🔍', 'FF ID Checker', mt('UID দিয়ে প্লেয়ারের তথ্য চেক করুন', 'Check player info by UID'), openChecker);
+    menuItem('🪪', 'Player Card Maker', mt('UID দিয়ে প্লেয়ার কার্ড বানান', 'Make a player card by UID'), openPlayerCard);
     /* Admin + লগআউট live in the account row at the very top of the
        menu (with the name and 💰 balance), so they are not repeated
        here. সাপোর্ট ও তথ্য section stays removed at the owner's
