@@ -3440,6 +3440,8 @@
                 <p><span>REGION</span><b id="idcRegion">BD</b></p>
                 <p><span>LEVEL</span><b id="idcLevel">Lv. —</b></p>
                 <p><span>RANK</span><b id="idcRank">—</b></p>
+                <p><span>LIKES</span><b id="idcLikes">—</b></p>
+                <p><span>CS RANK</span><b id="idcCs">—</b></p>
                 <p><span>JOIN DATE</span><b id="idcJoin">—</b></p>
               </div>
               <div class="idc-foot">
@@ -6228,7 +6230,9 @@
       likes: pcFmtNum(p.likes),
       br: first('battle_royale.tier', 'br_rank', 'battle_royale.current_rank', 'rank') || '—',
       cs: first('clash_squad.tier', 'cs_rank', 'clash_squad.current_rank') || '—',
-      guild: guild || 'No Guild'
+      guild: guild || 'No Guild',
+      character: first('character.name','character','pet.name','equipped_character','avatar') || '',
+      joinDate: first('created_at','create_time','created','join_date','account_created','basic_info.create_time','basic_info.created_at') || ''
     };
   }
   function pcRender(p) {
@@ -6256,17 +6260,23 @@
   function pcSyncIdCard() {
     var d = pcPlayer || {};
     function set(id, v) { var e=document.getElementById(id); if(e) e.textContent=v; }
-    set('idcName', d.name || 'Player Name');
-    set('idcNickname', (document.getElementById('pcNickname')||{}).value || d.name || 'Nickname');
-    set('idcCharacter', (document.getElementById('pcCharacter')||{}).value || 'Character Name');
+    set('idcName', (typeof customerName==='function' && customerName()) || 'BD21 Hasan Account Name');
+    set('idcNickname', d.name || (document.getElementById('pcNickname')||{}).value || 'Nickname');
+    set('idcCharacter', (document.getElementById('pcCharacter')||{}).value || d.character || 'Character Name');
     set('idcMatch', (document.getElementById('pcMatchType')||{}).value || 'Battle Royale');
     set('idcUid', d.uid || '1234567890');
     set('idcGuild', d.guild || 'Guild Name');
     set('idcRegion', d.region || 'BD');
     set('idcLevel', 'Lv. ' + (d.level || '—'));
     set('idcRank', d.br || '—');
+    set('idcLikes', d.likes || '—');
+    set('idcCs', d.cs || '—');
     var jd=(document.getElementById('pcJoinDate')||{}).value;
-    set('idcJoin', jd ? jd.split('-').reverse().join('-') : '—');
+    if (jd) set('idcJoin', jd.split('-').reverse().join('-'));
+    else if (d.joinDate) { var dt=new Date(isNaN(Number(d.joinDate))?d.joinDate:Number(d.joinDate)*(String(d.joinDate).length<=10?1000:1)); set('idcJoin', isNaN(dt)?String(d.joinDate):dt.toLocaleDateString('en-GB')); }
+    else set('idcJoin','—');
+    var nick=document.getElementById('pcNickname'); if(nick && !nick.value && d.name) nick.placeholder=d.name;
+    var chr=document.getElementById('pcCharacter'); if(chr && !chr.value && d.character) chr.placeholder=d.character;
   }
   ['pcNickname','pcCharacter','pcMatchType','pcJoinDate'].forEach(function(id){
     var e=document.getElementById(id); if(e){ e.addEventListener('input', pcSyncIdCard); e.addEventListener('change', pcSyncIdCard); }
@@ -6360,12 +6370,12 @@
       if(pic){ctx.save();pcRoundRect(ctx,55,355,270,360,22);ctx.clip();ctx.drawImage(pic,55,355,270,360);ctx.restore();}
       else{ctx.strokeStyle='#111';ctx.lineWidth=3;pcRoundRect(ctx,55,355,270,360,22);ctx.stroke();ctx.font='700 30px Arial';ctx.textAlign='center';ctx.fillText('PIC',190,540);ctx.textAlign='left';}
       function field(label,val,y){ctx.font='800 25px Arial';ctx.fillStyle='#111';ctx.fillText(label,355,y);ctx.font='400 27px Arial';ctx.fillText(pcFitText(ctx,String(val||'—'),'400',27,390,16),355,y+38);ctx.strokeStyle='#999';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(355,y+55);ctx.lineTo(745,y+55);ctx.stroke();}
-      field('NAME:',d.name,390);
-      field('NICKNAME FF:',(document.getElementById('pcNickname')||{}).value||d.name,485);
-      field('FAVORITE CHARACTER:',(document.getElementById('pcCharacter')||{}).value||'—',580);
+      field('NAME:',(typeof customerName==='function' && customerName()) || 'BD21 Hasan Account Name',390);
+      field('NICKNAME FF:',d.name||(document.getElementById('pcNickname')||{}).value,485);
+      field('FAVORITE CHARACTER:',(document.getElementById('pcCharacter')||{}).value||d.character||'—',580);
       field('MATCH TYPE:',(document.getElementById('pcMatchType')||{}).value||'Battle Royale',675);
-      var rows=[['UID',d.uid],['GUILD',d.guild],['REGION',d.region],['LEVEL','Lv. '+(d.level||'—')],['RANK',d.br],['JOIN DATE',((document.getElementById('pcJoinDate')||{}).value||'—').split('-').reverse().join('-')]];
-      rows.forEach(function(r,i){var y=770+i*58;ctx.font='800 27px Arial';ctx.fillText(r[0],70,y);ctx.font='400 27px Arial';ctx.fillText(pcFitText(ctx,String(r[1]||'—'),'400',27,400,16),330,y);ctx.strokeStyle='#999';ctx.beginPath();ctx.moveTo(55,y+16);ctx.lineTo(745,y+16);ctx.stroke();});
+      var rows=[['UID',d.uid],['GUILD',d.guild],['REGION',d.region],['LEVEL','Lv. '+(d.level||'—')],['RANK',d.br],['LIKES',d.likes],['CS RANK',d.cs],['JOIN DATE',((document.getElementById('pcJoinDate')||{}).value||'').split('-').reverse().join('-')||d.joinDate||'—']];
+      rows.forEach(function(r,i){var y=760+i*46;ctx.font='800 27px Arial';ctx.fillText(r[0],70,y);ctx.font='400 27px Arial';ctx.fillText(pcFitText(ctx,String(r[1]||'—'),'400',27,400,16),330,y);ctx.strokeStyle='#999';ctx.beginPath();ctx.moveTo(55,y+16);ctx.lineTo(745,y+16);ctx.stroke();});
       if(logo){ctx.save();pcRoundRect(ctx,55,1135,78,78,14);ctx.clip();ctx.drawImage(logo,55,1135,78,78);ctx.restore();}
       ctx.font='800 25px Arial';ctx.fillText('BD21 HASAN',145,1170);ctx.fillText('SHOP',145,1202);
       var x=470;ctx.fillStyle='#111';for(var i=0;i<70;i++){var w=(i*7)%4+1;ctx.fillRect(x,1135,w,62);x+=w+3;}
