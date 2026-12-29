@@ -2813,7 +2813,7 @@
       <button type="button" data-nav="sec-faq">FAQ</button>
     </nav>
     <div class="header-tools">
-      <button class="tool-btn" id="langToggle" type="button" aria-label="Language / ভাষা বদলান">English</button>
+      <button class="tool-btn" id="langToggle" type="button" aria-label="Language / ভাষা বদলান" hidden>English</button>
       <button class="tool-btn" id="themeToggle" type="button" aria-label="Dark / Light mode">☀️</button>
       <div class="account-area" id="accountArea"></div>
       <div class="menu-wrap" id="menuWrap">
@@ -3468,7 +3468,8 @@
         <div class="profile-balance">
           <div class="pb-label">👛 আমার অ্যাকাউন্ট ব্যালান্স (Wallet)</div>
           <div class="pb-num" id="profileBalance">৳0</div>
-          <div class="pb-sub" id="profileBalanceSub">ব্যালান্স লোড হচ্ছে…</div>
+          <div class="pb-sub" id="profileBalanceSub" hidden></div>
+          <button type="button" class="tool-btn" id="langToggleProfile" style="margin-top:10px">🌐 ভাষা বদলান / English</button>
         </div>
       </div>
       <h2 id="profileEditTitle" style="margin-top:20px">প্রোফাইল এডিট করুন</h2>
@@ -7277,7 +7278,7 @@
        to open আমার প্রোফাইল). Name, 💰 balance, আমার অর্ডার, Admin
        (owner) and লগআউট stay in the top menu. */
     var pic = typeof myAvatar === 'function' ? myAvatar() : '';
-    if (pic) {
+    if (false && pic) {
       var av = el('button', 'header-avatar');
       av.type = 'button';
       av.setAttribute('aria-label', 'আমার প্রোফাইল');
@@ -11545,8 +11546,14 @@
     i18nApplyAll(siteLang);
     var b = document.getElementById('langToggle');
     if (b) b.textContent = siteLang === 'en' ? 'বাংলা' : 'English';
+    var bp = document.getElementById('langToggleProfile');
+    if (bp) bp.textContent = siteLang === 'en' ? '🌐 Change language / বাংলা' : '🌐 ভাষা বদলান / English';
   }
   document.getElementById('langToggle').addEventListener('click', function () {
+    applyLang(siteLang === 'en' ? 'bn' : 'en');
+  });
+  var langProfileBtn = document.getElementById('langToggleProfile');
+  if (langProfileBtn) langProfileBtn.addEventListener('click', function () {
     applyLang(siteLang === 'en' ? 'bn' : 'en');
   });
   applyLang(siteLang);
@@ -13103,7 +13110,7 @@
         return walletBalance;
       });
   }
-  setInterval(function () { if (currentUser() && !document.hidden) refreshWalletUI(); }, 15000);
+  setInterval(function () { if (currentUser() && !document.hidden) refreshWalletUI(); }, 5000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden && currentUser()) refreshWalletUI(); });
   window.addEventListener('focus', function () { if (currentUser()) refreshWalletUI(); });
   /* Add Money request submit. Wired to BOTH the button click and the
