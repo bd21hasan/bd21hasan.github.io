@@ -3388,6 +3388,7 @@
       </div>
 
       <div id="pcIdFields" hidden style="display:grid;gap:10px;margin:12px 0">
+        <label>Name <input id="pcNameField" type="text" maxlength="40" placeholder="Account Name (auto)" style="width:100%"></label>
         <label>Nickname FF <input id="pcNickname" type="text" maxlength="30" placeholder="Nickname" style="width:100%"></label>
         <label>Favorite Character <input id="pcCharacter" type="text" maxlength="30" placeholder="Character Name" style="width:100%"></label>
         <label>Match Type <select id="pcMatchType" style="width:100%"><option>Battle Royale</option><option>Clash Squad</option><option>Ranked</option></select></label>
@@ -6260,7 +6261,7 @@
   function pcSyncIdCard() {
     var d = pcPlayer || {};
     function set(id, v) { var e=document.getElementById(id); if(e) e.textContent=v; }
-    set('idcName', (typeof customerName==='function' && customerName()) || 'BD21 Hasan Account Name');
+    set('idcName', (document.getElementById('pcNameField')||{}).value || (typeof customerName==='function' && customerName()) || d.name || 'Player Name');
     set('idcNickname', d.name || (document.getElementById('pcNickname')||{}).value || 'Nickname');
     set('idcCharacter', (document.getElementById('pcCharacter')||{}).value || d.character || 'Character Name');
     set('idcMatch', (document.getElementById('pcMatchType')||{}).value || 'Battle Royale');
@@ -6275,10 +6276,11 @@
     if (jd) set('idcJoin', jd.split('-').reverse().join('-'));
     else if (d.joinDate) { var dt=new Date(isNaN(Number(d.joinDate))?d.joinDate:Number(d.joinDate)*(String(d.joinDate).length<=10?1000:1)); set('idcJoin', isNaN(dt)?String(d.joinDate):dt.toLocaleDateString('en-GB')); }
     else set('idcJoin','—');
-    var nick=document.getElementById('pcNickname'); if(nick && !nick.value && d.name) nick.placeholder=d.name;
-    var chr=document.getElementById('pcCharacter'); if(chr && !chr.value && d.character) chr.placeholder=d.character;
+    var nm=document.getElementById('pcNameField'); if(nm && !nm.value && typeof customerName==='function' && customerName()) nm.value=customerName();
+    var nick=document.getElementById('pcNickname'); if(nick && d.name) nick.value=d.name;
+    var chr=document.getElementById('pcCharacter'); if(chr && !chr.value && d.character) chr.value=d.character;
   }
-  ['pcNickname','pcCharacter','pcMatchType','pcJoinDate'].forEach(function(id){
+  ['pcNameField','pcNickname','pcCharacter','pcMatchType','pcJoinDate'].forEach(function(id){
     var e=document.getElementById(id); if(e){ e.addEventListener('input', pcSyncIdCard); e.addEventListener('change', pcSyncIdCard); }
   });
   var pcPicInput=document.getElementById('pcPicInput');
@@ -6370,7 +6372,7 @@
       if(pic){ctx.save();pcRoundRect(ctx,55,355,270,360,22);ctx.clip();ctx.drawImage(pic,55,355,270,360);ctx.restore();}
       else{ctx.strokeStyle='#111';ctx.lineWidth=3;pcRoundRect(ctx,55,355,270,360,22);ctx.stroke();ctx.font='700 30px Arial';ctx.textAlign='center';ctx.fillText('PIC',190,540);ctx.textAlign='left';}
       function field(label,val,y){ctx.font='800 25px Arial';ctx.fillStyle='#111';ctx.fillText(label,355,y);ctx.font='400 27px Arial';ctx.fillText(pcFitText(ctx,String(val||'—'),'400',27,390,16),355,y+38);ctx.strokeStyle='#999';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(355,y+55);ctx.lineTo(745,y+55);ctx.stroke();}
-      field('NAME:',(typeof customerName==='function' && customerName()) || 'BD21 Hasan Account Name',390);
+      field('NAME:',(document.getElementById('pcNameField')||{}).value || (typeof customerName==='function' && customerName()) || d.name,390);
       field('NICKNAME FF:',d.name||(document.getElementById('pcNickname')||{}).value,485);
       field('FAVORITE CHARACTER:',(document.getElementById('pcCharacter')||{}).value||d.character||'—',580);
       field('MATCH TYPE:',(document.getElementById('pcMatchType')||{}).value||'Battle Royale',675);
