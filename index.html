@@ -3935,6 +3935,10 @@
       .replace(/\bopt\s*\|[^|]*\|\s*([^|]+?)\s*\|\s*(?:uid|idpass)\b/gi, '$1')
       .replace(/\bopt\s*\|[^|]*\|\s*([^|]+?)\s*(?:\|[^|]*?)?(?=\s+—|\s*$)/gi, '$1')
       .replace(/\s*\[IDPASS\]\s*/gi, ' ')
+      .replace(/Membership UID Only/gi, 'UID Membership')
+      .replace(/মেম্বারশিপ UID মাত্র/g, 'UID Membership')
+      .replace(/Diamond UID Only/gi, 'UID Top Up')
+      .replace(/ডায়মন্ড UID মাত্র/g, 'UID Top Up')
       .replace(/\s{2,}/g, ' ')
       .trim();
   }
@@ -8274,12 +8278,13 @@
     };
   });
 
-  var OPTION_IMAGES_DEFAULT = { levelup:'img/levelup.jpg', like:'img/giftcard.jpg', diamond:'img/diamonds.jpg', membership:'img/hero.jpg', airdrop:'img/giftcard.jpg', checker:'img/diamonds.jpg', playercard:'img/hero.jpg' };
+  var OPTION_IMAGES_DEFAULT = { levelup:'img/levelup.jpg', like:'img/giftcard.jpg', diamond:'img/diamond-uid.jpg', membership:'img/membership.jpg', airdrop:'img/airdrop.jpg', checker:'img/checker.jpg', playercard:'img/playercard.jpg' };
   var optionImages = {};
   function optionImageFor(gid, name) {
     if (optionImages[gid]) return optionImages[gid];
     if (OPTION_IMAGES_DEFAULT[gid]) return OPTION_IMAGES_DEFAULT[gid];
     var n = String(name || gid || '').toLowerCase();
+    if (n.indexOf('efootball') >= 0 || n.indexOf('e football') >= 0) return 'img/efootball.jpg';
     if (n.indexOf('aura') >= 0) return 'img/giftcard.jpg';
     if (n.indexOf('diamond') >= 0) return 'img/diamonds.jpg';
     if (n.indexOf('member') >= 0) return 'img/hero.jpg';
