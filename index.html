@@ -13285,8 +13285,6 @@
         ? 'লগইন করলে ব্যালান্স দেখাবে'
         : 'বর্তমান ব্যালান্স' + (walletPendingAdd ? ' • ' + taka(walletPendingAdd) + ' Add-এর অনুরোধ যাচাই হচ্ছে' : '');
     }
-    var chip = document.getElementById('walletChip');
-    if (chip) chip.textContent = '💰 ' + taka(walletBalance);
     var wm = document.getElementById('walletMobile');
     if (wm && profile && profile.mobile && !wm.value) wm.value = profile.mobile;
   }
