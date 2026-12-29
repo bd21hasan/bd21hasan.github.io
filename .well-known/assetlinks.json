@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.bd21hasan_shop.twa",
+        "sha256_cert_fingerprints": ["B3:FA:4E:09:14:77:30:7C:FF:49:4C:8E:C2:22:14:70:83:7C:05:79:28:AE:8E:11:68:68:E5:55:41:72:1D:6D"]
+      }
+    }]
