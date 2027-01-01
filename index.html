@@ -3653,6 +3653,61 @@
   body.light .admin-notif-item { background: #f6f8fc; border-color: #e2e7f1; }
   .admin-notif-item.unread { border-color: #f2b21b; }
   .admin-notif-item small { display: block; opacity: .7; font-size: 12px; margin-top: 2px; }
+  .admin-chat-card h2 .chat-count {
+    display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px;
+    border-radius: 999px; font-size: 12px; font-weight: 900; vertical-align: 2px; margin-left: 4px;
+  }
+  /* Bot chat sms split into 4 options: Read / Unread / Ans / Pending */
+  .admin-chat-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+  .admin-chat-tab {
+    --tab-accent: #f2b21b; --tab-tint: rgba(242,178,27,.14);
+    display: grid; justify-items: center; gap: 1px; min-height: 76px;
+    padding: 10px 8px 9px; border-radius: 13px; cursor: pointer;
+    font-family: inherit; color: inherit; text-align: center;
+    background: rgba(255,255,255,.04); border: 1.5px solid rgba(255,255,255,.16);
+    transition: border-color .15s ease, background .15s ease, transform .15s ease;
+  }
+  body.light .admin-chat-tab { background: #f6f8fc; border-color: #e2e7f1; }
+  .admin-chat-tab:hover { border-color: var(--tab-accent); transform: translateY(-1px); }
+  .admin-chat-tab strong { font-size: 16px; font-weight: 900; line-height: 1.2; }
+  .admin-chat-tab small { font-size: 12px; opacity: .75; line-height: 1.35; }
+  .admin-chat-tab .chat-count {
+    display: inline-grid; place-items: center; min-width: 24px; height: 22px;
+    padding: 0 7px; margin-top: 4px; border-radius: 999px;
+    background: rgba(255,255,255,.13); font-size: 12.5px; font-weight: 900;
+  }
+  body.light .admin-chat-tab .chat-count { background: #e8ecf4; }
+  .admin-chat-tab[data-chat-group="read"] { --tab-accent: #38bdf8; --tab-tint: rgba(56,189,248,.15); }
+  .admin-chat-tab[data-chat-group="unread"] { --tab-accent: #f2b21b; --tab-tint: rgba(242,178,27,.16); }
+  .admin-chat-tab[data-chat-group="ans"] { --tab-accent: #22c55e; --tab-tint: rgba(34,197,94,.15); }
+  .admin-chat-tab[data-chat-group="notans"] { --tab-accent: #ff6b5e; --tab-tint: rgba(255,107,94,.15); }
+  .admin-chat-tab[aria-selected="true"] {
+    background: var(--tab-tint); border-color: var(--tab-accent);
+    box-shadow: inset 0 0 0 1px var(--tab-accent), 0 8px 20px rgba(0,0,0,.18);
+  }
+  .admin-chat-tab[aria-selected="true"] .chat-count { background: var(--tab-accent); color: #10182e; }
+  .admin-chat-tab[data-chat-group="notans"][aria-selected="true"] .chat-count { color: #fff; }
+  .admin-chat-item .chat-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .admin-chat-item .chat-tag {
+    padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.5;
+    border: 1px solid rgba(255,255,255,.25);
+  }
+  .admin-chat-item .chat-tag.read { color: #7dd3fc; border-color: rgba(56,189,248,.6); }
+  .admin-chat-item .chat-tag.unread { color: #ffd97a; border-color: rgba(242,178,27,.65); }
+  .admin-chat-item .chat-tag.ans { color: #7ee2a8; border-color: rgba(34,197,94,.6); }
+  .admin-chat-item .chat-tag.notans { color: #ffb0a5; border-color: rgba(255,107,94,.65); }
+  body.light .admin-chat-item .chat-tag.read { color: #0369a1; }
+  body.light .admin-chat-item .chat-tag.unread { color: #92600a; }
+  body.light .admin-chat-item .chat-tag.ans { color: #15803d; }
+  body.light .admin-chat-item .chat-tag.notans { color: #c22a1c; }
+  @media (prefers-reduced-motion: reduce) { .admin-chat-tab { transition: none; } .admin-chat-tab:hover { transform: none; } }
+  .admin-chat-note { margin: 0 0 10px; font-size: 13px; opacity: .75; line-height: 1.55; }
+  .admin-chat-showall {
+    width: 100%; min-height: 42px; padding: 8px 12px; border-radius: 11px; font-family: inherit;
+    font-size: 14px; font-weight: 800; color: inherit; cursor: pointer;
+    background: transparent; border: 1.5px dashed rgba(242,178,27,.65);
+  }
+  body.light .admin-chat-showall { border-color: #d99a06; color: #7a5200; }
   @media (max-width: 767px) { .admin-chat-grid { grid-template-columns: 1fr; } }
 </style>
 <meta name="google-site-verification" content="-sifxBz5JMH5P7HaP4X6iDwkU0c2_60ViT2F-yL2R2M" />
@@ -4557,11 +4612,30 @@
         <button class="admin-refresh" id="adminChatRefreshBtn" type="button">রিফ্রেশ</button>
         <button class="admin-refresh" id="adminChatNotifyBtn" type="button">Chat Notification চালু করুন</button>
       </div>
+      <p class="admin-chat-note">৩০ দিনের পুরনো মেসেজ ও notification auto delete হয়ে যায়।</p>
       <div class="admin-chat-grid">
         <div style="display:grid;gap:14px;min-width:0">
-          <section class="admin-chat-card" aria-label="কাস্টমার চ্যাট লিস্ট">
-            <h2>কাস্টমার চ্যাট</h2>
-            <div class="admin-chat-list" id="adminChatSessions"><p class="admin-chat-empty">লোড হচ্ছে…</p></div>
+          <section class="admin-chat-card" aria-label="Bot চ্যাট sms লিস্ট">
+            <h2>Bot চ্যাট — sms</h2>
+            <div class="admin-chat-tabs" role="tablist" aria-label="sms-এর ধরন বেছে নিন">
+              <button type="button" role="tab" class="admin-chat-tab" data-chat-group="read" aria-selected="false">
+                <strong>Read</strong><small>পড়া হয়েছে</small>
+                <span class="chat-count" id="adminChatReadCount">0</span>
+              </button>
+              <button type="button" role="tab" class="admin-chat-tab" data-chat-group="unread" aria-selected="true">
+                <strong>Unread</strong><small>পড়া হয়নি</small>
+                <span class="chat-count" id="adminChatUnreadCount">0</span>
+              </button>
+              <button type="button" role="tab" class="admin-chat-tab" data-chat-group="ans" aria-selected="false">
+                <strong>Ans</strong><small>উত্তর দেওয়া</small>
+                <span class="chat-count" id="adminChatAnsCount">0</span>
+              </button>
+              <button type="button" role="tab" class="admin-chat-tab" data-chat-group="notans" aria-selected="false">
+                <strong>Pending</strong><small>উত্তর বাকি</small>
+                <span class="chat-count" id="adminChatNotAnsCount">0</span>
+              </button>
+            </div>
+            <div class="admin-chat-list" id="adminChatList"><p class="admin-chat-empty">লোড হচ্ছে…</p></div>
           </section>
           <section class="admin-chat-card" aria-label="Notification লিস্ট">
             <h2>Notification</h2>
@@ -15016,10 +15090,13 @@
       if (r.status !== 200 || !Array.isArray(r.data)) return false;
       botHumanReady = true;
       var freshAdmin = 0;
+      /* Sms older than 30 days are auto-deleted; never show them. */
+      var keepAfter = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
       r.data.forEach(function (m) {
         if (!m || botSeenIds[m.id]) return;
         botSeenIds[m.id] = true;
         if (m.created_at && m.created_at > botLastMsgAt) botLastMsgAt = m.created_at;
+        if (m.created_at && m.created_at < keepAfter) return;
         if (m.sender === 'visitor') {
           if (first) botBubble('visitor', m.body);
         } else {
@@ -15064,7 +15141,14 @@
       b.addEventListener('click', function () {
         if (c[1] === 'human') { botSetMode('human'); return; }
         if (c[1] === 'bot') { botSetMode('bot'); return; }
-        if (c[1] === 'call') { window.location.href = 'tel:+8801859588571'; return; }
+        if (c[1] === 'call') {
+          var callLink = document.createElement('a');
+          callLink.href = 'tel:+8801859588571';
+          document.body.appendChild(callLink);
+          callLink.click();
+          callLink.remove();
+          return;
+        }
         if (c[1] === 'whatsapp') { window.open('https://wa.me/AbuHasan.ce?s=t', '_blank', 'noopener'); return; }
         botSendBot(c[0], c[1]);
       });
@@ -15314,37 +15398,153 @@
       });
     } catch (e) { return String(iso || '').slice(0, 16); }
   }
+  /* Chat sms / notifications older than 30 days are auto-deleted:
+     the Admin cleanup below removes them from Supabase (runs when
+     Admin is logged in, at most once an hour), and every list
+     query also filters them out so they never show meanwhile. */
+  var CHAT_KEEP_MS = 30 * 24 * 60 * 60 * 1000;
+  var adminChatCleanupAt = 0;
+  function chatCutoffIso() {
+    return new Date(Date.now() - CHAT_KEEP_MS).toISOString();
+  }
+  function cleanupOldAdminChat() {
+    if (!isAdmin()) return;
+    var now = Date.now();
+    if (now - adminChatCleanupAt < 60 * 60 * 1000) return;
+    adminChatCleanupAt = now;
+    var cutoff = encodeURIComponent(chatCutoffIso());
+    sbRestAuthed('/rest/v1/chat_messages?created_at=lt.' + cutoff,
+      { method: 'DELETE', prefer: 'return=minimal' }).then(function () {}, function () {});
+    sbRestAuthed('/rest/v1/notifications?created_at=lt.' + cutoff,
+      { method: 'DELETE', prefer: 'return=minimal' }).then(function () {}, function () {});
+    /* Sessions idle for 30+ days go too (their messages cascade). */
+    sbRestAuthed('/rest/v1/chat_sessions?last_message_at=lt.' + cutoff,
+      { method: 'DELETE', prefer: 'return=minimal' }).then(function () {}, function () {});
+  }
+  /* Bot chat sms are split into 4 options — Read, Unread, Ans
+     and Pending. Each option shows the first 4 sms; "Show All"
+     shows the rest of that option. */
+  var ADMIN_CHAT_PAGE = 4;
+  var adminChatShowAll = { read: false, unread: false, ans: false, notans: false };
+  var adminChatGroup = 'unread';
+  var adminChatLastRender = null;
+  function renderAdminChatGroups(sessions, lastSenderBySession) {
+    var box = document.getElementById('adminChatList');
+    if (!box) return;
+    adminChatLastRender = { sessions: sessions, lastSender: lastSenderBySession };
+    /* Read/Unread = Admin has opened the chat or not
+       (unread_admin counter). Ans = Admin/Bot sent the last sms.
+       Pending = the customer's last sms still has no answer.
+       A chat can sit in two options at once (e.g. Unread +
+       Pending) — that is expected. */
+    var groups = { read: [], unread: [], ans: [], notans: [] };
+    var stateById = {};
+    sessions.forEach(function (s) {
+      var last = lastSenderBySession[s.id];
+      var isPending = last ? last === 'visitor' : s.unread_admin > 0;
+      var isUnread = s.unread_admin > 0;
+      stateById[s.id] = { unread: isUnread, pending: isPending };
+      groups[isUnread ? 'unread' : 'read'].push(s);
+      groups[isPending ? 'notans' : 'ans'].push(s);
+    });
+    var counts = {
+      read: 'adminChatReadCount', unread: 'adminChatUnreadCount',
+      ans: 'adminChatAnsCount', notans: 'adminChatNotAnsCount'
+    };
+    Object.keys(counts).forEach(function (key) {
+      var c = document.getElementById(counts[key]);
+      if (c) c.textContent = String(groups[key].length);
+    });
+    var tabs = document.querySelectorAll('.admin-chat-tab[data-chat-group]');
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.setAttribute('aria-selected',
+        tab.getAttribute('data-chat-group') === adminChatGroup ? 'true' : 'false');
+    });
+    var emptyTexts = {
+      read: 'পড়া হয়েছে এমন sms এখনো নেই।',
+      unread: sessions.length
+        ? 'সব sms পড়া হয়ে গেছে — Unread কিছু নেই।'
+        : 'এখনো কোনো কাস্টমার Human Chat-এ মেসেজ পাঠায়নি।',
+      ans: 'এখনো কোনো চ্যাটে উত্তর দেওয়া হয়নি।',
+      notans: sessions.length
+        ? 'সব মেসেজের উত্তর দেওয়া হয়েছে — Pending কিছু নেই।'
+        : 'এখনো কোনো কাস্টমার Human Chat-এ মেসেজ পাঠায়নি।'
+    };
+    var list = groups[adminChatGroup] || [];
+    box.textContent = '';
+    if (!list.length) {
+      box.appendChild(el('p', 'admin-chat-empty', emptyTexts[adminChatGroup]));
+      return;
+    }
+    var expanded = adminChatShowAll[adminChatGroup];
+    var visible = expanded ? list : list.slice(0, ADMIN_CHAT_PAGE);
+    visible.forEach(function (s) {
+      var st = stateById[s.id] || {};
+      var b = el('button', 'admin-chat-item');
+      b.type = 'button';
+      b.setAttribute('aria-current', s.id === adminChatSessionId ? 'true' : 'false');
+      var title = el('strong', '', (s.name || 'নাম নেই') + (s.mobile ? ' — ' + s.mobile : ''));
+      if (s.unread_admin > 0) title.appendChild(el('span', 'unread-dot', String(s.unread_admin)));
+      b.appendChild(title);
+      b.appendChild(el('small', '', (s.last_message || '') + '  •  ' + botTimeText(s.last_message_at || s.created_at)));
+      var tags = el('span', 'chat-tags');
+      tags.appendChild(el('span', 'chat-tag ' + (st.unread ? 'unread' : 'read'),
+        st.unread ? 'Unread — পড়া হয়নি' : 'Read — পড়া হয়েছে'));
+      tags.appendChild(el('span', 'chat-tag ' + (st.pending ? 'notans' : 'ans'),
+        st.pending ? 'Pending — উত্তর বাকি' : 'Ans — উত্তর দেওয়া'));
+      b.appendChild(tags);
+      b.addEventListener('click', function () { openAdminChatSession(s); });
+      box.appendChild(b);
+    });
+    if (list.length > ADMIN_CHAT_PAGE) {
+      var toggle = el('button', 'admin-chat-showall', expanded
+        ? 'কম দেখান (Show Less)'
+        : 'Show All — সব ' + list.length + 'টি sms দেখান');
+      toggle.type = 'button';
+      toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      toggle.addEventListener('click', function () {
+        adminChatShowAll[adminChatGroup] = !adminChatShowAll[adminChatGroup];
+        if (adminChatLastRender) {
+          renderAdminChatGroups(adminChatLastRender.sessions, adminChatLastRender.lastSender);
+        }
+      });
+      box.appendChild(toggle);
+    }
+  }
   function loadAdminChat() {
     if (!isAdmin()) return;
-    sbRestAuthed('/rest/v1/chat_sessions?select=*&order=last_message_at.desc&limit=50')
+    cleanupOldAdminChat();
+    var cutoff = encodeURIComponent(chatCutoffIso());
+    sbRestAuthed('/rest/v1/chat_sessions?select=*&last_message_at=gte.' + cutoff +
+      '&order=last_message_at.desc&limit=50')
       .then(function (r) {
-        var box = document.getElementById('adminChatSessions');
-        if (!box) return;
+        var listBox = document.getElementById('adminChatList');
+        if (!listBox) return;
         if (r.status !== 200 || !Array.isArray(r.data)) {
-          box.textContent = '';
-          box.appendChild(el('p', 'admin-chat-empty',
+          listBox.textContent = '';
+          listBox.appendChild(el('p', 'admin-chat-empty',
             'Human Chat এখনো চালু হয়নি — Supabase-এ BD21-Bot-Supabase-Setup.sql-এর পুরো SQL একবার Run করুন, তারপর রিফ্রেশ দিন। Bot-এর উত্তর ততক্ষণেও চলবে।'));
           adminChatMsg('warn', 'Chat টেবিল পাওয়া যায়নি — owner SQL Run করা বাকি।');
           return;
         }
         adminChatMsg('', '');
         adminChatSessionsCache = r.data;
-        box.textContent = '';
-        if (!r.data.length) {
-          box.appendChild(el('p', 'admin-chat-empty', 'এখনো কোনো কাস্টমার Human Chat-এ মেসেজ পাঠায়নি।'));
-          return;
-        }
-        r.data.forEach(function (s) {
-          var b = el('button', 'admin-chat-item');
-          b.type = 'button';
-          b.setAttribute('aria-current', s.id === adminChatSessionId ? 'true' : 'false');
-          var title = el('strong', '', (s.name || 'নাম নেই') + (s.mobile ? ' — ' + s.mobile : ''));
-          if (s.unread_admin > 0) title.appendChild(el('span', 'unread-dot', String(s.unread_admin)));
-          b.appendChild(title);
-          b.appendChild(el('small', '', (s.last_message || '') + '  •  ' + botTimeText(s.last_message_at || s.created_at)));
-          b.addEventListener('click', function () { openAdminChatSession(s); });
-          box.appendChild(b);
-        });
+        var sessions = r.data;
+        if (!sessions.length) { renderAdminChatGroups([], {}); return; }
+        /* Latest sender per session decides answered vs waiting. */
+        sbRestAuthed('/rest/v1/chat_messages?select=session_id,sender,created_at' +
+          '&created_at=gte.' + cutoff + '&order=created_at.desc&limit=1000')
+          .then(function (mr) {
+            var lastSender = {};
+            if (mr.status === 200 && Array.isArray(mr.data)) {
+              mr.data.forEach(function (m) {
+                if (m && m.session_id && !lastSender[m.session_id]) {
+                  lastSender[m.session_id] = m.sender;
+                }
+              });
+            }
+            renderAdminChatGroups(sessions, lastSender);
+          }, function () { renderAdminChatGroups(sessions, {}); });
       }, function () {});
     loadAdminNotifs(false);
   }
@@ -15354,6 +15554,7 @@
       (s.name || 'কাস্টমার') + (s.mobile ? ' — ' + s.mobile : '');
     loadAdminChat();
     sbRestAuthed('/rest/v1/chat_messages?select=*&session_id=eq.' + encodeURIComponent(s.id) +
+      '&created_at=gte.' + encodeURIComponent(chatCutoffIso()) +
       '&order=created_at.asc&limit=200')
       .then(function (r) {
         var box = document.getElementById('adminChatMsgs');
@@ -15382,7 +15583,8 @@
   }
   function loadAdminNotifs(announce) {
     if (!isAdmin()) return;
-    sbRestAuthed('/rest/v1/notifications?select=*&order=created_at.desc&limit=30')
+    sbRestAuthed('/rest/v1/notifications?select=*&created_at=gte.' +
+      encodeURIComponent(chatCutoffIso()) + '&order=created_at.desc&limit=30')
       .then(function (r) {
         var box = document.getElementById('adminChatNotifs');
         if (r.status !== 200 || !Array.isArray(r.data)) {
@@ -15415,24 +15617,48 @@
         });
         if (!box) return;
         box.textContent = '';
-        if (!r.data.length) {
-          box.appendChild(el('p', 'admin-chat-empty', 'এখনো কোনো notification নেই।'));
-          return;
-        }
-        var labels = { sms: 'মেসেজ', order: 'অর্ডার', payment: 'পেমেন্ট', password_reset: 'পাসওয়ার্ড রিসেট' };
-        r.data.forEach(function (n) {
-          var item = el('div', 'admin-notif-item' + (n.is_read ? '' : ' unread'));
-          item.appendChild(document.createTextNode('[' + (labels[n.type] || n.type) + '] ' + (n.text || '')));
-          item.appendChild(el('small', '', botTimeText(n.created_at)));
-          box.appendChild(item);
-        });
+        adminNotifCache = r.data;
+        renderAdminNotifs();
       }, function () {});
+  }
+  var adminNotifCache = [];
+  var adminNotifShowAll = false;
+  function renderAdminNotifs() {
+    var box = document.getElementById('adminChatNotifs');
+    if (!box) return;
+    box.textContent = '';
+    if (!adminNotifCache.length) {
+      box.appendChild(el('p', 'admin-chat-empty', 'এখনো কোনো notification নেই।'));
+      return;
+    }
+    var labels = { sms: 'মেসেজ', order: 'অর্ডার', payment: 'পেমেন্ট', password_reset: 'পাসওয়ার্ড রিসেট' };
+    var visible = adminNotifShowAll
+      ? adminNotifCache : adminNotifCache.slice(0, ADMIN_CHAT_PAGE);
+    visible.forEach(function (n) {
+      var item = el('div', 'admin-notif-item' + (n.is_read ? '' : ' unread'));
+      item.appendChild(document.createTextNode('[' + (labels[n.type] || n.type) + '] ' + (n.text || '')));
+      item.appendChild(el('small', '', botTimeText(n.created_at)));
+      box.appendChild(item);
+    });
+    if (adminNotifCache.length > ADMIN_CHAT_PAGE) {
+      var toggle = el('button', 'admin-chat-showall', adminNotifShowAll
+        ? 'কম দেখান (Show Less)'
+        : 'Show All — সব ' + adminNotifCache.length + 'টি notification দেখান');
+      toggle.type = 'button';
+      toggle.setAttribute('aria-expanded', adminNotifShowAll ? 'true' : 'false');
+      toggle.addEventListener('click', function () {
+        adminNotifShowAll = !adminNotifShowAll;
+        renderAdminNotifs();
+      });
+      box.appendChild(toggle);
+    }
   }
   /* Background check while Admin is logged in (app/tab open or
      in background): poll notifications + chat list every 15s,
      plus Supabase Realtime websocket when available. */
   function startAdminChatWatch() {
     if (!isAdmin() || adminChatTimer) return;
+    cleanupOldAdminChat();
     loadAdminNotifs(false);
     adminChatTimer = setInterval(function () {
       if (!isAdmin()) { stopAdminChatWatch(); return; }
@@ -15494,6 +15720,19 @@
     } catch (e) { botRealtimeWs = null; }
   }
   (function adminChatInit() {
+    var chatTabs = document.querySelectorAll('.admin-chat-tab[data-chat-group]');
+    Array.prototype.forEach.call(chatTabs, function (tab) {
+      tab.addEventListener('click', function () {
+        adminChatGroup = tab.getAttribute('data-chat-group');
+        if (adminChatLastRender) {
+          renderAdminChatGroups(adminChatLastRender.sessions, adminChatLastRender.lastSender);
+        } else {
+          Array.prototype.forEach.call(chatTabs, function (t) {
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+        }
+      });
+    });
     var refresh = document.getElementById('adminChatRefreshBtn');
     if (refresh) refresh.addEventListener('click', loadAdminChat);
     var notifyBtn = document.getElementById('adminChatNotifyBtn');
