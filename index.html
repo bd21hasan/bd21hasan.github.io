@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://ezqliafatvjhvytiioeb.supabase.co https://auraffxserverinfocheckerapi.onrender.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://ezqliafatvjhvytiioeb.supabase.co wss://ezqliafatvjhvytiioeb.supabase.co https://auraffxserverinfocheckerapi.onrender.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <link rel="icon" type="image/jpeg" href="img/logo.jpg" />
 <meta name="theme-color" content="#0a1122" />
 <link rel="preconnect" href="https://ezqliafatvjhvytiioeb.supabase.co" crossorigin />
@@ -1160,10 +1160,10 @@
   @media (min-width: 1020px) { .footer-cols { grid-template-columns: 1.5fr 1fr 1fr; } .footer-col.stay { grid-row: auto; } }
 
   /* ---------- Support / modal / promo ---------- */
-  .support-wrap { position: fixed; right: 16px; z-index: 70; bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+  .support-wrap { position: fixed; right: 16px; z-index: 999; bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
   /* Only the actual floating controls catch taps — the transparent gaps
      between them pass through to the page underneath. */
-  .support-wrap .support-panel, .support-wrap .chat-fab,
+  .support-wrap .support-panel, .support-wrap .bot-panel, .support-wrap .chat-fab,
   .support-wrap .support-label, .support-wrap .support-fab { pointer-events: auto; }
   body.in-product .support-wrap { bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
   .support-panel { width: min(330px, calc(100vw - 32px)); background: #fff; color: #1c2230; border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.45); overflow: hidden; }
@@ -3513,6 +3513,147 @@
   @media (prefers-reduced-motion: no-preference) {
     .ff-option:hover .opt-icon svg, .why-card:hover .why-ic svg { transform: scale(1.08) rotate(-3deg); }
   }
+
+  /* ---------- BD21 Hasan Admin Bot (chat) ---------- */
+  .bot-fab { position: relative; width: 58px; height: 58px; }
+  .bot-fab .bot-badge {
+    position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px;
+    display: grid; place-items: center; border-radius: 999px; background: #d92b20; color: #fff;
+    font-size: 12px; font-weight: 900; border: 2px solid #0a1122;
+  }
+  .bot-panel {
+    pointer-events: auto;
+    width: min(370px, calc(100vw - 24px)); max-height: min(620px, calc(100dvh - 130px));
+    display: flex; flex-direction: column; overflow: hidden; border-radius: 18px;
+    background: #fff; color: #1c2230; box-shadow: 0 22px 60px rgba(0,0,0,.5);
+    border: 1px solid rgba(22,38,74,.18);
+    font-family: "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .bot-panel[hidden] { display: none; }
+  .bot-head {
+    display: flex; align-items: center; gap: 10px; padding: 12px 14px; color: #fff;
+    background: linear-gradient(120deg, #16264a, #1d3263 60%, #6d0f2e);
+  }
+  .bot-head .bot-ava {
+    flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+    border: 2px solid #f2b21b; background: #0a1122;
+  }
+  .bot-head .bot-title { flex: 1 1 auto; min-width: 0; line-height: 1.25; }
+  .bot-head .bot-title strong { display: block; font-size: 15.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bot-head .bot-title small { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #c9d4ee; }
+  .bot-head .bot-title small i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex: 0 0 auto; }
+  .bot-close {
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4);
+    background: rgba(255,255,255,.1); color: #fff; font-size: 19px; line-height: 1;
+  }
+  .bot-msgs {
+    flex: 1 1 auto; min-height: 110px; overflow-y: auto; padding: 14px 12px 8px;
+    display: flex; flex-direction: column; gap: 8px; background: #eef1f7;
+    overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  }
+  .bot-row { display: flex; }
+  .bot-row.me { justify-content: flex-end; }
+  .bot-bubble {
+    max-width: 86%; padding: 9px 12px; border-radius: 16px; font-size: 14.5px; line-height: 1.6;
+    white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 2px 8px rgba(20,38,77,.08);
+  }
+  .bot-row.bot .bot-bubble, .bot-row.admin .bot-bubble {
+    background: #fff; color: #1c2230; border-bottom-left-radius: 5px;
+  }
+  .bot-row.admin .bot-bubble { background: #fff6dd; border: 1px solid #f0d48a; }
+  .bot-row.me .bot-bubble { background: #16264a; color: #fff; border-bottom-right-radius: 5px; }
+  .bot-bubble .bot-who { display: block; font-size: 11px; font-weight: 900; letter-spacing: .04em; color: #8a5a00; margin-bottom: 2px; }
+  .bot-bubble a { color: #b3261a; font-weight: 800; }
+  .bot-typing { align-self: flex-start; padding: 9px 14px; border-radius: 16px; border-bottom-left-radius: 5px; background: #fff; color: #68748e; font-size: 14px; box-shadow: 0 2px 8px rgba(20,38,77,.08); }
+  .bot-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 2px; background: #eef1f7; }
+  .bot-quick button {
+    min-height: 36px; padding: 6px 12px; border-radius: 999px; font-family: inherit;
+    border: 1.5px solid #16264a; background: #fff; color: #16264a; font-size: 13px; font-weight: 800;
+  }
+  .bot-quick button.human { border-color: #15803d; background: #16a34a; color: #fff; }
+  .bot-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px; }
+  .bot-actions button, .bot-actions a {
+    min-height: 36px; padding: 6px 14px; border-radius: 999px; font-family: inherit; font-size: 13px;
+    font-weight: 800; border: 1.5px solid #b8860b; background: #f2b21b; color: #1a1200;
+    display: inline-flex; align-items: center; text-decoration: none;
+  }
+  .bot-typing span { display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: #68748e; animation: botDot 1.1s infinite ease-in-out; }
+  .bot-typing span:nth-child(2) { animation-delay: .18s; }
+  .bot-typing span:nth-child(3) { animation-delay: .36s; }
+  @keyframes botDot { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
+  .bot-skip { justify-self: start; min-height: 34px; padding: 5px 12px; border-radius: 999px; font-family: inherit;
+    border: 1.5px solid #16264a; background: #fff; color: #16264a; font-size: 13px; font-weight: 800; }
+  .bot-ident { padding: 10px 12px 2px; background: #eef1f7; display: grid; gap: 8px; }
+  .bot-ident[hidden] { display: none; }
+  .bot-ident p { margin: 0; font-size: 13px; line-height: 1.55; color: #46536e; }
+  .bot-ident input {
+    width: 100%; height: 44px; padding: 0 12px; border-radius: 10px; font-size: 15px;
+    border: 1px solid #b9c2d6; background: #fff; color: #1c2230; font-family: inherit;
+  }
+  .bot-ident input[aria-invalid="true"] { border-color: #c22a1c; }
+  .bot-status { padding: 4px 14px 0; background: #eef1f7; font-size: 12.5px; line-height: 1.5; color: #68748e; }
+  .bot-status:empty { display: none; }
+  .bot-status.err { color: #b3261a; font-weight: 700; }
+  .bot-form { display: flex; gap: 8px; padding: 10px 12px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) / 2); background: #fff; border-top: 1px solid #e2e7f1; }
+  .bot-form input {
+    flex: 1 1 auto; min-width: 0; height: 46px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid #b9c2d6; background: #f6f8fc; color: #1c2230; font-size: 15px; font-family: inherit;
+  }
+  .bot-send {
+    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; border: 0;
+    background: linear-gradient(180deg, #f5b81d, #e8a317); color: #1a1200;
+    display: grid; place-items: center; box-shadow: 0 6px 16px rgba(232,163,23,.4);
+  }
+  .bot-send:disabled { opacity: .55; cursor: progress; }
+  body.light .bot-panel { border-color: #e2e7f1; }
+  /* While the panel is open, hide the WhatsApp/Telegram fabs so
+     the panel head (name + close) never slides under the header. */
+  .support-wrap:has(.bot-panel:not([hidden])) .chat-fabs { display: none; }
+  @media (max-width: 640px) {
+    .bot-panel { width: calc(100vw - 16px); height: min(620px, calc(100dvh - 255px)); max-height: calc(100dvh - 255px); }
+    .bot-fab { width: 54px; height: 54px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bot-panel { animation: none; } .bot-typing span { animation: none; } }
+
+  /* Admin: Bot chat tab */
+  .admin-chat-grid { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 1.6fr); gap: 14px; align-items: start; }
+  .admin-chat-card {
+    border-radius: 14px; padding: 14px; background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.13); font-family: "Noto Sans Bengali", system-ui, sans-serif;
+  }
+  body.light .admin-chat-card { background: #fff; border-color: #e2e7f1; }
+  .admin-chat-card h2 { margin: 0 0 10px; font-size: 17px; font-weight: 900; }
+  .admin-chat-list { display: grid; gap: 8px; max-height: 420px; overflow-y: auto; }
+  .admin-chat-item {
+    text-align: left; width: 100%; padding: 10px 12px; border-radius: 11px; font-family: inherit;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.13); color: inherit;
+  }
+  body.light .admin-chat-item { background: #f6f8fc; border-color: #e2e7f1; }
+  .admin-chat-item[aria-current="true"] { border-color: #f2b21b; }
+  .admin-chat-item strong { display: block; font-size: 14.5px; overflow-wrap: anywhere; }
+  .admin-chat-item small { display: block; margin-top: 2px; font-size: 12.5px; opacity: .75; overflow-wrap: anywhere; }
+  .admin-chat-item .unread-dot {
+    display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px;
+    border-radius: 999px; background: #d92b20; color: #fff; font-size: 11.5px; font-weight: 900; margin-left: 6px;
+  }
+  .admin-chat-msgs { display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow-y: auto; padding: 4px 2px; }
+  .admin-chat-empty { opacity: .75; font-size: 14px; line-height: 1.6; margin: 0; }
+  .admin-chat-reply { display: flex; gap: 8px; margin-top: 10px; }
+  .admin-chat-reply input {
+    flex: 1 1 auto; min-width: 0; height: 46px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: inherit;
+    font-size: 15px; font-family: inherit;
+  }
+  body.light .admin-chat-reply input { background: #f6f8fc; border-color: #d8deeb; color: #14213f; }
+  .admin-chat-reply button {
+    flex: 0 0 auto; min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px;
+    background: linear-gradient(180deg, #f5b81d, #e8a317); color: #1a1200; font-weight: 900; font-family: inherit;
+  }
+  .admin-notif-item { padding: 10px 12px; border-radius: 11px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.13); font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+  body.light .admin-notif-item { background: #f6f8fc; border-color: #e2e7f1; }
+  .admin-notif-item.unread { border-color: #f2b21b; }
+  .admin-notif-item small { display: block; opacity: .7; font-size: 12px; margin-top: 2px; }
+  @media (max-width: 767px) { .admin-chat-grid { grid-template-columns: 1fr; } }
 </style>
 <meta name="google-site-verification" content="-sifxBz5JMH5P7HaP4X6iDwkU0c2_60ViT2F-yL2R2M" />
 </head>
@@ -3574,7 +3715,6 @@
           <div class="slide-text">
             <p class="slide-kicker">Free Fire Diamond Top Up BD</p>
             <h2>কম দামে <span class="hl">ডায়মন্ড কিনুন</span></h2>
-            <p>যত বেশি ডায়মন্ড, তত বেশি ডিসকাউন্ট। UID দিয়ে অর্ডার করুন — বিকাশ, নগদ, রকেটে পেমেন্টের পর দ্রুত ডেলিভারি।</p>
             <button class="slide-cta" type="button" data-open-product="75" data-ff-group="diamond">Top Up Now</button>
           </div>
         </div>
@@ -3584,7 +3724,6 @@
           <div class="slide-text">
             <p class="slide-kicker">Weekly &amp; Monthly Membership</p>
             <h2><span data-bn="Weekly মাত্র" data-en="Weekly from just">Weekly মাত্র</span> <span class="hl" id="heroWeeklyPrice">১৬৫ টাকা</span> <span data-bn="থেকে" data-en="">থেকে</span></h2>
-            <p id="heroMembershipText">Weekly ১৬৫ টাকা, Monthly ৮০০ টাকা। পেমেন্ট কনফার্ম হলেই UID-তে মেম্বারশিপ পৌঁছে যাবে।</p>
             <button class="slide-cta" type="button" data-open-product="105" data-ff-group="membership">Membership নিন</button>
           </div>
         </div>
@@ -3594,7 +3733,6 @@
           <div class="slide-text">
             <p class="slide-kicker">FF ID Checker</p>
             <h2><span data-bn="UID দিয়ে" data-en="Check the name with your">UID দিয়ে</span> <span class="hl" data-bn="নাম চেক করুন" data-en="UID">নাম চেক করুন</span></h2>
-            <p>টপ-আপের আগে UID দিয়ে প্লেয়ারের নাম মিলিয়ে নিন — ডায়মন্ড যেন সঠিক অ্যাকাউন্টেই যায়।</p>
             <button class="slide-cta" type="button" data-open-checker>UID চেক করুন</button>
           </div>
         </div>
@@ -3604,7 +3742,6 @@
           <div class="slide-text">
             <p class="slide-kicker">Coupon • Spin &amp; Win • Wallet</p>
             <h2><span data-bn="কুপন ও Spin-এ" data-en="Win discounts with coupons &amp; Spin —">কুপন ও Spin-এ</span> <span class="hl" data-bn="ডিসকাউন্ট জিতুন" data-en="win more">ডিসকাউন্ট জিতুন</span></h2>
-            <p>BD21OFF5 কুপনে ৫% ছাড়, প্রতিদিন Spin করে ডিসকাউন্ট কুপন, Wallet-এ ব্যালান্স রেখে ঝামেলাহীন অর্ডার।</p>
             <button class="slide-cta" type="button" data-nav="sec-offers">অফার দেখুন</button>
           </div>
         </div>
@@ -3615,18 +3752,16 @@
     </div>
 
     <section class="block" id="sec-ffbd" aria-labelledby="ffbdTitle">
-      <div class="sec-head"><h2 id="ffbdTitle">Free Fire Bangladesh</h2><p>পছন্দের অপশনে ক্লিক করুন — UID দিয়ে Verify Name করে bKash / Nagad / Rocket-এ পেমেন্টে অর্ডার করুন, ফ্রি টুলে UID চেক ও প্লেয়ার কার্ড বানান।</p></div>
+      <div class="sec-head"><h2 id="ffbdTitle">Free Fire Bangladesh</h2></div>
       <div class="ff-options">
         <button class="ff-option wide" type="button" data-open-product="127" data-ff-group="levelup" aria-label="Level Up Pass — প্যাকেজ দেখুন ও অর্ডার করুন">
           <span class="opt-top"><span class="opt-icon" aria-hidden="true">&#xE40C;</span><span class="opt-count">৭টি প্যাকেজ</span></span>
           <h3>Level Up Pass</h3>
-          <p class="opt-sub">Level 6 থেকে Level 30 পর্যন্ত পাস — UID দিলেই সরাসরি অ্যাকাউন্টে ডেলিভারি, পাসওয়ার্ড লাগবে না।</p>
           <span class="opt-foot"><span class="opt-from">From <strong>৳45</strong></span><span class="opt-go">View Packages &#xE401;</span></span>
         </button>
         <button class="ff-option wide" type="button" data-open-product="241" data-ff-group="like" aria-label="Like Top Up (BD Server) — প্যাকেজ দেখুন ও অর্ডার করুন">
           <span class="opt-top"><span class="opt-icon" aria-hidden="true">&#xE40F;</span><span class="opt-count">৬টি প্যাকেজ</span></span>
           <h3>Like Top Up</h3>
-          <p class="opt-sub">BD Server-এ প্রোফাইল Like বাড়ান — 100 Like থেকে 6000 Like পর্যন্ত, শুধু UID দিলেই হবে।</p>
           <span class="opt-foot"><span class="opt-from">From <strong>৳15</strong></span><span class="opt-go">View Packages &#xE401;</span></span>
         </button>
         <button class="ff-option wide tool-option" type="button" data-open-checker data-ff-group="checker" aria-label="FF ID Checker — UID দিয়ে প্লেয়ারের তথ্য চেক করুন">
@@ -3635,7 +3770,6 @@
             <span class="tool-badges"><span class="opt-count tool-free">100% FREE</span><span class="tool-nopass">পাসওয়ার্ড লাগবে না</span></span>
           </span>
           <h3>FF ID Checker</h3>
-          <p class="opt-sub">UID দিয়ে প্লেয়ারের নাম, লেভেল, র‍্যাংক ও গিল্ড চেক করুন — টপ-আপের আগে সঠিক অ্যাকাউন্ট মিলিয়ে নিন।</p>
           <span class="tool-chips" aria-hidden="true"><span>প্লেয়ারের নাম</span><span>লেভেল ও লাইক</span><span>BR · CS র‍্যাংক</span><span>গিল্ড তথ্য</span></span>
           <span class="opt-foot"><span class="opt-from"><strong>Free</strong> · সব সার্ভার</span><span class="opt-go">UID চেক করুন <span class="tool-arrow" aria-hidden="true">&#xE401;</span></span></span>
         </button>
@@ -3645,7 +3779,6 @@
             <span class="tool-badges"><span class="opt-count tool-free">100% FREE</span><span class="tool-nopass">পাসওয়ার্ড লাগবে না</span></span>
           </span>
           <h3>Player Card Maker</h3>
-          <p class="opt-sub">UID দিয়ে সুন্দর প্লেয়ার কার্ড বানান — নাম, লেভেল, র‍্যাংক ও গিল্ডসহ, BD21 Hasan লোগো কার্ডের কোণায়।</p>
           <span class="tool-chips" aria-hidden="true"><span>৬টি ব্যাকগ্রাউন্ড</span><span>৩টি স্টাইল</span><span>নিজের ছবি Upload</span><span>PNG ডাউনলোড</span></span>
           <span class="opt-foot"><span class="opt-from"><strong>Free</strong> · PNG 1200×630</span><span class="opt-go">কার্ড বানান <span class="tool-arrow" aria-hidden="true">&#xE401;</span></span></span>
         </button>
@@ -3653,17 +3786,15 @@
     </section>
 
     <section class="block" id="sec-offers" aria-labelledby="offersTitle">
-      <div class="sec-head"><h2 id="offersTitle" data-bn="&#xE423; অফার ও সুবিধা" data-en="&#xE423; Offers &amp; Benefits">&#xE423; অফার ও সুবিধা</h2><p data-bn="পছন্দের অফারে ক্লিক করুন — কুপন, Spin ও Refer বোনাস।" data-en="Tap an offer — coupon, spin and refer bonus." id="offersSub">পছন্দের অফারে ক্লিক করুন — কুপন, Spin ও Refer বোনাস।</p></div>
+      <div class="sec-head"><h2 id="offersTitle" data-bn="&#xE423; অফার ও সুবিধা" data-en="&#xE423; Offers &amp; Benefits">&#xE423; অফার ও সুবিধা</h2></div>
       <div class="ff-options offer-options" id="offerOptions">
         <button class="ff-option offer-option" type="button" data-open-offer="coupon" data-ff-group="offer-coupon" aria-expanded="false" aria-controls="couponPanel" aria-label="কুপন কোড — ৫% ছাড়, কুপন দেখুন">
           <span class="opt-top"><span class="opt-icon" aria-hidden="true">&#xE425;</span><span class="opt-count" data-bn="৫% ছাড়" data-en="5% Off">৫% ছাড়</span></span>
           <h3 data-bn="কুপন কোড" data-en="Coupon Code">কুপন কোড</h3>
-          <p class="opt-sub" data-bn="অর্ডারে কোড বসালেই দাম কমবে।" data-en="Apply the code at checkout to pay less.">অর্ডারে কোড বসালেই দাম কমবে।</p>
           <span class="opt-foot"><span class="opt-from" data-bn="Checkout-এ Apply করুন" data-en="Apply at checkout">Checkout-এ Apply করুন</span><span class="opt-go">কুপন দেখুন &#xE402;</span></span>
         </button>
         <div class="offer-panel" id="couponPanel" hidden>
           <article class="x-card" id="couponCard" style="--accent:#ffb400">
-            <p data-bn="কুপন কপি করে রাখুন — অর্ডারের সময় কুপন বক্সে বসিয়ে Apply করলেই ছাড় বাদ দিয়ে দাম দেখাবে।" data-en="Copy the coupon — apply it in the coupon box at checkout and the discounted price will show.">কুপন কপি করে রাখুন — অর্ডারের সময় কুপন বক্সে বসিয়ে Apply করলেই ছাড় বাদ দিয়ে দাম দেখাবে।</p>
             <div class="x-code"><code id="homeCouponCode">BD21OFF5</code><button type="button" id="copyCouponBtn" data-bn="কপি করুন" data-en="Copy">কপি করুন</button></div>
             <p class="x-msg" id="couponHomeMsg" role="status" aria-live="polite"></p>
             <div class="x-row"><button class="x-btn" type="button" data-open-product="75" data-ff-group="diamond" data-bn="ডিসকাউন্টে অর্ডার করুন" data-en="Order with Discount">ডিসকাউন্টে অর্ডার করুন</button></div>
@@ -3672,12 +3803,10 @@
         <button class="ff-option offer-option" type="button" data-open-offer="spin" data-ff-group="offer-spin" aria-expanded="false" aria-controls="spinPanel" aria-label="Spin and Win — প্রতিদিন Spin করে ডিসকাউন্ট জিতুন">
           <span class="opt-top"><span class="opt-icon" aria-hidden="true">&#xE426;</span><span class="opt-count" data-bn="প্রতিদিন ফ্রি" data-en="Free Daily">প্রতিদিন ফ্রি</span></span>
           <h3>Spin &amp; Win</h3>
-          <p class="opt-sub" data-bn="প্রতিদিন Spin করে ডিসকাউন্ট জিতুন।" data-en="Spin daily to win a discount.">প্রতিদিন Spin করে ডিসকাউন্ট জিতুন।</p>
           <span class="opt-foot"><span class="opt-from" data-bn="ডিসকাউন্ট কুপন" data-en="Discount coupon">ডিসকাউন্ট কুপন</span><span class="opt-go">Spin খুলুন &#xE402;</span></span>
         </button>
         <div class="offer-panel" id="spinPanel" hidden>
           <article class="x-card" id="spinCard" style="--accent:#ff5a7a">
-            <p id="spinDesc" data-bn="প্রতিদিন একবার Spin করুন — ৫% থেকে ২০% পর্যন্ত ডিসকাউন্ট কুপন জিততে পারেন!" data-en="Spin once a day — win a discount coupon of 5% to 20%!">প্রতিদিন একবার Spin করুন — ৫% থেকে ২০% পর্যন্ত ডিসকাউন্ট কুপন জিততে পারেন!</p>
             <div class="spin-wrap">
               <div class="spin-pointer" aria-hidden="true"></div>
               <div class="spin-wheel" id="spinWheel" role="img" aria-label="Spin wheel — 5%, 10%, 15%, 20%, 10 taka off, try again">
@@ -3698,12 +3827,10 @@
         <button class="ff-option offer-option" type="button" data-open-offer="refer" data-ff-group="offer-refer" aria-expanded="false" aria-controls="referPanel" aria-label="Refer বোনাস — বন্ধুকে invite করে বোনাস পান">
           <span class="opt-top"><span class="opt-icon" aria-hidden="true">&#xE432;</span><span class="opt-count" data-bn="বোনাস ছাড়" data-en="Bonus Off">বোনাস ছাড়</span></span>
           <h3 data-bn="Refer বোনাস" data-en="Refer Bonus">Refer বোনাস</h3>
-          <p class="opt-sub" data-bn="বন্ধুর প্রথম অর্ডারে দুজনেই বোনাস।" data-en="Both get a bonus on a friend's first order.">বন্ধুর প্রথম অর্ডারে দুজনেই বোনাস।</p>
           <span class="opt-foot"><span class="opt-from" data-bn="লগইনে নিজের কোড" data-en="Your code after login">লগইনে নিজের কোড</span><span class="opt-go">Link দেখুন &#xE402;</span></span>
         </button>
         <div class="offer-panel" id="referPanel" hidden>
           <article class="x-card" id="referCard" style="--accent:#2ee6a8">
-            <p data-bn="লগইন করলে আপনার নিজের referral কোড তৈরি হবে — link কপি করে বা Telegram / WhatsApp-এ শেয়ার করে বন্ধুকে পাঠান।" data-en="Log in to get your own referral code — copy the link or share it to friends on Telegram / WhatsApp.">লগইন করলে আপনার নিজের referral কোড তৈরি হবে — link কপি করে বা Telegram / WhatsApp-এ শেয়ার করে বন্ধুকে পাঠান।</p>
             <div class="x-code"><code id="referCode">লগইন করুন</code><button type="button" id="copyReferBtn" data-bn="Link কপি" data-en="Copy Link">Link কপি</button></div>
             <p class="x-msg" id="referMsg" role="status" aria-live="polite"></p>
             <div class="x-row">
@@ -3716,12 +3843,11 @@
     </section>
 
     <section class="block" id="sec-track" aria-labelledby="trackTitle">
-      <div class="sec-head"><h2 id="trackTitle" data-bn="&#xE43E; অর্ডার ট্র্যাক করুন" data-en="&#xE43E; Track Your Order">&#xE43E; অর্ডার ট্র্যাক করুন</h2><p data-bn="অর্ডার নম্বর দিয়ে যেকোনো সময় অর্ডারের স্ট্যাটাস দেখুন।" data-en="Check any order status anytime with its order number.">অর্ডার নম্বর দিয়ে যেকোনো সময় অর্ডারের স্ট্যাটাস দেখুন।</p></div>
+      <div class="sec-head"><h2 id="trackTitle" data-bn="&#xE43E; অর্ডার ট্র্যাক করুন" data-en="&#xE43E; Track Your Order">&#xE43E; অর্ডার ট্র্যাক করুন</h2></div>
       <div class="x-grid">
         <article class="x-card" id="trackCard" style="--accent:#38d6ff">
           <span class="x-ic" aria-hidden="true">&#xE43E;</span>
           <h3 data-bn="অর্ডার ট্র্যাকিং" data-en="Order Tracking">অর্ডার ট্র্যাকিং</h3>
-          <p data-bn="অর্ডার নম্বর (যেমন BD21-ABC123) আর অর্ডারের মোবাইল নম্বর দিলেই স্ট্যাটাস দেখতে পাবেন — লগইন ছাড়াই।" data-en="Enter your order number (e.g. BD21-ABC123) and the mobile number used — no login needed.">অর্ডার নম্বর (যেমন BD21-ABC123) আর অর্ডারের মোবাইল নম্বর দিলেই স্ট্যাটাস দেখতে পাবেন — লগইন ছাড়াই।</p>
           <form id="trackForm" novalidate>
             <div class="x-field"><label for="trackOrderNo" data-bn="অর্ডার নম্বর" data-en="Order number">অর্ডার নম্বর</label><input id="trackOrderNo" type="text" autocomplete="off" maxlength="16" placeholder="BD21-XXXXXX" style="text-transform:uppercase"></div>
             <div class="x-field"><label for="trackMobile" data-bn="মোবাইল নম্বর" data-en="Mobile number">মোবাইল নম্বর</label><input id="trackMobile" type="tel" inputmode="tel" maxlength="14" placeholder="01XXXXXXXXX"></div>
@@ -3738,7 +3864,7 @@
     </section>
 
     <section class="block" id="sec-reviews" aria-labelledby="reviewsTitle">
-      <div class="sec-head"><h2 id="reviewsTitle" data-bn="&#xE40C; কাস্টমার রিভিউ" data-en="&#xE40C; Customer Reviews">&#xE40C; কাস্টমার রিভিউ</h2><p data-bn="অর্ডার সম্পন্ন হওয়ার পর আপনার অভিজ্ঞতা জানান — সাবমিট করলেই রিভিউ এখানে দেখাবে।" data-en="Share your experience after a completed order — your review appears here as soon as you submit it.">অর্ডার সম্পন্ন হওয়ার পর আপনার অভিজ্ঞতা জানান — সাবমিট করলেই রিভিউ এখানে দেখাবে।</p></div>
+      <div class="sec-head"><h2 id="reviewsTitle" data-bn="&#xE40C; কাস্টমার রিভিউ" data-en="&#xE40C; Customer Reviews">&#xE40C; কাস্টমার রিভিউ</h2></div>
       <div class="review-grid" id="reviewGrid"></div>
       <article class="x-card" style="--accent:#ffb400;margin-top:14px">
         <span class="x-ic" aria-hidden="true">&#xE416;</span>
@@ -3759,8 +3885,7 @@
     </section>
 
     <div class="countdown-bar" id="offerCountdownBar" aria-label="Offer countdown">
-      <div><div class="cd-title">&#xE407; <span data-bn="আজকের অফার শেষ হতে বাকি" data-en="Today's offer ends in">আজকের অফার শেষ হতে বাকি</span></div>
-      <div class="cd-sub" data-bn="BD21OFF5 কুপনে ৫% ছাড় + Spin &amp; Win ডিসকাউন্ট — আজ রাত ১২টার আগেই অর্ডার করুন!" data-en="5% off with BD21OFF5 + Spin &amp; Win discount — order before midnight!">BD21OFF5 কুপনে ৫% ছাড় + Spin &amp; Win ডিসকাউন্ট — আজ রাত ১২টার আগেই অর্ডার করুন!</div></div>
+      <div><div class="cd-title">&#xE407; <span data-bn="আজকের অফার শেষ হতে বাকি" data-en="Today's offer ends in">আজকের অফার শেষ হতে বাকি</span></div></div>
       <div class="cd-clock" role="timer" aria-label="Countdown timer">
         <div class="cd-unit"><b id="cdH">--</b><span data-bn="ঘণ্টা" data-en="HOURS">ঘণ্টা</span></div>
         <div class="cd-unit"><b id="cdM">--</b><span data-bn="মিনিট" data-en="MINUTES">মিনিট</span></div>
@@ -3776,19 +3901,19 @@
       <div class="why-grid">
         <div class="why-card" style="--why-accent:#ff8a00;--why-soft:rgba(255,138,0,.14)">
           <span class="why-ic" style="background:linear-gradient(135deg,#ff8a00,#e62e1b)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span>
-          <div><h3>দ্রুত ডেলিভারি<small>Fast Delivery</small></h3><p id="whyFastPay">কয়েক ট্যাপে অর্ডার করুন, 01859588571 নম্বরে Send Money করে TrxID দিন — পেমেন্ট কনফার্ম হলেই যত দ্রুত সম্ভব টপ-আপ আপনার অ্যাকাউন্টে পৌঁছে যাবে।</p><span class="why-chip">&#xE412; UID-তে সরাসরি ডেলিভারি</span></div>
+          <div><h3>দ্রুত ডেলিভারি<small>Fast Delivery</small></h3><span class="why-chip">&#xE412; UID-তে সরাসরি ডেলিভারি</span></div>
         </div>
         <div class="why-card" style="--why-accent:#22c55e;--why-soft:rgba(34,197,94,.13)">
           <span class="why-ic" style="background:linear-gradient(135deg,#22c55e,#0e9f6e)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19"/></svg></span>
-          <div><h3>সহজ পেমেন্ট<small>Convenient Payments</small></h3><p id="whyEasyPay">বাংলাদেশের জনপ্রিয় সব মাধ্যমেই পেমেন্ট করা যায় — মোবাইল ব্যাংকিং থেকে Binance পর্যন্ত, যেটা আপনার সুবিধা।</p><span class="why-chip" id="whyPayChip">bKash • Nagad • Rocket • Upay • Binance</span></div>
+          <div><h3>সহজ পেমেন্ট<small>Convenient Payments</small></h3><span class="why-chip" id="whyPayChip">bKash • Nagad • Rocket • Upay • Binance</span></div>
         </div>
         <div class="why-card" style="--why-accent:#f04f86;--why-soft:rgba(240,79,134,.13)">
           <span class="why-ic" style="background:linear-gradient(135deg,#f04f86,#c2185b)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.8" fill="currentColor" stroke="none"/></svg></span>
-          <div><h3>সেরা দাম<small>Best Deals</small></h3><p>সবার জন্য ন্যায্য কম দাম — যত বেশি ডায়মন্ড কিনবেন, ছাড় তত বেশি। কুপন ও Spin &amp; Win-এ আরও ডিসকাউন্ট জিতুন।</p><span class="why-chip">&#xE409; 25 Diamond মাত্র ৳25 থেকে</span></div>
+          <div><h3>সেরা দাম<small>Best Deals</small></h3><span class="why-chip">&#xE409; 25 Diamond মাত্র ৳25 থেকে</span></div>
         </div>
         <div class="why-card" style="--why-accent:#2f9be8;--why-soft:rgba(47,155,232,.14)">
           <span class="why-ic" style="background:linear-gradient(135deg,#2f9be8,#1565c0)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4" height="6.5" rx="2"/><rect x="17.5" y="13" width="4" height="6.5" rx="2"/><path d="M19.5 19.5c0 1.7-1.8 2.5-4.5 2.5"/></svg></span>
-          <div><h3>লাইভ সাপোর্ট<small>Live Support</small></h3><p>কোনো সমস্যা হলে Telegram বা WhatsApp-এ মেসেজ দিন — অর্ডার নম্বর ও TrxID দিলে দ্রুত সমাধান করা হবে।</p><span class="why-chip">&#xE427; প্রতিদিন সকাল ১১টা – রাত ১০টা</span></div>
+          <div><h3>লাইভ সাপোর্ট<small>Live Support</small></h3><span class="why-chip">&#xE427; প্রতিদিন সকাল ১১টা – রাত ১০টা</span></div>
         </div>
       </div>
       <div class="why-cta">
@@ -3801,7 +3926,6 @@
         <button class="ff-option full" type="button" data-open-faq data-ff-group="faq" aria-label="সাধারণ প্রশ্ন (FAQ) — FAQ পেজ খুলুন">
           <span class="opt-top"><span class="opt-icon" aria-hidden="true">&#xE41C;</span><span class="opt-count" data-bn="৯টি প্রশ্ন" data-en="9 Questions">৯টি প্রশ্ন</span></span>
           <h3 id="faqTitle" data-bn="সাধারণ প্রশ্ন (FAQ)" data-en="Frequently Asked Questions">সাধারণ প্রশ্ন (FAQ)</h3>
-          <p class="opt-sub" data-bn="অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর — কার্ডে ক্লিক করলেই FAQ পেজ খুলবে।" data-en="Answers about ordering, payment, delivery and refunds — tap the card to open the FAQ page.">অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর — কার্ডে ক্লিক করলেই FAQ পেজ খুলবে।</p>
           <span class="opt-foot"><span class="opt-from">কিভাবে কিনবো • পেমেন্ট নম্বর • ডেলিভারি • কুপন ও ওয়ালেট</span><span class="opt-go">FAQ খুলুন &#xE401;</span></span>
         </button>
       </div>
@@ -3809,7 +3933,6 @@
 
     <section class="block app-download" aria-labelledby="appDownloadTitle">
       <button class="app-download-btn" type="button" data-open-app-download id="appDownloadTitle">&#xE43F; অ্যাপ ডাউনলোড করো</button>
-      <p class="app-download-note">BD21 Hasan Shop অ্যাপ মোবাইলে ইনস্টল করে সহজে অর্ডার করুন — একই দোকান, একই দাম, দ্রুত অর্ডার।</p>
     </section>
 
   </main>
@@ -3819,33 +3942,22 @@
  <div id="appDownloadView" class="appdl-view" hidden>
   <div class="appdl-head">
    <h1>&#xE43F; BD21 Hasan Shop অ্যাপ ডাউনলোড</h1>
-   <p>আমাদের ২ ধরনের অ্যাপ আছে — PWA আর WebView। দুটোতেই একই দোকান, একই দাম। কোনটা আপনার ফোনের জন্য ভালো হবে, নিচে প্রতিটার কাজ, সুবিধা আর অসুবিধা সহজ ভাষায় দেওয়া আছে। পছন্দেরটার বাটনে ক্লিক করলেই ইনস্টল বা ডাউনলোড শুরু হবে।</p>
   </div>
   <div class="appdl-grid">
    <article class="appdl-card">
     <span class="appdl-badge">&#xE40C; সবার জন্য সেরা</span>
     <h2>১. PWA অ্যাপ</h2>
-    <p><strong>কী এটা:</strong> ওয়েবসাইটটাই অ্যাপ হয়ে ফোনের হোম স্ক্রিনে বসে যায়। Play Store ছাড়াই সরাসরি এই পেজ থেকে ইনস্টল হয়, আর ওয়েবসাইটে যা আপডেট হবে অ্যাপেও সাথে সাথে পাবেন।</p>
-    <p><strong>কার জন্য:</strong> প্রায় সব Android ফোনের জন্য। যারা হালকা, দ্রুত আর ঝামেলাহীন অ্যাপ চান, তাদের জন্য এটাই প্রথম পছন্দ।</p>
-    <ul><li>সুবিধা: ইনস্টল এক ক্লিকে, জায়গা খুব কম লাগে, সবসময় আপডেটেড থাকে।</li>
-    <li>অসুবিধা: প্রথমবার ইনস্টলের সময় ইন্টারনেট লাগে, পুরোনো ব্রাউজারে ইনস্টল বাটন নাও আসতে পারে।</li></ul>
     <span class="appdl-size">সাইজ: প্রায় ০ MB (ইনস্টল) • APK নিলে ৩.৫ MB</span>
     <button class="appdl-btn" type="button" data-pwa-install>&#xE43F; PWA ইনস্টল করুন</button>
-    <p id="pwaInstallHelp" hidden>ইনস্টল বাটন সরাসরি আসে নাই। Chrome-এর উপরের ডানদিকের &#xE405; মেনুতে ক্লিক করে “Install app” বা “Add to Home screen” চাপুন — তাহলেই PWA অ্যাপ হোম স্ক্রিনে বসে যাবে।</p>
     <a class="appdl-btn alt" href="https://bd21hasan.github.io/BD21-Hasan.apk" download>&#xE41F; PWA APK ডাউনলোড (v4.0 মূল অ্যাপ)</a>
    </article>
    <article class="appdl-card">
     <span class="appdl-badge">&#xE421; WebView অ্যাপ</span>
     <h2>২. BD21 Hasan</h2>
-    <p><strong>কী এটা:</strong> অ্যাপের ভিতরে পুরো ওয়েবসাইটটাই খোলে — লগইন, অর্ডার, Add Money, FF ID Checker সব অ্যাপের ভিতর থেকেই করা যায়। Telegram/WhatsApp লিংকে ক্লিক করলে সেই অ্যাপে নিয়ে যাবে।</p>
-    <p><strong>কার জন্য:</strong> যারা ব্রাউজার ছাড়া আলাদা অ্যাপ আইকন থেকে পুরো দোকান ব্যবহার করতে চান, কিন্তু PWA ইনস্টল হচ্ছে না।</p>
-    <ul><li>সুবিধা: পুরো দোকান অ্যাপের ভিতরে, ওয়েবসাইট আপডেট হলেই অ্যাপেও আপডেট।</li>
-    <li>অসুবিধা: ইন্টারনেট ছাড়া চলে না, Native অ্যাপের চেয়ে একটু ধীর হতে পারে।</li></ul>
     <span class="appdl-size">সাইজ: ১.৭ MB • Android 7.0+</span>
     <a class="appdl-btn" href="https://bd21hasan.github.io/BD21-Hasan-WebView.apk" download>&#xE41F; BD21 Hasan APK ডাউনলোড</a>
    </article>
   </div>
-  <p class="appdl-note"><strong>কোনটা নেবেন?</strong> সাধারণ ব্যবহারের জন্য PWA ইনস্টল করুন — এটাই মূল অ্যাপ। PWA ইনস্টল না হলে BD21 Hasan অ্যাপ ব্যবহার করুন। APK ইনস্টলের সময় ফোন “Unknown apps” অনুমতি চাইলে Settings থেকে অনুমতি দিয়ে আবার ইনস্টল করুন। দুটো অ্যাপ একসাথে ফোনে রাখা যাবে, একটা আরেকটার জায়গা নেবে না।</p>
  </div>
 
 <div id="faqView" class="faq-view" hidden>
@@ -3853,7 +3965,6 @@
     <div class="faq-head">
       <span class="faq-head-ic" aria-hidden="true">&#xE41C;</span>
       <h1 data-bn="সাধারণ প্রশ্ন (FAQ)" data-en="Frequently Asked Questions (FAQ)">সাধারণ প্রশ্ন <span>(FAQ)</span></h1>
-      <p data-bn="অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর — যেকোনো প্রশ্নে ক্লিক করলেই উত্তর খুলবে।" data-en="Answers to the most common questions about ordering, payment, delivery and refunds — tap any question to open its answer.">অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর — যেকোনো প্রশ্নে ক্লিক করলেই উত্তর খুলবে।</p>
     </div>
       <div class="faq-list">
         <details class="faq-item" open><summary data-bn="কীভাবে ডায়মন্ড টপ-আপ করব?" data-en="How do I top up diamonds?">কীভাবে ডায়মন্ড টপ-আপ করব?</summary><div class="faq-a" id="faqHowToA" data-bn="পছন্দের অপশনে ক্লিক করুন &#xE401; UID দিয়ে Verify Name করুন &#xE401; মোবাইল নম্বর দিন &#xE401; প্যাকেজ সিলেক্ট করুন &#xE401; অর্ডার পেজে পেমেন্ট মাধ্যম সিলেক্ট করে সেখানে দেখানো নম্বরে দেখানো ধরনে (Send Money/Payment/Cash Out) টাকা পাঠান &#xE401; TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে অর্ডার সেভ হয়ে সাইটেই সফল বার্তা দেখাবে, আর ডেলিভারির অবস্থা “আমার অর্ডার”-এ দেখতে পাবেন।" data-en="Pick an option &#xE401; enter UID and Verify Name &#xE401; add your mobile &#xE401; select a package &#xE401; select a payment method on the order page and pay to the number and type (Send Money/Payment/Cash Out) shown there &#xE401; enter TrxID and press Buy Now. Submitting saves the order and shows success on this site, and you can see the delivery status in “My Orders”.">পছন্দের অপশনে ক্লিক করুন &#xE401; UID দিয়ে Verify Name করুন &#xE401; মোবাইল নম্বর দিন &#xE401; প্যাকেজ সিলেক্ট করুন &#xE401; অর্ডার পেজে পেমেন্ট মাধ্যম সিলেক্ট করে সেখানে দেখানো নম্বরে দেখানো ধরনে (Send Money/Payment/Cash Out) টাকা পাঠান &#xE401; TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে অর্ডার সেভ হয়ে সাইটেই সফল বার্তা দেখাবে, আর ডেলিভারির অবস্থা “আমার অর্ডার”-এ দেখতে পাবেন।</div></details>
@@ -3874,16 +3985,12 @@
     <div class="faq-head">
       <span class="faq-head-ic" aria-hidden="true">&#xE435;</span>
       <h1>Add Money <span>— Wallet ব্যালান্স</span></h1>
-      <p data-bn="আগে টাকা Add করে রাখুন — পরে অর্ডারের সময় Wallet দিয়ে পেমেন্ট করলে TrxID লাগবে না। ব্যালান্স Add-এর অনুরোধ Admin যাচাই করে Completed করলেই ব্যালান্স যোগ হবে।" data-en="Add balance in advance — then pay orders from your wallet with no TrxID needed. Balance is credited once Admin verifies and completes your request.">আগে টাকা Add করে রাখুন — পরে অর্ডারের সময় Wallet দিয়ে পেমেন্ট করলে TrxID লাগবে না। ব্যালান্স Add-এর অনুরোধ Admin যাচাই করে Completed করলেই ব্যালান্স যোগ হবে।</p>
     </div>
     <article class="x-card" id="walletCard" style="--accent:#2ee6a8">
       <span class="x-ic" aria-hidden="true">&#xE430;</span>
       <h3 data-bn="আমার Wallet ব্যালান্স" data-en="My Wallet Balance">আমার Wallet ব্যালান্স</h3>
       <div class="wallet-balance"><span style="font-size:34px" aria-hidden="true">&#xE430;</span><span><span class="wb-num" id="walletBalance">৳0</span><br><span class="wb-label" id="walletBalanceLabel" data-bn="লগইন করলে ব্যালান্স দেখাবে" data-en="Log in to see your balance">লগইন করলে ব্যালান্স দেখাবে</span></span></div>
       <ol class="am-steps">
-        <li><b>1</b><span id="amStep1" data-bn="নিচের নম্বরে bKash / Nagad / Rocket / Upay দিয়ে Send Money করুন।" data-en="Send Money to the number below via bKash / Nagad / Rocket / Upay.">নিচের নম্বরে bKash / Nagad / Rocket / Upay দিয়ে Send Money করুন।</span></li>
-        <li><b>2</b><span data-bn="পরিমাণ, পেমেন্ট মাধ্যম, মোবাইল নম্বর আর TrxID দিয়ে অনুরোধ পাঠান।" data-en="Enter the amount, payment method, mobile number and TrxID, then send the request.">পরিমাণ, পেমেন্ট মাধ্যম, মোবাইল নম্বর আর TrxID দিয়ে অনুরোধ পাঠান।</span></li>
-        <li><b>3</b><span data-bn="Admin যাচাই করে Completed করলেই টাকা Wallet ব্যালান্সে যোগ হবে।" data-en="Once Admin verifies and completes it, the money is added to your wallet balance.">Admin যাচাই করে Completed করলেই টাকা Wallet ব্যালান্সে যোগ হবে।</span></li>
       </ol>
       <form id="walletForm" novalidate>
         <div class="x-field"><label for="walletAmount" data-bn="কত টাকা Add করবেন? (৳)" data-en="Amount to add (৳)">কত টাকা Add করবেন? (৳)</label><input id="walletAmount" type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="যেমন: 200">
@@ -3918,7 +4025,6 @@
 <div id="checkerView" class="checker-view" hidden>
   <div class="fft-inner checker" id="checker">
     <h1 id="checkerTitle">Free Fire <span class="tool-grad">ID Checker</span> BD — Check Any Player UID</h1>
-    <p class="fft-lead">UID দিলেই প্লেয়ারের সম্পূর্ণ পাবলিক প্রোফাইল দেখুন — ইন-গেম নাম, লেভেল, EXP, লাইক, BR ও CS র‍্যাংক পয়েন্ট, ক্রেডিট স্কোর, অ্যাকাউন্টের বয়স, শেষ লগইন, বায়ো, পেট আর গিল্ডসহ সব তথ্য। ডায়মন্ড টপ-আপের আগে সঠিক অ্যাকাউন্ট কিনা মিলিয়ে নিন — সব সার্ভারে কাজ করে, লগইন বা পাসওয়ার্ড লাগবে না, শুধু Player ID (UID) দিলেই হবে।</p>
     <p class="fft-byline"><img loading="lazy" decoding="async" src="img/logo.jpg" alt="" width="24" height="24"> By <strong>BD21 Hasan</strong> · 100% free, no password needed</p>
 
     <div class="fft-card">
@@ -3927,7 +4033,6 @@
           <span class="fft-head-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span>
           <div>
             <h2>Find a Free Fire Player</h2>
-            <p>Enter a valid UID to load the full public profile.</p>
           </div>
           <span class="fft-free">100% FREE</span>
         </div>
@@ -3946,7 +4051,6 @@
           </div>
           <div class="fft-panel-row">
             <button type="button" class="fft-how-btn" id="howUidBtn" aria-haspopup="dialog">How to find your UID?</button>
-            <span class="fft-panel-note">শুধু নম্বর লিখুন — পাসওয়ার্ড লাগবে না।</span>
           </div>
           <button type="submit" class="submit-btn fft-submit" id="submitBtn"><span class="fft-btn-ic" aria-hidden="true">&#xE406;</span><span class="fft-btn-label">Check Player Info</span><span class="fft-btn-ic" aria-hidden="true">&#xE401;</span></button>
           <p class="msg" id="msg" role="status" aria-live="polite"></p>
@@ -3966,7 +4070,6 @@
       <div class="fft-need-text">
         <p class="fft-need-kicker">NEED DIAMONDS?</p>
         <h2>Top up Free Fire diamonds</h2>
-        <p>Top up with just your Player ID. No password needed. BD21 Hasan-এ Diamond প্যাকেজ মাত্র ৳25 থেকে — bKash / Nagad / Rocket-এ পেমেন্ট করুন।</p>
       </div>
       <button type="button" class="fft-need-btn" data-open-product="75" data-ff-group="diamond">&#xE409; Diamond Top Up &#xE401;</button>
     </div>
@@ -3976,48 +4079,14 @@
       <div class="fft-need-text">
         <p class="fft-need-kicker">FREE TOOL</p>
         <h2>Player Card Maker</h2>
-        <p>একই UID দিয়ে আপনার নাম, লেভেল ও র‍্যাংকসহ সুন্দর প্লেয়ার কার্ড বানান — PNG ডাউনলোড করে বন্ধুদের শেয়ার করুন।</p>
       </div>
       <button type="button" class="fft-need-btn" data-open-playercard>কার্ড বানান &#xE401;</button>
     </div>
-
-    <section class="fft-how" aria-labelledby="fftHowTitle">
-      <h2 id="fftHowTitle">How to use the Free Fire ID checker</h2>
-      <p class="fft-how-sub">মাত্র ৪ ধাপে যেকোনো প্লেয়ারের UID চেক করে সঠিক অ্যাকাউন্টে টপ-আপ করুন।</p>
-      <div class="fft-how-grid">
-        <div class="fft-how-card">
-          <span class="fft-how-num" aria-hidden="true">1</span>
-          <h3>Copy your UID</h3>
-          <p>In Free Fire, tap your profile banner and copy the number under your nickname. গেমের লবিতে প্রোফাইলে ট্যাপ করলেই নামের নিচে UID দেখতে পাবেন।</p>
-        </div>
-        <div class="fft-how-card">
-          <span class="fft-how-num" aria-hidden="true">2</span>
-          <h3>Paste and check</h3>
-          <p>Paste it into the box above and tap “Check Player Info”. Only numbers are accepted.</p>
-        </div>
-        <div class="fft-how-card">
-          <span class="fft-how-num" aria-hidden="true">3</span>
-          <h3>Confirm the name</h3>
-          <p>Make sure the name shown is exactly your in-game nickname before you buy anything — নাম, লেভেল ও র‍্যাংক মিলিয়ে নিন।</p>
-        </div>
-        <div class="fft-how-card">
-          <span class="fft-how-num" aria-hidden="true">4</span>
-          <h3>Top up that ID</h3>
-          <p>নাম ঠিক থাকলে সেই UID-তেই BD21 Hasan থেকে Diamond Top Up করুন — ডায়মন্ড সঠিক অ্যাকাউন্টেই পৌঁছাবে।</p>
-        </div>
-      </div>
-    </section>
   </div>
   <div class="uid-modal-backdrop" id="uidModal" hidden>
     <div class="uid-modal" role="dialog" aria-modal="true" aria-labelledby="uidModalTitle">
       <button type="button" class="close-x" id="uidModalClose" aria-label="বন্ধ করুন">&#xE419;</button>
       <h3 id="uidModalTitle">How to find your Free Fire UID?</h3>
-      <p class="uid-modal-sub">মাত্র ৩ ধাপে আপনার UID খুঁজে পাবেন:</p>
-      <ol class="fft-steps">
-        <li><span><strong>Free Fire গেমটি খুলুন</strong> এবং লবির উপরে বাম পাশে আপনার প্রোফাইল ব্যানারে ট্যাপ করুন।</span></li>
-        <li><span>আপনার নামের নিচেই <strong>UID</strong> দেখতে পাবেন — পাশের কপি আইকনে ট্যাপ করে কপি করুন।</span></li>
-        <li><span>এখানে এসে UID-টি <strong>Paste</strong> করুন এবং <strong>Check Player Info</strong> বাটনে ক্লিক করুন।</span></li>
-      </ol>
       <button type="button" class="uid-modal-ok" id="uidModalOk">বুঝেছি, UID চেক করি</button>
     </div>
   </div>
@@ -4026,7 +4095,6 @@
 <div id="playerCardView" class="pc-view" hidden>
   <div class="pc-inner">
     <h1>Free Fire <span class="tool-grad">Player Card</span> Maker</h1>
-    <p class="fft-lead">UID দিন, পছন্দের ব্যাকগ্রাউন্ড আর স্টাইল বেছে নিন — আপনার নাম, লেভেল, লাইক, BR/CS র‍্যাংক ও গিল্ড দিয়ে সুন্দর প্লেয়ার কার্ড তৈরি হয়ে যাবে। কার্ডের কোণায় BD21 Hasan-এর ছোট লোগো থাকবে।</p>
     <p class="fft-byline"><img loading="lazy" decoding="async" src="img/logo.jpg" alt="" width="24" height="24"> By <strong>BD21 Hasan</strong> · 100% free, no password needed</p>
 
     <div class="pc-card">
@@ -4035,13 +4103,12 @@
           <span class="fft-head-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16.5c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M15 10h4M15 13.5h4"/></svg></span>
           <div>
             <h2>Make Your Player Card</h2>
-            <p>Enter your UID — we load your public profile onto the card.</p>
           </div>
           <span class="fft-free">100% FREE</span>
         </div>
         <div class="pc-step-head">
           <span class="pc-step-num" aria-hidden="true">1</span>
-          <div><strong>UID দিন</strong><span class="pc-step-sub">আপনার Free Fire UID লিখে Make Card চাপুন — পাসওয়ার্ড লাগবে না।</span></div>
+          <div><strong>UID দিন</strong></div>
         </div>
         <div class="pc-panel">
           <div class="field">
@@ -4058,7 +4125,7 @@
 
       <div class="pc-step-head">
         <span class="pc-step-num" aria-hidden="true">2</span>
-        <div><strong id="pcBgLabel">Background — ব্যাকগ্রাউন্ড বেছে নিন</strong><span class="pc-step-sub">পছন্দের রঙ বেছে নিন, অথবা Upload দিয়ে নিজের ছবি দিন।</span></div>
+        <div><strong id="pcBgLabel">Background — ব্যাকগ্রাউন্ড বেছে নিন</strong></div>
       </div>
       <div class="pc-bg-grid" role="group" aria-labelledby="pcBgLabel" id="pcBgGrid">
         <button type="button" class="pc-bg-btn" data-pc-bg="squad" aria-pressed="true">Squad</button>
@@ -4073,7 +4140,7 @@
 
       <div class="pc-step-head">
         <span class="pc-step-num" aria-hidden="true">3</span>
-        <div><strong id="pcStyleLabel">Card Style — কার্ডের স্টাইল</strong><span class="pc-step-sub">Classic, Centered বা Banner — যেটা ভালো লাগে বেছে নিন।</span></div>
+        <div><strong id="pcStyleLabel">Card Style — কার্ডের স্টাইল</strong></div>
       </div>
       <div class="pc-style-row" role="group" aria-labelledby="pcStyleLabel" id="pcStyleRow">
         <button type="button" class="pc-style-btn" data-pc-style="classic" aria-pressed="true">Classic</button>
@@ -4093,7 +4160,7 @@
       </div>
       <div class="pc-step-head">
         <span class="pc-step-num" aria-hidden="true">4</span>
-        <div><strong>Preview — আপনার কার্ড</strong><span class="pc-step-sub">কার্ড তৈরি হলে নিচ থেকে PNG ডাউনলোড বা শেয়ার করুন।</span></div>
+        <div><strong>Preview — আপনার কার্ড</strong></div>
         <span class="pc-step-size">PNG · 1200 × 630</span>
       </div>
       <div class="pc-preview-wrap">
@@ -4107,7 +4174,7 @@
             <div class="pc-id">
               <p class="pc-name" id="pcName">Your Player Name</p>
               <p class="pc-uid">UID <strong id="pcUid">—</strong></p>
-              <p class="pc-sub" id="pcSub">UID দিয়ে Make Card চাপুন — আপনার তথ্য এখানে বসবে</p>
+              <p class="pc-sub" id="pcSub"></p>
             </div>
           </div>
           <div class="pc-stats">
@@ -4154,7 +4221,6 @@
         <button type="button" class="pc-download" id="pcDownloadBtn" disabled>&#xE41F; Download PNG</button>
         <button type="button" class="pc-share" id="pcShareBtn" disabled>Share Card</button>
       </div>
-      <p class="pc-hint">&#xE433; কার্ড তৈরি হলে <strong>Download PNG</strong> (1200 × 630) দিয়ে ছবি সেভ করুন, অথবা <strong>Share</strong> করে বন্ধুদের পাঠান। নিজের ছবি ব্যাকগ্রাউন্ড হিসেবে দিতে ধাপ ২-এ Upload বেছে নিন।</p>
     </div>
 
     <div class="fft-need tool-cross-checker">
@@ -4162,7 +4228,6 @@
       <div class="fft-need-text">
         <p class="fft-need-kicker">FREE TOOL</p>
         <h2>FF ID Checker</h2>
-        <p>টপ-আপের আগে UID দিয়ে প্লেয়ারের নাম, লেভেল, র‍্যাংক ও গিল্ডের পুরো তথ্য চেক করে নিন।</p>
       </div>
       <button type="button" class="fft-need-btn" data-open-checker>UID চেক করুন &#xE401;</button>
     </div>
@@ -4172,7 +4237,6 @@
       <div class="fft-need-text">
         <p class="fft-need-kicker">NEED DIAMONDS?</p>
         <h2>Top up Free Fire diamonds</h2>
-        <p>শুধু Player ID দিয়েই টপ-আপ করুন, পাসওয়ার্ড লাগবে না। BD21 Hasan-এ Diamond প্যাকেজ মাত্র ৳25 থেকে — bKash / Nagad / Rocket-এ পেমেন্ট করুন।</p>
       </div>
       <button type="button" class="fft-need-btn" data-open-product="75" data-ff-group="diamond">&#xE409; Diamond Top Up &#xE401;</button>
     </div>
@@ -4252,7 +4316,6 @@
   <div class="wrap">
     <div class="orders-head">
       <h1>Admin — অর্ডার ও প্যাকেজ</h1>
-      <p>এখান থেকে সব কাস্টমারের অর্ডারের স্ট্যাটাস আপডেট করুন, আর প্যাকেজের নাম ও দাম বাড়ানো-কমানো কিংবা নতুন প্যাকেজ যোগ করুন। দাম বদলালেই ওয়েবসাইটে নতুন দাম দেখাবে।</p>
     </div>
     <div class="admin-tabs" role="tablist" aria-label="Admin অপশন">
       <button type="button" role="tab" id="adminTabOrders" aria-selected="true">&#xE43E; সব অর্ডার</button>
@@ -4265,6 +4328,7 @@
       <button type="button" role="tab" id="adminTabCustomers" aria-selected="false">&#xE432; কাস্টমার লিস্ট</button>
       <button type="button" role="tab" id="adminTabReviews" aria-selected="false">&#xE40C; রিভিউ</button>
       <button type="button" role="tab" id="adminTabAnalytics" aria-selected="false">&#xE43A; ভিজিটর ও অ্যাকাউন্ট</button>
+      <button type="button" role="tab" id="adminTabChat" aria-selected="false" data-no-i18n>Bot চ্যাট</button>
     </div>
 
     <div id="adminOrdersPanel">
@@ -4285,13 +4349,11 @@
 
       <div class="pkg-admin-card" id="pkgSeedCard" hidden>
         <h2>প্রথমবার সেটআপ</h2>
-        <p>এখনো কোনো প্যাকেজ যোগ করা হয়নি, তাই ওয়েবসাইটে আগের দামগুলোই দেখাচ্ছে। নিচের বাটনে চাপ দিলে বর্তমান সব প্যাকেজ ও দাম এখানে চলে আসবে — তারপর থেকে এখান থেকেই দাম বাড়াতে-কমাতে ও নতুন প্যাকেজ যোগ করতে পারবেন।</p>
         <button class="pkg-seed-btn" id="seedPackagesBtn" type="button">বর্তমান প্যাকেজগুলো যোগ করুন</button>
       </div>
 
       <form class="pkg-admin-card" id="addPackageForm" novalidate>
         <h2>&#xE41D; নতুন প্যাকেজ যোগ করুন</h2>
-        <p>কোন অপশনে প্যাকেজটা যাবে বেছে নিন, প্যাকেজের নাম ও দাম (টাকায়) লিখে যোগ করুন। একদম নতুন অপশন চাইলে “+ নতুন অপশন তৈরি করুন” বেছে নিন — হোমপেজে নতুন কার্ড তৈরি হয়ে যাবে, আর নিচের তালিকা থেকে অপশনের নাম বদলানো, বন্ধ করা বা মুছে ফেলাও যাবে।</p>
         <div class="pkg-add-grid">
           <div class="pkg-field">
             <label for="newPkgGroup">অপশন / গ্রুপ</label>
@@ -4324,7 +4386,6 @@
               <label for="newOptName">নতুন অপশনের নাম</label>
               <input id="newOptName" type="text" placeholder="যেমন: Evo Gun Vault / Weekly Lite / Pet Top Up" autocomplete="off" maxlength="60">
             </div>
-            <p class="new-opt-hint">এই নাম ও আইকন দিয়ে হোমপেজে নতুন অপশন কার্ড আসবে (FF ID Checker-এর আগে)। নিচে এই অপশনের প্রথম প্যাকেজের নাম ও দাম দিয়ে “যোগ করুন” চাপলেই অপশনটা তৈরি হয়ে যাবে।</p>
           </div>
           <div class="pkg-field">
             <label for="newPkgType">কেনার ধরন (Purchase Type)</label>
@@ -4351,7 +4412,6 @@
       </div>
       <div class="admin-card" style="margin:12px 0;padding:14px">
         <h3>&#xE448; অপশন কার্ডের ছবি</h3>
-        <p>ছবির link বসিয়ে Save করুন। ছবি device অনুযায়ী auto resize হবে। খালি রাখলে default ছবি দেখাবে।</p>
         <div id="adminOptionImages"></div>
         <button type="button" class="admin-refresh" id="adminOptionImagesSave">&#xE437; ছবি Save করুন</button>
         <p class="admin-msg" id="adminOptionImagesMsg" role="status" aria-live="polite"></p>
@@ -4363,7 +4423,6 @@
       <p class="admin-msg" id="adminPaymentMsg" role="status" aria-live="polite"></p>
       <form class="pkg-admin-card" id="paymentAdminForm" novalidate>
         <h2>&#xE436; পেমেন্ট নম্বর ও ধরন সেট করুন</h2>
-        <p>প্রতিটা পেমেন্ট মাধ্যমের জন্য আলাদা করে <strong>নম্বর</strong> বসান, আর কাস্টমার সেই নম্বরে কীভাবে টাকা পাঠাবে তা বেছে দিন — <strong>Send Money</strong> (পার্সোনাল নম্বর), <strong>Payment</strong> (মার্চেন্ট নম্বর) নাকি <strong>Cash Out</strong> (এজেন্ট নম্বর)। কোনো মাধ্যম ব্যবহার না করলে সেটা <strong>বন্ধ</strong> করে দিন — কাস্টমার পেমেন্টের জায়গায় সেটা আর দেখতে পাবে না। “সেভ করুন” চাপলেই অর্ডার পেজ, Add Money, অর্ডারের বিবরণ, FAQ আর Payment Guide — সব জায়গায় নতুন নম্বর ও ধরনই দেখাবে। Wallet ব্যালান্স সবসময় চালু থাকে।</p>
         <div id="adminPayList"></div>
         <div class="pay-admin-actions">
           <button class="pkg-add-btn" type="submit" id="savePaymentBtn">&#xE437; পেমেন্ট সেটিংস সেভ করুন</button>
@@ -4376,7 +4435,6 @@
       <p class="admin-msg" id="adminNoticeMsg" role="status" aria-live="polite"></p>
       <form class="pkg-admin-card" id="noticeAdminForm" novalidate>
         <h2>&#xE43D; NOTICE বদলান</h2>
-        <p>নিচে নতুন NOTICE লিখে সেভ করুন — হোমপেজের উপরে running NOTICE-এ সবাই নতুন লেখাটাই দেখবে।</p>
         <label class="notice-admin-label" for="adminNoticeText">NOTICE-এর লেখা</label>
         <textarea class="notice-admin-textarea" id="adminNoticeText" rows="4" maxlength="1000" placeholder="যেমন: আজকের অফার — 115 Diamond মাত্র ৳85!"></textarea>
         <button class="pkg-seed-btn" id="saveNoticeBtn" type="submit">NOTICE সেভ করুন</button>
@@ -4387,7 +4445,6 @@
       <p class="admin-msg" id="adminCouponMsg" role="status" aria-live="polite"></p>
       <form class="pkg-admin-card" id="addCouponForm" novalidate>
         <h2>&#xE425; নতুন কুপন কোড বানান</h2>
-        <p>কুপন বানালে কাস্টমার অর্ডারের সময় কোড বসিয়ে ডিসকাউন্ট পাবে। যেমন: BD21OFF10 = ১০% ছাড়।</p>
         <div class="pkg-add-grid">
           <div class="pkg-field"><label for="newCouponCode">কুপন কোড</label><input id="newCouponCode" type="text" placeholder="যেমন: BD21OFF10" autocomplete="off" maxlength="24" style="text-transform:uppercase"></div>
           <div class="pkg-field"><label for="newCouponType">ডিসকাউন্টের ধরন</label>
@@ -4408,33 +4465,27 @@
       <p class="admin-msg" id="adminOffersMsg" role="status" aria-live="polite"></p>
       <div class="pkg-admin-card">
         <h2>&#xE423; অফার ও সুবিধা সেকশন ON/OFF</h2>
-        <p>বন্ধ করলে হোমপেজ থেকে পুরো “&#xE423; অফার ও সুবিধা” সেকশনটা (কুপন কোড, Spin &amp; Win ও Refer বোনাস কার্ড) লুকিয়ে যাবে, আর মেনু থেকেও ওই অপশনগুলো আসবে না। অর্ডারের সময় কুপন কোড বসানোসহ বাকি সবকিছু আগের মতোই থাকবে। চালু করলেই সেকশনটা আবার আগের মতো ফিরে আসবে। সুইচে চাপ দিলেই সেভ হয়ে লাইভ হবে।</p>
         <div class="spin-toggle-row">
           <div class="st-text">
             <strong id="offersToggleState">অফার ও সুবিধা এখন চালু আছে &#xE414;</strong>
-            <span id="offersToggleHint">হোমপেজে কুপন কোড, Spin &amp; Win ও Refer বোনাস কার্ড দেখাচ্ছে।</span>
           </div>
           <button type="button" class="spin-switch" id="offersToggleBtn" aria-pressed="true" aria-label="অফার ও সুবিধা সেকশন চালু বা বন্ধ করুন"><span class="knob" aria-hidden="true"></span><span id="offersToggleBtnText">ON — চালু</span></button>
         </div>
       </div>
       <div class="pkg-admin-card">
         <h2>&#xE425; কুপন অপশন ON/OFF</h2>
-        <p>শুধু “কুপন কোড” অপশনটার আলাদা সুইচ। বন্ধ করলে হোমপেজের “&#xE423; অফার ও সুবিধা” থেকে শুধু কুপন কার্ডটা লুকিয়ে যাবে (মেনু ও সার্চ থেকেও আসবে না) — Spin &amp; Win আর Refer বোনাস আগের মতোই থাকবে, অর্ডারের সময় কুপন কোড বসানোও চালু থাকবে। চালু করলেই কুপন কার্ড আবার আগের জায়গায় ফিরে আসবে। পুরো সেকশনের উপরের সুইচটা এর থেকে সম্পূর্ণ আলাদা। সুইচে চাপ দিলেই সেভ হয়ে লাইভ হবে।</p>
         <div class="spin-toggle-row">
           <div class="st-text">
             <strong id="couponToggleState">কুপন অপশন এখন চালু আছে &#xE414;</strong>
-            <span id="couponToggleHint">হোমপেজে কুপন কোড কার্ড দেখাচ্ছে।</span>
           </div>
           <button type="button" class="spin-switch" id="couponToggleBtn" aria-pressed="true" aria-label="কুপন অপশন চালু বা বন্ধ করুন"><span class="knob" aria-hidden="true"></span><span id="couponToggleBtnText">ON — চালু</span></button>
         </div>
       </div>
       <div class="pkg-admin-card">
         <h2>&#xE407; অফার কাউন্টডাউন ON/OFF</h2>
-        <p>হোমপেজের “&#xE407; আজকের অফার শেষ হতে বাকি” লাল কাউন্টডাউন ব্যানারটার (BD21OFF5 কুপনে ৫% ছাড় + Spin &amp; Win ডিসকাউন্ট, ঘণ্টা/মিনিট/সেকেন্ড ও “এখনই অর্ডার করুন” বাটন) আলাদা সুইচ। বন্ধ করলে শুধু ওই ব্যানারটাই লুকিয়ে যাবে — অফার ও সুবিধা সেকশন, কুপন, Spin, অর্ডারের কুপন কোডসহ বাকি সবকিছু আগের মতোই থাকবে। চালু করলেই ব্যানারটা আগের জায়গায় হুবহু ফিরে আসবে। সুইচে চাপ দিলেই সেভ হয়ে লাইভ হবে।</p>
         <div class="spin-toggle-row">
           <div class="st-text">
             <strong id="countdownToggleState">অফার কাউন্টডাউন এখন চালু আছে &#xE414;</strong>
-            <span id="countdownToggleHint">হোমপেজে “আজকের অফার শেষ হতে বাকি” ব্যানার দেখাচ্ছে।</span>
           </div>
           <button type="button" class="spin-switch" id="countdownToggleBtn" aria-pressed="true" aria-label="অফার কাউন্টডাউন ব্যানার চালু বা বন্ধ করুন"><span class="knob" aria-hidden="true"></span><span id="countdownToggleBtnText">ON — চালু</span></button>
         </div>
@@ -4443,18 +4494,15 @@
       <p class="admin-msg" id="adminSpinMsg" role="status" aria-live="polite"></p>
       <div class="pkg-admin-card">
         <h2>&#xE426; Spin &amp; Win চালু / বন্ধ করুন</h2>
-        <p>বন্ধ করলে হোমপেজ থেকে Spin কার্ডটা পুরোপুরি লুকিয়ে যাবে — কাস্টমার আর Spin করতে পারবে না। চালু করলে আবার হোমপেজে দেখাবে। বাটনে চাপ দিলেই সেভ হয়ে লাইভ হবে।</p>
         <div class="spin-toggle-row">
           <div class="st-text">
             <strong id="spinToggleState">Spin এখন চালু আছে &#xE414;</strong>
-            <span id="spinToggleHint">হোমপেজে Spin &amp; Win কার্ড দেখাচ্ছে, কাস্টমার প্রতিদিন একবার Spin করতে পারছে।</span>
           </div>
           <button type="button" class="spin-switch" id="spinToggleBtn" aria-pressed="true" aria-label="Spin চালু বা বন্ধ করুন"><span class="knob" aria-hidden="true"></span><span id="spinToggleBtnText">ON — চালু</span></button>
         </div>
       </div>
       <form class="pkg-admin-card" id="spinAdminForm" novalidate>
         <h2>&#xE423; Spin-এর ভিতরের অপশন (প্রাইজ) বদলান</h2>
-        <p>চাকার প্রতিটা ঘরের নাম, প্রাইজের ধরন ও পরিমাণ বদলাতে পারবেন, নতুন ঘর যোগ করতে বা ঘর মুছে ফেলতেও পারবেন (কমপক্ষে ২টা, সর্বোচ্চ ১২টা ঘর)। <strong>Chance weight</strong> যত বেশি, সেই প্রাইজ ওঠার সম্ভাবনা তত বেশি — যেমন weight 35 মানে মোট weight-এর তুলনায় প্রায় ৩৫ ভাগ সুযোগ। ডানদিকে প্রতিটা ঘরের আসল সম্ভাবনা (%) দেখাচ্ছে। বদলে “সেভ করুন” চাপলেই হোমপেজের চাকায় নতুন অপশনগুলো দেখাবে।</p>
         <div class="spin-seg-head" aria-hidden="true"><span>ঘরের নাম (চাকায় দেখাবে)</span><span>প্রাইজের ধরন</span><span>পরিমাণ</span><span>Chance weight</span><span>সম্ভাবনা</span><span></span></div>
         <div id="adminSpinSegList"></div>
         <div class="spin-admin-actions">
@@ -4471,7 +4519,6 @@
     <div id="adminReportPanel" hidden>
       <p class="admin-msg" id="adminReportMsg" role="status" aria-live="polite"></p>
       <div class="admin-toolbar">
-        <p class="admin-count" style="margin:0;flex:1 1 220px">সম্পন্ন অর্ডার থেকে হিসাব করা — Wallet Add ব্যালান্স আলাদা দেখানো হয়েছে।</p>
         <button class="admin-refresh" id="adminReportRefreshBtn" type="button">&#xE404; রিফ্রেশ</button>
       </div>
       <div id="adminReportContent"></div>
@@ -4491,7 +4538,6 @@
       <p class="admin-msg" id="adminReviewMsg" role="status" aria-live="polite"></p>
       <div class="pkg-admin-card">
         <h2>&#xE40C; সব রিভিউ</h2>
-        <p>কাস্টমারের সাবমিট করা রিভিউ অটো হোমপেজের “কাস্টমার রিভিউ” অংশে দেখায় (সর্বশেষ ৬টি)। অপ্রয়োজনীয় রিভিউ নিচের তালিকা থেকে “মুছে ফেলুন” চাপলেই সাইট থেকে সরে যাবে।</p>
         <div id="adminReviewList"></div>
       </div>
     </div>
@@ -4499,10 +4545,38 @@
     <div id="adminAnalyticsPanel" hidden>
       <p class="admin-msg" id="adminAnalyticsMsg" role="status" aria-live="polite"></p>
       <div class="admin-toolbar">
-        <p class="admin-count" style="margin:0;flex:1 1 220px">আজ (Daily), শেষ ৭ দিন (Weekly), এই মাস (Monthly) ও এই বছর (Yearly) — কতজন ওয়েবসাইট ভিজিট করেছে, কতজন অ্যাকাউন্ট খুলেছে, আর কতজন অ্যাকাউন্ট খুলতে গিয়ে আটকে গেছে। হিসাব বাংলাদেশের সময় (Asia/Dhaka) অনুযায়ী।</p>
         <button class="admin-refresh" id="adminAnalyticsRefreshBtn" type="button">&#xE404; রিফ্রেশ</button>
       </div>
       <div id="adminAnalyticsContent"></div>
+      </div>
+    </div>
+
+    <div id="adminChatPanel" data-no-i18n hidden>
+      <p class="admin-msg" id="adminChatMsg" role="status" aria-live="polite"></p>
+      <div class="admin-toolbar">
+        <button class="admin-refresh" id="adminChatRefreshBtn" type="button">রিফ্রেশ</button>
+        <button class="admin-refresh" id="adminChatNotifyBtn" type="button">Chat Notification চালু করুন</button>
+      </div>
+      <div class="admin-chat-grid">
+        <div style="display:grid;gap:14px;min-width:0">
+          <section class="admin-chat-card" aria-label="কাস্টমার চ্যাট লিস্ট">
+            <h2>কাস্টমার চ্যাট</h2>
+            <div class="admin-chat-list" id="adminChatSessions"><p class="admin-chat-empty">লোড হচ্ছে…</p></div>
+          </section>
+          <section class="admin-chat-card" aria-label="Notification লিস্ট">
+            <h2>Notification</h2>
+            <div class="admin-chat-list" id="adminChatNotifs"><p class="admin-chat-empty">লোড হচ্ছে…</p></div>
+            <button class="admin-refresh" id="adminNotifReadBtn" type="button" style="margin-top:10px">সব পড়া হয়েছে</button>
+          </section>
+        </div>
+        <section class="admin-chat-card" aria-label="চ্যাট কথোপকথন">
+          <h2 id="adminChatTitle">একটি চ্যাট বেছে নিন</h2>
+          <div class="admin-chat-msgs" id="adminChatMsgs"><p class="admin-chat-empty">চ্যাট বেছে নিন।</p></div>
+          <form class="admin-chat-reply" id="adminChatReplyForm">
+            <input id="adminChatReplyInput" type="text" autocomplete="off" maxlength="1000" placeholder="Admin হিসেবে উত্তর লিখুন…" aria-label="Admin উত্তর">
+            <button type="submit" id="adminChatReplyBtn">পাঠান</button>
+          </form>
+        </section>
       </div>
     </div>
   </div>
@@ -4514,7 +4588,6 @@
     <div class="footer-cols">
       <div class="footer-col stay">
         <h3>Stay With Us &#xE40F;</h3>
-        <p class="stay-sub">অফার, আপডেট আর যেকোনো সাহায্যের জন্য আমাদের সাথে থাকুন — যেকোনো একটিতে ক্লিক করলেই সরাসরি যোগাযোগ করতে পারবেন।</p>
         <div class="social-grid">
           <a class="soc-fb" href="https://www.facebook.com/bd21hasan" target="_blank" rel="noopener" aria-label="Facebook — bd21hasan"><span class="soc-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7z"/></svg></span><span class="soc-text"><span class="soc-name">Facebook</span><span class="soc-handle">bd21hasan</span></span></a>
           <a class="soc-tg" href="https://t.me/bd21hasan1" target="_blank" rel="noopener" aria-label="Telegram — @bd21hasan1"><span class="soc-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-5.6L20 6.2c.4-.4-.1-.6-.7-.2L6.6 13.9 1.1 12.2c-1.2-.4-1.2-1.2.3-1.7l21.5-8.3c1-.4 1.9.2 1.5 1.4z" transform="scale(.92)"/></svg></span><span class="soc-text"><span class="soc-name">Telegram</span><span class="soc-handle">@bd21hasan1</span></span></a>
@@ -4554,26 +4627,37 @@
 
 
 <div class="support-wrap">
-  <div class="support-panel" id="supportPanel" hidden>
-    <header>Live Support</header>
-    <div class="body">
-      <p><strong>সাপোর্ট সময়:</strong> প্রতিদিন সকাল ১১টা – রাত ১০টা</p>
-      <p>অর্ডার বা পেমেন্ট নিয়ে যেকোনো সমস্যা হলে Telegram অথবা WhatsApp-এ মেসেজ দিন।</p>
-      <div class="support-links">
-        <a href="https://t.me/bd21hasan1" target="_blank" rel="noopener" style="background:#229ed9">Telegram — @bd21hasan1</a>
-        <a href="https://wa.me/AbuHasan.ce?s=t" target="_blank" rel="noopener" style="background:#1faa55">WhatsApp — Abu Hasan</a>
-        <a href="https://www.facebook.com/bd21hasan" target="_blank" rel="noopener" style="background:#1877f2">Facebook — bd21hasan</a>
+  <div class="bot-panel" id="botPanel" data-no-i18n hidden role="dialog" aria-label="BD21 Hasan Admin Bot">
+    <div class="bot-head">
+      <img class="bot-ava" src="img/logo.jpg" alt="">
+      <div class="bot-title">
+        <strong>BD21 Hasan Admin Bot</strong>
+        <small><i aria-hidden="true"></i><span id="botHeadSub">BD21 Hasan Shop — দ্রুত ডায়মন্ড টপ-আপ</span></small>
       </div>
+      <button class="bot-close" id="botClose" type="button" aria-label="চ্যাট বন্ধ করুন">×</button>
     </div>
+    <div class="bot-msgs" id="botMsgs" aria-live="polite"></div>
+    <div class="bot-quick" id="botQuick"></div>
+    <div class="bot-ident" id="botIdent" hidden>
+      <input id="botName" type="text" autocomplete="name" maxlength="60" placeholder="আপনার নাম" aria-label="আপনার নাম">
+      <input id="botMobile" type="tel" autocomplete="tel" inputmode="tel" maxlength="14" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" aria-label="মোবাইল নম্বর">
+      <button class="bot-skip" id="botSkipMobile" type="button">মোবাইল নম্বর দেব না</button>
+    </div>
+    <p class="bot-status" id="botStatus" role="status"></p>
+    <form class="bot-form" id="botForm">
+      <input id="botInput" type="text" autocomplete="off" maxlength="1000" placeholder="মেসেজ লিখুন…" aria-label="মেসেজ লিখুন…">
+      <button class="bot-send" id="botSend" type="submit" aria-label="মেসেজ পাঠান">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg>
+      </button>
+    </form>
   </div>
   <div class="chat-fabs">
     <a class="chat-fab wa" href="https://wa.me/AbuHasan.ce?s=t" target="_blank" rel="noopener" aria-label="WhatsApp-এ মেসেজ দিন" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a>
     <a class="chat-fab tg" href="https://t.me/bd21hasan1" target="_blank" rel="noopener" aria-label="Telegram-এ মেসেজ দিন" title="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-5.6L20 6.2c.4-.4-.1-.6-.7-.2L6.6 13.9 1.1 12.2c-1.2-.4-1.2-1.2.3-1.7l21.5-8.3c1-.4 1.9.2 1.5 1.4z" transform="scale(.92)"/></svg></a>
   </div>
   <div class="support-row">
-    <button class="support-label" id="supportLabel" type="button"><span class="dot" aria-hidden="true"></span>সাহায্য লাগবে?</button>
-    <button class="support-fab" id="supportFab" type="button" aria-label="Live support" aria-expanded="false">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4" height="6.5" rx="2"/><rect x="17.5" y="13" width="4" height="6.5" rx="2"/><path d="M19.5 19.5c0 1.7-1.8 2.5-4.5 2.5"/></svg>
+    <button class="support-fab bot-fab" id="supportFab" type="button" aria-label="BD21 Hasan Admin Bot — চ্যাট খুলুন" aria-expanded="false">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><circle cx="8.2" cy="11.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="11.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.8" cy="11.5" r="1.15" fill="currentColor" stroke="none"/></svg><span class="bot-badge" id="botBadge" hidden>0</span>
     </button>
   </div>
 </div>
@@ -5829,13 +5913,7 @@
       payNumRowEl.hidden = true;
       payNoteEl.textContent = 'Binance-এ টাকা পাঠানোর পর Step 5-এ Transaction ID টা দিয়ে Buy Now চাপুন।';
     }
-    if (trxHintEl) {
-      trxHintEl.textContent = isMobilePay() && payNumber
-        ? payNumber + ' নম্বরে টাকা পাঠানোর পর SMS / অ্যাপে যে Transaction ID (TrxID) পাবেন, সেটা এখানে বসান। TrxID ছাড়া পেমেন্ট যাচাই করা যাবে না।'
-        : order.payment === 'Wallet'
-        ? 'Wallet দিয়ে পেমেন্টে TrxID লাগবে না — সরাসরি Buy Now চাপুন।'
-        : 'টাকা পাঠানোর পর যে Transaction ID (TrxID) পাবেন, সেটা এখানে বসান। TrxID ছাড়া পেমেন্ট যাচাই করা যাবে না।';
-    }
+    if (trxHintEl) trxHintEl.textContent = '';
     if (order.pack && order.pack.price) {
       payAmountEl.textContent = '';
       payAmountEl.appendChild(document.createTextNode(order.payment === 'Wallet' ? 'Wallet থেকে কাটবে: ' : 'পাঠানোর পরিমাণ: '));
@@ -6155,7 +6233,6 @@
     mobWrap.appendChild(mobileInputEl);
     mobRow.appendChild(mobWrap);
     stepMob.appendChild(mobRow);
-    stepMob.appendChild(el('p', 'mob-hint', 'অর্ডারের আপডেট এই নম্বরে SMS করে জানানো হবে — সচল নম্বরটি দিন। যেমন: 01712345678'));
     mobileErrEl = el('p', 'mob-err');
     mobileErrEl.setAttribute('aria-live', 'polite');
     stepMob.appendChild(mobileErrEl);
@@ -6603,8 +6680,6 @@
       loadingLabel.appendChild(document.createTextNode('নাম যাচাই হচ্ছে…'));
       verifyBox.appendChild(loadingLabel);
       verifyBox.appendChild(el('p', 'av-meta', 'UID: ' + autoUid));
-      verifyBox.appendChild(el('p', 'av-note',
-        'আপনার UID-র ইন-গেম নাম আনা হচ্ছে — যাচাই শেষ হলে সাবমিট বাটন চালু হবে। প্রথমবার ১ মিনিট পর্যন্ত লাগতে পারে, একটু অপেক্ষা করুন।'));
       /* Only the popup that asked may be answered: if the customer
          closed this one, changed the UID or opened a fresh Buy Now
          popup while the server was thinking, this result is dropped
@@ -6625,8 +6700,6 @@
         verifyBox.appendChild(el('p', 'av-label', '\uE414 এই UID-র ইন-গেম নাম'));
         verifyBox.appendChild(el('p', 'av-name', player.name));
         verifyBox.appendChild(el('p', 'av-meta', playerMetaText(player)));
-        verifyBox.appendChild(el('p', 'av-note',
-          'নামটি আপনার আইডিরই হলে নিচে “সাবমিট করুন” চাপুন — এই নাম অর্ডারের সাথেই যাবে। নাম না মিললে এই পপআপ বন্ধ করে Step 1-এ UID ঠিক করুন; ভুল UID-তে ডেলিভারি হয়ে গেলে ফেরত বা রিফান্ড দেওয়া সম্ভব নয়।'));
         playerNameRow.className = 'player-name-row';
         playerNameDd.textContent = player.name;
         submitBtn.disabled = false;
@@ -6715,18 +6788,8 @@
   document.getElementById('modalClose').addEventListener('click', closeModal);
   backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeModal(); });
 
-  var panel = document.getElementById('supportPanel');
-  var fab = document.getElementById('supportFab');
-  function toggleSupport(force) {
-    panel.hidden = force !== undefined ? !force : !panel.hidden;
-    fab.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
-  }
-  fab.addEventListener('click', function () { toggleSupport(); });
-  document.getElementById('supportLabel').addEventListener('click', function () { toggleSupport(); });
-  document.getElementById('footerSupport').addEventListener('click', function () {
-    toggleSupport(true);
-    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  });
+  /* Support chat is the BD21 Hasan Admin Bot now — see the bot
+     section below (round icon opens/closes the panel). */
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closeModal();
@@ -8114,6 +8177,7 @@
       if (typeof refreshWalletUI === 'function') refreshWalletUI();
       if (typeof refreshReviewAuto === 'function') refreshReviewAuto();
       if (typeof stopOrderNotifications === 'function') stopOrderNotifications();
+      if (typeof stopAdminChatWatch === 'function') stopAdminChatWatch();
       return;
     }
     /* Logged in: header stays clean as before — only the customer's
@@ -8136,6 +8200,7 @@
     if (typeof updateReferUI === 'function') updateReferUI();
     if (typeof refreshReviewAuto === 'function') refreshReviewAuto();
     if (typeof startOrderNotifications === 'function') startOrderNotifications();
+    if (isAdmin() && typeof startAdminChatWatch === 'function') startAdminChatWatch();
   }
   function logout() {
     var token = session ? session.access_token : '';
@@ -8328,6 +8393,7 @@
     sbPost('/auth/v1/recover', { email: email }).then(function (r) {
       btn.disabled = false;
       if (r.status === 200) {
+        if (typeof botNotify === 'function') botNotify('password_reset', 'পাসওয়ার্ড রিসেট অনুরোধ: ' + email);
         setAuthMsg(loginMsg, '\uE418 পুরোনো অ্যাকাউন্ট ফিরে পাওয়ার লিংক আপনার ইমেইলে পাঠানো হয়েছে। ইনবক্স (ও Spam/Junk ফোল্ডার) খুলে লিংকে ক্লিক করুন — এই ওয়েবসাইটে ফিরে এসে নতুন পাসওয়ার্ড সেট করতে পারবেন, তারপর পুরোনো অ্যাকাউন্টেই লগইন হয়ে যাবে (অর্ডার হিস্ট্রি ও ব্যালান্সসহ)।', 'ok');
       } else {
         setAuthMsg(loginMsg, authErrorText(r.data), 'err');
@@ -8568,6 +8634,7 @@
         (orderDiscount() ? ' [Coupon ' + order.coupon.code + ' −' + taka(orderDiscount()) + ']' +
           (order.coupon.source === 'spin' ? ' [Spin — Admin যাচাই করুন]' : '') : '');
       function savedOk() {
+        if (typeof botNotify === 'function') botNotify('order', 'নতুন অর্ডার ' + order.orderNo + ' — ' + packageName + ' • ' + taka(Math.round(finalPrice())) + ' • ' + order.payment);
         if (order.coupon && order.coupon.source === 'spin') consumeSpinCoupon(order.coupon.code);
         if (order.passwordInputEl) order.passwordInputEl.value = '';
         setSaveStatus('ok', '\uE418 অর্ডার আপনার অ্যাকাউন্টে সেভ হয়েছে — “আমার অর্ডার”-এ দেখতে পাবেন।');
@@ -9336,7 +9403,7 @@
     m.textContent = text || '';
   }
   function switchAdminTab(tab) {
-    adminTab = (['packages', 'payment', 'notice', 'coupons', 'offers', 'report', 'customers', 'reviews', 'analytics'].indexOf(tab) !== -1) ? tab : 'orders';
+    adminTab = (['packages', 'payment', 'notice', 'coupons', 'offers', 'report', 'customers', 'reviews', 'analytics', 'chat'].indexOf(tab) !== -1) ? tab : 'orders';
     document.getElementById('adminTabOrders').setAttribute('aria-selected', adminTab === 'orders' ? 'true' : 'false');
     document.getElementById('adminTabPackages').setAttribute('aria-selected', adminTab === 'packages' ? 'true' : 'false');
     document.getElementById('adminTabPayment').setAttribute('aria-selected', adminTab === 'payment' ? 'true' : 'false');
@@ -9347,6 +9414,7 @@
     document.getElementById('adminTabCustomers').setAttribute('aria-selected', adminTab === 'customers' ? 'true' : 'false');
     document.getElementById('adminTabReviews').setAttribute('aria-selected', adminTab === 'reviews' ? 'true' : 'false');
     document.getElementById('adminTabAnalytics').setAttribute('aria-selected', adminTab === 'analytics' ? 'true' : 'false');
+    document.getElementById('adminTabChat').setAttribute('aria-selected', adminTab === 'chat' ? 'true' : 'false');
     document.getElementById('adminOrdersPanel').hidden = adminTab !== 'orders';
     document.getElementById('adminPackagesPanel').hidden = adminTab !== 'packages';
     document.getElementById('adminPaymentPanel').hidden = adminTab !== 'payment';
@@ -9357,6 +9425,7 @@
     document.getElementById('adminCustomersPanel').hidden = adminTab !== 'customers';
     document.getElementById('adminReviewsPanel').hidden = adminTab !== 'reviews';
     document.getElementById('adminAnalyticsPanel').hidden = adminTab !== 'analytics';
+    document.getElementById('adminChatPanel').hidden = adminTab !== 'chat';
     if (adminTab === 'packages' && !adminPackagesLoaded) loadAdminPackages();
     if (adminTab === 'payment' && typeof renderAdminPayment === 'function') { fetchPaymentConfig().then(function () { renderAdminPayment(); }); }
     if (adminTab === 'notice') { syncAdminNoticeTextarea(); fetchSiteNotice(); }
@@ -9366,6 +9435,7 @@
     if (adminTab === 'customers' && typeof renderAdminCustomers === 'function') { if (!adminLoaded) loadAdminOrders(); else renderAdminCustomers(); }
     if (adminTab === 'reviews' && typeof loadAdminReviews === 'function') loadAdminReviews();
     if (adminTab === 'analytics' && typeof loadAdminAnalytics === 'function') loadAdminAnalytics();
+    if (adminTab === 'chat' && typeof loadAdminChat === 'function') loadAdminChat();
   }
   /* Distinct Admin-created options from every package row (including
      hidden ones), in first-appearance order. */
@@ -9846,6 +9916,7 @@
   document.getElementById('adminTabCustomers').addEventListener('click', function () { switchAdminTab('customers'); });
   document.getElementById('adminTabReviews').addEventListener('click', function () { switchAdminTab('reviews'); });
   document.getElementById('adminTabAnalytics').addEventListener('click', function () { switchAdminTab('analytics'); });
+  document.getElementById('adminTabChat').addEventListener('click', function () { switchAdminTab('chat'); });
 
   function setAdminNoticeMsg(kind, text) {
     var m = document.getElementById('adminNoticeMsg');
@@ -11179,12 +11250,12 @@
     ['\uE414 অর্ডার সম্পন্ন হয়েছে!', '\uE414 Order completed!'],
     ['\uE435 Wallet ব্যালান্স যোগ হয়েছে!', '\uE435 Wallet balance added!'],
     ['\uE444 অর্ডারের Notification চালু করুন', '\uE444 Enable Order Notifications'],
-    ['সাবমিট করা রিভিউ সাথে সাথে এখানে দেখায় — কোনো বানানো রিভিউ নয়।',
+    ['',
      'Submitted reviews appear here right away — no made-up reviews.'],
-    ['পেমেন্ট যাচাইয়ের পর যত দ্রুত সম্ভব UID-তে ডেলিভারি — অর্ডারের স্ট্যাটাস ট্র্যাকিংয়ে দেখতে পাবেন।',
+    ['',
      'Delivery to your UID as fast as possible after payment verification — see the order status in tracking.'],
     ['প্রথম রিভিউটি আপনার হোক', 'Let the first review be yours'],
-    ['অর্ডার সম্পন্ন হলে নিচের ফর্মে সাবমিট করুন — আপনার রিভিউই এখানে সবার আগে দেখাবে।',
+    ['',
      'After your order is completed, submit the form below — your review will appear here first.'],
     ['\uE418 যাচাই করা অর্ডার', '\uE418 Verified order'],
     ['শেষ কেনাকাটা:', 'Last purchase:'],
@@ -13213,9 +13284,8 @@
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     document.getElementById('spinToggleBtnText').textContent = on ? 'ON — চালু' : 'OFF — বন্ধ';
     document.getElementById('spinToggleState').textContent = on ? 'Spin এখন চালু আছে \uE414' : 'Spin এখন বন্ধ আছে \uE413';
-    document.getElementById('spinToggleHint').textContent = on
-      ? 'হোমপেজে Spin & Win কার্ড দেখাচ্ছে, কাস্টমার প্রতিদিন একবার Spin করতে পারছে।'
-      : 'হোমপেজে Spin কার্ড লুকানো আছে, কাস্টমার Spin করতে পারছে না।';
+    var spinHintEl = document.getElementById('spinToggleHint');
+    if (spinHintEl) spinHintEl.textContent = '';
   }
   function refreshAdminSpinChances() {
     var list = document.getElementById('adminSpinSegList');
@@ -14137,6 +14207,7 @@
         document.getElementById('walletMsg').scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       function walletSaved() {
+        if (typeof botNotify === 'function') botNotify('payment', 'Add Money অনুরোধ ' + orderNo + ' — ' + taka(amount) + ' • ' + method + ' • ' + customerName());
         document.getElementById('walletTrx').value = '';
         walletPendingAdd += amount;
         paintWallet();
@@ -14372,7 +14443,7 @@
       try { nativeBridge.notify(title, body); return; } catch (e) {}
     }
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    var opts = { body: body, icon: 'img/logo.jpg', badge: 'img/logo.jpg', tag: tag || 'bd21-order', renotify: true };
+    var opts = { body: body, icon: 'img/logo.jpg', badge: 'img/logo.jpg', tag: tag || 'bd21-order', renotify: true, vibrate: [120, 60, 120] };
     function fallback() { try { new Notification(title, opts); } catch (e) {} }
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.ready.then(function (reg) { return reg.showNotification(title, opts); })
@@ -14528,6 +14599,946 @@
     notifyUserId = '';
   }
 
+
+  /* ============================================================
+     BD21 Hasan Admin Bot — support chat (Aura Academy Admin Bot
+     style, adapted to BD21 Hasan Shop data).
+     - Only a round chat icon (no text beside/below); click opens
+       the panel, close button / icon again closes it.
+     - Bot answers by keyword/rules from this site's own data
+       (live packages via ffGroups(), payment methods from
+       paymentConfig, coupon BD21OFF5, support links). No AI API
+       key anywhere in public code.
+     - Language: English sms -> English answer; Bangla/Banglish
+       sms -> Bangla answer. The bot calls the visitor "Sir".
+     - Human Chat: visitor sends sms to Admin. Visitor id is kept
+       in localStorage so the chat returns after reopening.
+       Data lives in Supabase (chat_sessions / chat_messages /
+       notifications) through security-definer RPCs, so a visitor
+       can only ever read their own chat; only the logged-in
+       Admin (bd21hasan@gmail.com) can list/reply/see
+       notifications (RLS). One full SQL block for the owner:
+       BD21-Bot-Supabase-Setup.sql. Until that SQL is run the bot
+       still answers locally and Human Chat says so honestly.
+     - Live update: Supabase Realtime websocket for Admin +
+       polling fallback (visitor 5s while panel open, Admin 15s
+       background check). New sms/payment/password-reset for
+       Admin: Web Notification + ding sound.
+     ============================================================ */
+  var BOT_VISITOR_KEY = 'bd21_bot_visitor';
+  var BOT_IDENT_KEY = 'bd21_bot_ident';
+  var BOT_LOCAL_KEY = 'bd21_bot_local_msgs';
+  var botMode = 'bot'; /* 'bot' | 'human' */
+  var botOpened = false;
+  var botHumanReady = false; /* session row exists in Supabase */
+  var botHumanFailed = false;
+  var botSeenIds = {};
+  var botLastMsgAt = '';
+  var botPollTimer = null;
+  var botUnread = 0;
+  var botMobileSkipped = false;
+  var botAudioCtx = null;
+
+  function botVisitorId() {
+    var id = lsGet(BOT_VISITOR_KEY);
+    if (!id || !/^[0-9a-f-]{20,64}$/i.test(id)) {
+      id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+        : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+            var r = Math.random() * 16 | 0;
+            return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+          });
+      lsSet(BOT_VISITOR_KEY, id);
+    }
+    return id;
+  }
+  function botIdent() {
+    try { return JSON.parse(lsGet(BOT_IDENT_KEY) || 'null') || {}; }
+    catch (e) { return {}; }
+  }
+  function botEls() {
+    return {
+      panel: document.getElementById('botPanel'),
+      msgs: document.getElementById('botMsgs'),
+      quick: document.getElementById('botQuick'),
+      ident: document.getElementById('botIdent'),
+      name: document.getElementById('botName'),
+      mobile: document.getElementById('botMobile'),
+      status: document.getElementById('botStatus'),
+      input: document.getElementById('botInput'),
+      send: document.getElementById('botSend'),
+      fab: document.getElementById('supportFab'),
+      badge: document.getElementById('botBadge'),
+      headSub: document.getElementById('botHeadSub')
+    };
+  }
+  function botScroll() {
+    var m = botEls().msgs;
+    if (m) m.scrollTop = m.scrollHeight;
+  }
+  function botSetStatus(text, isErr) {
+    var s = botEls().status;
+    if (!s) return;
+    s.textContent = text || '';
+    s.className = 'bot-status' + (isErr ? ' err' : '');
+  }
+  function botPaintBadge() {
+    var b = botEls().badge;
+    if (!b) return;
+    b.hidden = !botUnread;
+    b.textContent = botUnread > 9 ? '9+' : String(botUnread);
+  }
+  /* Render one bubble. Text always via textContent (no markup
+     injection); Telegram/WhatsApp links in bot answers are
+     turned into real links by splitting on the known URLs. */
+  function botBubble(who, text) {
+    var e = botEls();
+    if (!e.msgs) return null;
+    var row = el('div', 'bot-row ' + (who === 'visitor' ? 'me' : who));
+    var bubble = el('div', 'bot-bubble');
+    if (who === 'admin') bubble.appendChild(el('span', 'bot-who', 'Admin — BD21 Hasan'));
+    var parts = String(text || '').split(/(https:\/\/t\.me\/bd21hasan1|https:\/\/wa\.me\/AbuHasan\.ce\?s=t|https:\/\/www\.facebook\.com\/bd21hasan)/g);
+    parts.forEach(function (part) {
+      if (/^https:\/\//.test(part)) {
+        var a = el('a', '', part.replace('https://', ''));
+        a.href = part; a.target = '_blank'; a.rel = 'noopener';
+        bubble.appendChild(a);
+      } else if (part) {
+        bubble.appendChild(document.createTextNode(part));
+      }
+    });
+    row.appendChild(bubble);
+    e.msgs.appendChild(row);
+    botScroll();
+    return row;
+  }
+  function botTyping(on) {
+    var e = botEls();
+    var old = document.getElementById('botTyping');
+    if (old) old.remove();
+    if (on && e.msgs) {
+      var t = el('div', 'bot-typing');
+      t.setAttribute('aria-label', 'লিখছি');
+      t.appendChild(el('span')); t.appendChild(el('span')); t.appendChild(el('span'));
+      t.id = 'botTyping';
+      e.msgs.appendChild(t);
+      botScroll();
+    }
+  }
+  /* Local copy of bot-mode talk so reopening keeps the thread
+     even before the Supabase SQL is run. Human Chat messages
+     come back from Supabase (visitor id in localStorage). */
+  function botLocalSave(who, text) {
+    try {
+      var list = JSON.parse(lsGet(BOT_LOCAL_KEY) || '[]');
+      if (!Array.isArray(list)) list = [];
+      list.push({ who: who, text: String(text || '').slice(0, 1500) });
+      lsSet(BOT_LOCAL_KEY, JSON.stringify(list.slice(-40)));
+    } catch (err) {}
+  }
+  function botLocalLoad() {
+    try {
+      var list = JSON.parse(lsGet(BOT_LOCAL_KEY) || '[]');
+      return Array.isArray(list) ? list : [];
+    } catch (err) { return []; }
+  }
+
+  /* ----- Language: Bangla script or Banglish words -> Bangla;
+     otherwise English. ----- */
+  function botIsBangla(text) {
+    var t = String(text || '');
+    if (/[\u0980-\u09FF]/.test(t)) return true;
+    var low = ' ' + t.toLowerCase().replace(/[^a-z ]+/g, ' ') + ' ';
+    var words = ['assalamu', 'asalamu', 'salam', 'kemon', 'achen', 'acho', 'koto', 'dam', 'kivabe',
+      'kemne', 'chai', 'lagbe', 'hobe', 'korbo', 'korben', 'diben', 'din', 'bhai', 'vai', 'sir',
+      'taka', 'kinbo', 'kinte', 'nite', 'pabo', 'jabe', 'ache', 'ase', 'na', 'ki', 'keno', 'kobe',
+      'kokhon', 'somoy', 'problem', 'somossa', 'help', 'lagbe', 'bolen', 'bolun', 'janai', 'dhonnobad',
+      'valo', 'bhalo', 'thik', 'order', 'dibo', 'dite', 'pathabo', 'pathan', 'number', 'bkash',
+      'nagad', 'rocket', 'upay', 'wallet', 'coupon', 'spin', 'offer', 'diamond', 'membership',
+      'weekly', 'monthly', 'level', 'like', 'airdrop', 'uid', 'trx', 'trxid', 'payment', 'refund',
+      'login', 'password', 'checker', 'card', 'delivery', 'admin', 'human', 'manush', 'kotha'];
+    var hits = 0;
+    words.forEach(function (w) { if (low.indexOf(' ' + w + ' ') !== -1) hits++; });
+    /* Shop words alone (diamond, bkash...) appear in English too;
+       require a Banglish verb/word or 2+ hits with no English
+       sentence words. */
+    if (/\b(assalamu|asalamu|kemon|koto|kivabe|kemne|chai|lagbe|hobe|korbo|kinbo|pabo|somossa|dhonnobad|valo|bhalo|bolen|bolun|manush|kotha|pathabo|diben|korben|bhule|gechi|pai|nai|dao|bolte|sathe|ache|lagbe|chai)\b/.test(low)) return true;
+    if (/\b(the|what|how|much|price|please|want|need|is|are|can|you|me|my|i|when|where|why)\b/.test(low)) return false;
+    return hits >= 2;
+  }
+
+  /* ----- Answers from this site's own data ----- */
+  function botPackLines(packs) {
+    return (packs || []).filter(function (p) { return p && p.price > 0; })
+      .map(function (p) { return '• ' + cleanOptLabel(p.name) + ' — ' + taka(p.price); })
+      .join('\n');
+  }
+  function botGroupByWords(words) {
+    var groups = [];
+    try { groups = ffGroups(); } catch (e) { groups = []; }
+    for (var j = 0; j < words.length; j++) {
+      for (var i = 0; i < groups.length; i++) {
+        var name = cleanOptLabel(groups[i].productName || '').toLowerCase();
+        if (name.indexOf(words[j]) !== -1) return groups[i];
+      }
+    }
+    return null;
+  }
+  function botPriceAnswer(kind, bn) {
+    var group = null, packs = null, title = '';
+    if (kind === 'diamond') {
+      group = botGroupByWords(['diamond', 'uid top up']);
+      title = group ? cleanOptLabel(group.productName) : 'Free Fire Diamond Top Up';
+      packs = group ? group.packs : (PACKS['75'] || []);
+    } else if (kind === 'membership') {
+      group = botGroupByWords(['membership', 'weekly', 'monthly']);
+      title = group ? cleanOptLabel(group.productName) : 'Free Fire Membership';
+      packs = group ? group.packs : (PACKS['105'] || []);
+    } else if (kind === 'levelup') {
+      group = botGroupByWords(['level up']);
+      title = 'Level Up Pass';
+      packs = group ? group.packs : (PACKS['127'] || []);
+    } else if (kind === 'like') {
+      group = botGroupByWords(['like']);
+      title = 'Like Top Up (BD Server)';
+      packs = group ? group.packs : (PACKS['241'] || []);
+    } else if (kind === 'airdrop') {
+      group = botGroupByWords(['airdrop']);
+      title = group ? cleanOptLabel(group.productName) : 'Airdrop Top Up';
+      packs = group ? group.packs : (PACKS['210'] || []);
+    }
+    var fallbackId = { diamond: '75', membership: '105', levelup: '127', like: '241', airdrop: '210' }[kind];
+    if (group && fallbackId && PACKS[fallbackId]) {
+      var byName = {};
+      (packs || []).forEach(function (x) { byName[cleanOptLabel(x.name).toLowerCase()] = x; });
+      PACKS[fallbackId].forEach(function (x) {
+        if (!byName[cleanOptLabel(x.name).toLowerCase()]) packs.push(x);
+      });
+      packs = packs.slice().sort(function (a, b) { return a.price - b.price; });
+    }
+    var lines = botPackLines(packs);
+    if (!lines) {
+      return bn
+        ? 'Sir, এই প্যাকেজের দাম এখন ওয়েবসাইটে দেখাচ্ছে না। Human Chat-এ Admin-কে জিজ্ঞেস করুন, Admin সাহায্য করবেন।'
+        : 'Sir, this package price is not showing on the website right now. Please ask Admin in Human Chat, Admin will help you.';
+    }
+    return bn
+      ? 'Sir, ' + title + '-এর দাম ওয়েবসাইট অনুযায়ী:\n' + lines + '\n\nঅর্ডার করতে হোমপেজ থেকে অপশনটি খুলে প্যাকেজ বেছে Buy Now চাপুন।'
+      : 'Sir, ' + title + ' prices on this website:\n' + lines + '\n\nTo order, open the option on the homepage, choose a package and press Buy Now.';
+  }
+  function botAllPrices(bn) {
+    var groups = [];
+    try { groups = ffGroups(); } catch (e) { groups = []; }
+    var out = [];
+    groups.forEach(function (g) {
+      var merged = (g.packs || []).slice();
+      var gname = cleanOptLabel(g.productName || '').toLowerCase();
+      var fbId = /diamond|uid top up/.test(gname) ? '75'
+        : /membership/.test(gname) ? '105'
+        : /level up/.test(gname) ? '127'
+        : /like/.test(gname) ? '241'
+        : /airdrop/.test(gname) ? '210' : '';
+      if (fbId && PACKS[fbId]) {
+        var have = {};
+        merged.forEach(function (x) { have[cleanOptLabel(x.name).toLowerCase()] = true; });
+        PACKS[fbId].forEach(function (x) {
+          if (!have[cleanOptLabel(x.name).toLowerCase()]) merged.push(x);
+        });
+      }
+      var prices = merged.map(function (p) { return p.price; }).filter(function (v) { return v > 0; });
+      if (!prices.length) return;
+      out.push('• ' + cleanOptLabel(g.productName) + ' — ' + taka(Math.min.apply(null, prices)) +
+        (Math.max.apply(null, prices) > Math.min.apply(null, prices) ? ' – ' + taka(Math.max.apply(null, prices)) : ''));
+    });
+    /* Live options may not have loaded yet (or Diamond/Membership
+       live as Admin options) — always include the site's Diamond
+       and Membership ranges from its own package data so the
+       price list is never missing an option the site advertises. */
+    var seenNames = out.join(' ').toLowerCase();
+    [['diamond', 'Free Fire Diamond Top Up', PACKS['75']],
+     ['membership', 'Free Fire Membership', PACKS['105']],
+     ['level up', 'Level Up Pass', PACKS['127']],
+     ['like', 'Like Top Up (BD Server)', PACKS['241']],
+     ['airdrop', 'Airdrop Top Up', PACKS['210']]].forEach(function (fb) {
+      if (seenNames.indexOf(fb[0]) !== -1 || seenNames.indexOf('uid top up') !== -1 && fb[0] === 'diamond' ||
+          seenNames.indexOf('uid membership') !== -1 && fb[0] === 'membership') return;
+      var prices = (fb[2] || []).map(function (x) { return x.price; }).filter(function (v) { return v > 0; });
+      if (prices.length) out.unshift('• ' + fb[1] + ' — ' + taka(Math.min.apply(null, prices)) +
+        ' – ' + taka(Math.max.apply(null, prices)));
+    });
+    if (!out.length) return botPriceAnswer('diamond', bn);
+    return bn
+      ? 'Sir, ওয়েবসাইটের অপশন ও দাম:\n' + out.join('\n') + '\n\nকোনটির পুরো প্যাকেজ লিস্ট চান, নাম লিখুন — যেমন: Diamond / Membership / Level Up / Like।'
+      : 'Sir, options and prices on this website:\n' + out.join('\n') + '\n\nWrite a name for the full package list — for example: Diamond / Membership / Level Up / Like.';
+  }
+  function botPayMethods() {
+    var names = [];
+    try { names = enabledPayNames(); } catch (e) { names = []; }
+    if (!names.length) names = ['bKash', 'Nagad', 'Rocket', 'Upay'];
+    return names;
+  }
+  function botAnswer(raw) {
+    var text = String(raw || '').trim();
+    var low = text.toLowerCase();
+    var bn = botIsBangla(text);
+    var has = function () {
+      for (var i = 0; i < arguments.length; i++) {
+        if (low.indexOf(arguments[i]) !== -1 || text.indexOf(arguments[i]) !== -1) return true;
+      }
+      return false;
+    };
+    /* Greetings — exact replies from the spec */
+    if (has('আসসালামু আলাইকুম', 'assalamu alaikum', 'asalamu alaikum', 'assalamualaikum', 'asalamualaikum')) {
+      return 'ওয়ালাইকুম আসসালাম, Sir';
+    }
+    if (/^(hi|hii+|hello|hey|হাই|হ্যালো)\b/.test(low) || /^(হাই|হ্যালো)/.test(text)) {
+      return 'আসসালামু আলাইকুম, Sir';
+    }
+    if (has('কেমন আছেন', 'কেমন আছো', 'kemon achen', 'kemon acho', 'how are you')) {
+      return bn
+        ? 'আলহামদুলিল্লাহ, Sir, আমি ভালো আছি। আপনি কেমন আছেন, Sir? Diamond, Membership, দাম বা অর্ডার নিয়ে কিছু জানতে চাইলে বলুন।'
+        : 'Alhamdulillah, Sir, I am fine. How are you, Sir? Ask me about Diamond, Membership, prices or your order.';
+    }
+    if (has('ধন্যবাদ', 'dhonnobad', 'thank')) {
+      return bn ? 'আপনাকেও ধন্যবাদ, Sir। আর কিছু লাগলে বলুন, আমি আছি।'
+        : 'You are welcome, Sir. Tell me if you need anything else, I am here.';
+    }
+    if (has('তুমি কে', 'আপনি কে', 'who are you', 'মানুষ নাকি', 'manush naki', 'real human', 'bot naki', 'বট নাকি', 'তুমি কি মানুষ', 'আপনি কি মানুষ')) {
+      return bn
+        ? 'Sir, আমি BD21 Hasan Admin Bot — আমি মানুষ নই, BD21 Hasan Shop-এর বট। তবু সাধারণ কথা বলতে পারি, Sir। মানুষের (Admin) সাথে কথা বলতে Human Chat বাটনে চাপ দিন।'
+        : 'Sir, I am the BD21 Hasan Admin Bot — I am not a human, I am the bot of BD21 Hasan Shop. But I can still chat normally, Sir. Press the Human Chat button to talk to a human (Admin).';
+    }
+    if (has('human', 'admin', 'মানুষ', 'manush', 'কথা বলতে', 'kotha bolte', 'real person')) {
+      return { human: true, text: bn
+        ? 'ঠিক আছে, Sir। নিচের Human Chat বাটনে চাপ দিন — নাম ও মোবাইল নম্বর দিয়ে মেসেজ পাঠালে Admin সরাসরি উত্তর দেবেন। সাপোর্ট সময় প্রতিদিন সকাল ১১টা – রাত ১০টা।'
+        : 'Okay, Sir. Press the Human Chat button below — give your name and mobile number and send your message, Admin will reply directly. Support hours: 11 AM – 10 PM every day.' };
+    }
+    if (has('level up', 'levelup', 'লেভেল')) return botPriceAnswer('levelup', bn);
+    if (has('like', 'লাইক')) return botPriceAnswer('like', bn);
+    if (has('airdrop', 'এয়ারড্রপ')) return botPriceAnswer('airdrop', bn);
+    if (has('membership', 'weekly', 'monthly', 'মেম্বারশিপ', 'উইকলি', 'মান্থলি')) return botPriceAnswer('membership', bn);
+    if (has('diamond', 'ডায়মন্ড', 'ডায়মণ্ড')) return botPriceAnswer('diamond', bn);
+    if (has('price', 'দাম', 'dam', 'koto', 'কত', 'package', 'প্যাকেজ', 'list', 'লিস্ট')) return botAllPrices(bn);
+    if (has('bkash', 'nagad', 'rocket', 'upay', 'বিকাশ', 'নগদ', 'রকেট', 'উপায়', 'payment', 'পেমেন্ট', 'pay', 'টাকা পাঠা', 'taka patha', 'send money', 'trx')) {
+      var methods = botPayMethods().join(', ');
+      return bn
+        ? 'Sir, পেমেন্ট করা যায় ' + methods + ' দিয়ে, আর Wallet ব্যালান্স দিয়েও।\n\nনিয়ম: অর্ডার পেজে যে নম্বর দেখাবে, শুধু সেই নম্বরে প্যাকেজের টাকা Send Money করুন। তারপর SMS/অ্যাপে পাওয়া Transaction ID (TrxID) অর্ডার ফর্মে বসিয়ে Buy Now চাপুন — TrxID ছাড়া পেমেন্ট যাচাই করা যাবে না। অর্ডার পেজের নম্বর ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না, Sir।'
+        : 'Sir, you can pay with ' + methods + ', or with Wallet balance.\n\nRule: Send Money of the package amount only to the number shown on the order page. Then put the Transaction ID (TrxID) from the SMS/app in the order form and press Buy Now — payment cannot be verified without the TrxID. Never send money to any other number, Sir.';
+    }
+    if (has('wallet', 'ওয়ালেট', 'add money', 'ব্যালান্স', 'balance')) {
+      return bn
+        ? 'Sir, Wallet-এ ব্যালান্স রাখলে ঝামেলাহীন অর্ডার করা যায়।\n\nAdd Money: লগইন করে মেনু থেকে Add Money খুলুন, টাকার পরিমাণ বেছে অর্ডার পেজে দেখানো নম্বরে Send Money করে TrxID দিন। Admin যাচাই করে Completed করলেই ব্যালান্স যোগ হবে — অনুরোধটি “আমার অর্ডার”-এও দেখতে পাবেন। তারপর অর্ডারের সময় Wallet বেছে নিলেই TrxID লাগবে না।'
+        : 'Sir, keeping Wallet balance makes ordering hassle-free.\n\nAdd Money: log in, open Add Money from the menu, choose the amount, Send Money to the number shown on the page and give the TrxID. When Admin verifies and completes it, the balance is added — you can also see the request in My Orders. Then choosing Wallet at order time needs no TrxID.';
+    }
+    if (has('coupon', 'কুপন', 'spin', 'স্পিন', 'offer', 'অফার', 'discount', 'ছাড়', 'refer')) {
+      return bn
+        ? 'Sir, অফারগুলো ওয়েবসাইট অনুযায়ী:\n• BD21OFF5 কুপনে ৫% ছাড় — অর্ডারের সময় কুপন কোড বসালেই হবে।\n• Spin & Win: প্রতিদিন Spin করে ডিসকাউন্ট কুপন জেতা যায় (হোমপেজের “অফার ও সুবিধা” অংশে)।\n• Refer: লগইন করলে নিজের referral কোড পাবেন, বন্ধুকে পাঠাতে পারবেন।'
+        : 'Sir, the offers on this website:\n• 5% off with coupon BD21OFF5 — enter the code at order time.\n• Spin & Win: spin daily to win a discount coupon (in the Offers section on the homepage).\n• Refer: log in to get your own referral code and send it to friends.';
+    }
+    if (has('checker', 'চেকার', 'uid check', 'নাম চেক', 'verify')) {
+      return bn
+        ? 'Sir, FF ID Checker দিয়ে UID দিলেই প্লেয়ারের নাম, লেভেলসহ তথ্য দেখা যায় — হোমপেজের FF ID Checker অপশন থেকে খুলুন, সম্পূর্ণ ফ্রি। অর্ডারের সময় UID অপশনে Verify Name চাপলেও নাম মিলিয়ে দেখতে পারবেন, যাতে ভুল UID-তে ডেলিভারি না যায়।'
+        : 'Sir, with the FF ID Checker you can see the player name, level and info from the UID — open the FF ID Checker option on the homepage, it is completely free. On UID orders, Verify Name also lets you confirm the name so delivery never goes to a wrong UID.';
+    }
+    if (has('player card', 'card maker', 'কার্ড', 'id card')) {
+      return bn
+        ? 'Sir, Free Fire Player Card Maker দিয়ে UID থেকে নিজের প্লেয়ার কার্ড/ID Card বানিয়ে PNG ডাউনলোড করা যায় — হোমপেজে Checker-এর নিচের অপশন থেকে খুলুন।'
+        : 'Sir, with the Free Fire Player Card Maker you can make your player card / ID Card from your UID and download the PNG — open it from the option below the Checker on the homepage.';
+    }
+    if (has('delivery', 'ডেলিভারি', 'কতক্ষণ', 'kotokkhon', 'how long', 'সময় লাগে', 'somoy lage', 'পাইনি', 'paini', 'not received', 'আসেনি')) {
+      return bn
+        ? 'Sir, পেমেন্ট যাচাইয়ের পর যত দ্রুত সম্ভব UID-তে ডেলিভারি দেওয়া হয়। সাপোর্ট সময় প্রতিদিন সকাল ১১টা – রাত ১০টা; এই সময়ের বাইরে অর্ডার করলে সাপোর্ট শুরু হলেই প্রসেস করা হয়।\n\nডেলিভারি না পেলে প্রথমে অর্ডার ট্র্যাকিংয়ে স্ট্যাটাস দেখুন। তারপর অর্ডার নম্বর ও TrxID সহ Human Chat-এ Admin-কে জানান, অথবা Telegram: https://t.me/bd21hasan1'
+        : 'Sir, delivery is made to your UID as fast as possible after payment verification. Support hours are 11 AM – 10 PM daily; orders outside this time are processed when support opens.\n\nIf you did not receive it, first check Order Tracking. Then tell Admin in Human Chat with your order number and TrxID, or on Telegram: https://t.me/bd21hasan1';
+    }
+    if (has('refund', 'রিফান্ড', 'টাকা ফেরত', 'taka ferot')) {
+      return bn
+        ? 'Sir, ডেলিভারি সম্পন্ন হওয়ার পর ডিজিটাল প্রোডাক্টে রিফান্ড দেওয়া হয় না। তবে আমাদের ভুলে ডেলিভারি না হলে বা ভুল প্রোডাক্ট গেলে সম্পূর্ণ রিফান্ড অথবা পুনরায় ডেলিভারি দেওয়া হবে। পেমেন্টের স্ক্রিনশটসহ Human Chat-এ Admin-কে জানান।'
+        : 'Sir, after delivery is complete, digital products are not refunded. But if delivery fails due to our mistake or the wrong product is sent, a full refund or re-delivery will be given. Tell Admin in Human Chat with your payment screenshot.';
+    }
+    if (has('password', 'পাসওয়ার্ড', 'login', 'লগইন', 'register', 'রেজিস্টার', 'account', 'অ্যাকাউন্ট', 'ভুলে গেছি', 'forgot')) {
+      return bn
+        ? 'Sir, অর্ডার করতে লগইন লাগবে। অ্যাকাউন্ট না থাকলে রেজিস্টার করুন — এক ইমেইল ও এক মোবাইল নম্বরে একটি করেই অ্যাকাউন্ট খোলা যায়।\n\nপাসওয়ার্ড ভুলে গেলে লগইন বক্সে ইমেইল লিখে “পাসওয়ার্ড ভুলে গেছেন?” বাটনে চাপুন — ইমেইলে পুরোনো অ্যাকাউন্ট ফিরে পাওয়ার লিংক যাবে (Spam/Junk ফোল্ডারও দেখুন)। OTP কাউকে দেবেন না, Sir — আমরা কখনো OTP চাইব না।'
+        : 'Sir, you need to log in to order. If you have no account, register — one account per email and per mobile number.\n\nIf you forgot the password, write your email in the login box and press “Forgot password?” — the account recovery link will go to your email (check Spam/Junk too). Never share your OTP, Sir — we never ask for it.';
+    }
+    if (has('order', 'অর্ডার', 'কিনব', 'kinbo', 'buy', 'কীভাবে', 'কিভাবে', 'kivabe', 'track', 'ট্র্যাক')) {
+      return bn
+        ? 'Sir, অর্ডার করা সহজ:\n১) লগইন করুন।\n২) হোমপেজ থেকে পছন্দের অপশন খুলে প্যাকেজ বেছে নিন।\n৩) UID অপশনে সঠিক UID দিয়ে Verify Name করুন; “ID + Password” অপশনে Game ID দিন (পাসওয়ার্ড ওয়েবসাইটে সেভ হয় না — সাবমিটের পর Telegram-এ শুধু মালিককে পাঠাতে হয়)।\n৪) ' + botPayMethods().join('/') + '-এ অর্ডার পেজের নম্বরে টাকা পাঠিয়ে TrxID বসান, অথবা Wallet বেছে নিন।\n৫) Buy Now চাপুন — অর্ডার নম্বর (BD21-XXXXXX) পাবেন, স্ট্যাটাস “আমার অর্ডার” বা অর্ডার ট্র্যাকিংয়ে দেখতে পাবেন।'
+        : 'Sir, ordering is easy:\n1) Log in.\n2) Open your option on the homepage and choose a package.\n3) On UID options, give the correct UID and Verify Name; on “ID + Password” options give the Game ID (the password is never saved on the website — after submitting, send it to the owner only on Telegram).\n4) Send money via ' + botPayMethods().join('/') + ' to the number on the order page and enter the TrxID, or choose Wallet.\n5) Press Buy Now — you will get an order number (BD21-XXXXXX) and can see the status in My Orders or Order Tracking.';
+    }
+    if (has('contact', 'যোগাযোগ', 'telegram', 'whatsapp', 'facebook', 'support', 'সাপোর্ট', 'সমস্যা', 'somossa', 'problem', 'help', 'সাহায্য')) {
+      return bn
+        ? 'Sir, সাপোর্ট সময় প্রতিদিন সকাল ১১টা – রাত ১০টা।\n• এই চ্যাটের Human Chat-এ Admin-কে সরাসরি মেসেজ দিন।\n• Telegram: https://t.me/bd21hasan1\n• WhatsApp: https://wa.me/AbuHasan.ce?s=t\n• Facebook: https://www.facebook.com/bd21hasan\nঅর্ডার নম্বর ও TrxID জানালে দ্রুত সমাধান পাবেন, Sir।'
+        : 'Sir, support hours are 11 AM – 10 PM every day.\n• Message Admin directly in Human Chat here.\n• Telegram: https://t.me/bd21hasan1\n• WhatsApp: https://wa.me/AbuHasan.ce?s=t\n• Facebook: https://www.facebook.com/bd21hasan\nShare your order number and TrxID for a fast solution, Sir.';
+    }
+    if (has('bye', 'বিদায়', 'allah hafez', 'আল্লাহ হাফেজ', 'good night', 'শুভ রাত্রি')) {
+      return bn ? 'আল্লাহ হাফেজ, Sir। আবার দরকার হলে আমি এখানেই আছি।'
+        : 'Allah Hafez, Sir. I am right here whenever you need me again.';
+    }
+    return bn
+      ? 'Sir, এই বিষয়টা ওয়েবসাইটের তথ্যে আমি পাচ্ছি না — ভুল তথ্য দিতে চাই না। Human Chat-এ Admin-কে জিজ্ঞেস করুন, Admin সাহায্য করবেন। অথবা Diamond, Membership, দাম, পেমেন্ট, অর্ডার, Wallet, কুপন/Spin, Checker — এসব লিখে জিজ্ঞেস করুন, Sir।'
+      : 'Sir, I cannot find this in the website information — I do not want to give wrong information. Please ask Admin in Human Chat, Admin will help you. Or ask me about Diamond, Membership, prices, payment, order, Wallet, coupon/Spin or the Checker, Sir.';
+  }
+
+  /* ----- Supabase RPC helpers (visitor side) ----- */
+  function botRpc(name, body, authed) {
+    var call = authed ? sbRestAuthed : sbRest;
+    return call('/rest/v1/rpc/' + name, { method: 'POST', body: body || {} })
+      .then(function (r) { return r; }, function () { return { status: 0, data: {} }; });
+  }
+  /* Admin notifications for order / payment (Add Money) /
+     password reset. Silent until the owner SQL is run. */
+  function botNotify(type, text) {
+    try {
+      botRpc('bot_notify', { p_type: type, p_text: String(text || '').slice(0, 300) });
+    } catch (e) {}
+  }
+  function botEnsureSession() {
+    var ident = botIdent();
+    var name = (botEls().name.value || ident.name || '').trim();
+    var mobile = normalizeMobile(botEls().mobile.value || ident.mobile || '');
+    return botRpc('bot_start_session', {
+      p_visitor_id: botVisitorId(), p_name: name.slice(0, 60), p_mobile: mobile
+    }).then(function (r) {
+      if (r.status === 200) {
+        botHumanReady = true;
+        botHumanFailed = false;
+        lsSet(BOT_IDENT_KEY, JSON.stringify({ name: name, mobile: mobile, skip: !mobile }));
+        return true;
+      }
+      botHumanReady = false;
+      botHumanFailed = true;
+      return false;
+    });
+  }
+  function botLoadHumanMessages(first) {
+    return botRpc('bot_get_messages', {
+      p_visitor_id: botVisitorId(), p_after: botLastMsgAt || null
+    }).then(function (r) {
+      if (r.status !== 200 || !Array.isArray(r.data)) return false;
+      botHumanReady = true;
+      var freshAdmin = 0;
+      r.data.forEach(function (m) {
+        if (!m || botSeenIds[m.id]) return;
+        botSeenIds[m.id] = true;
+        if (m.created_at && m.created_at > botLastMsgAt) botLastMsgAt = m.created_at;
+        if (m.sender === 'visitor') {
+          if (first) botBubble('visitor', m.body);
+        } else {
+          botBubble(m.sender === 'admin' ? 'admin' : 'bot', m.body);
+          if (!first && m.sender === 'admin' && botEls().panel.hidden) freshAdmin++;
+        }
+      });
+      if (freshAdmin) {
+        botUnread += freshAdmin;
+        botPaintBadge();
+        botDing();
+        showOrderNotification('BD21 Hasan Admin Bot', 'Admin উত্তর দিয়েছেন, Sir — চ্যাট খুলে দেখুন।', 'bd21-bot-reply');
+      }
+      if (!botEls().panel.hidden && botMode === 'human') {
+        botRpc('bot_mark_read', { p_visitor_id: botVisitorId() });
+        botUnread = 0;
+        botPaintBadge();
+      }
+      return true;
+    });
+  }
+  function botStartPolling() {
+    if (botPollTimer) return;
+    botPollTimer = setInterval(function () {
+      if (botMode === 'human' || botHumanReady) botLoadHumanMessages(false);
+    }, 5000);
+  }
+
+  /* ----- Panel open / close / quick chips ----- */
+  function botQuickChips() {
+    var e = botEls();
+    if (!e.quick) return;
+    e.quick.textContent = '';
+    var chips = botMode === 'human'
+      ? [['🤖 Bot-এর সাথে কথা বলুন', 'bot'], ['কল করুন', 'call'], ['WhatsApp', 'whatsapp']]
+      : [['Human chat', 'human'], ['Diamond', 'diamond'], ['Order', 'order'],
+         ['Payment', 'payment'], ['Wallet', 'wallet'], ['Login', 'login'],
+         ['যোগাযোগ', 'contact']];
+    chips.forEach(function (c) {
+      var b = el('button', c[1] === 'human' ? 'human' : '', c[0]);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        if (c[1] === 'human') { botSetMode('human'); return; }
+        if (c[1] === 'bot') { botSetMode('bot'); return; }
+        if (c[1] === 'call') { window.location.href = 'tel:+8801859588571'; return; }
+        if (c[1] === 'whatsapp') { window.open('https://wa.me/AbuHasan.ce?s=t', '_blank', 'noopener'); return; }
+        botSendBot(c[0], c[1]);
+      });
+      e.quick.appendChild(b);
+    });
+  }
+  function botSetMode(mode) {
+    botMode = mode;
+    var e = botEls();
+    var ident = botIdent();
+    if (e.name && ident.name && !e.name.value) e.name.value = ident.name;
+    if (e.mobile && ident.mobile && !e.mobile.value) e.mobile.value = ident.mobile;
+    var needIdent = mode === 'human' && !(ident.name && (ident.mobile || ident.skip));
+    if (e.ident) e.ident.hidden = !needIdent;
+    if (e.headSub) {
+      e.headSub.textContent = mode === 'human'
+        ? '🟢 Human chat — Admin-এর সাথে সরাসরি'
+        : 'BD21 Hasan Shop — দ্রুত ডায়মন্ড টপ-আপ';
+    }
+    if (e.input) {
+      e.input.placeholder = mode === 'human' ? 'Admin-কে মেসেজ লিখুন…' : 'মেসেজ লিখুন…';
+    }
+    botQuickChips();
+    if (mode === 'human') {
+      botSetStatus('Sir, মেসেজ পাঠালেই Admin-এর কাছে যাবে। উত্তর এখানেই আসবে — পেজ বন্ধ করে আবার এলেও আগের চ্যাট ফিরে পাবেন।');
+      botEnsureSession().then(function (ok) {
+        if (ok) {
+          botLoadHumanMessages(true);
+          botStartPolling();
+          if (!needIdent) botSetStatus('Sir, Admin-কে মেসেজ লিখুন — উত্তর এখানেই আসবে।');
+        } else {
+          botSetStatus('Sir, Human Chat এখনো চালু হয়নি (Admin-এর সেটআপ বাকি)। জরুরি হলে Telegram: @bd21hasan1 — অথবা Bot-এর কাছে ফিরে প্রশ্ন করুন।', true);
+        }
+      });
+    } else {
+      botSetStatus('');
+    }
+    botScroll();
+  }
+  function botOpen(force) {
+    var e = botEls();
+    if (!e.panel) return;
+    var show = force !== undefined ? !!force : e.panel.hidden;
+    e.panel.hidden = !show;
+    if (e.fab) e.fab.setAttribute('aria-expanded', show ? 'true' : 'false');
+    if (!show) return;
+    botUnread = 0;
+    botPaintBadge();
+    if (!botOpened) {
+      botOpened = true;
+      var saved = botLocalLoad();
+      if (saved.length) {
+        saved.forEach(function (m) { botBubble(m.who === 'visitor' ? 'visitor' : 'bot', m.text); });
+      } else {
+        var welcome = 'আসসালামু আলাইকুম স্যার! আমি BD21 Hasan Admin Bot 🤖\nস্যার, এমনিতেই সাধারণ কথা বলুন — আমি উত্তর দেব।\nDiamond, অর্ডার, পেমেন্ট, Wallet বা লগইন সম্পর্কে জানতে নিচের বাটনে চাপ দিন, অথবা মেসেজ লিখুন স্যার।\nমানুষের (Admin) সাথে সরাসরি চ্যাট করতে ‘Human chat’ লিখুন, অথবা নিচের সবুজ Human chat বাটনে চাপ দিন।';
+        botBubble('bot', welcome);
+        botLocalSave('bot', welcome);
+      }
+      botQuickChips();
+      /* Returning visitor: bring back the Human Chat thread. */
+      var ident = botIdent();
+      if (ident.name && (ident.mobile || ident.skip)) {
+        botBubble('bot', 'Sir, আপনার আগের Human Chat আছে — সবুজ Human chat বাটনে চাপ দিলেই আগের কথা ফিরে পাবেন।');
+        botEnsureSession().then(function (ok) {
+          if (ok) { botLoadHumanMessages(true); botStartPolling(); }
+        });
+      }
+    }
+    botScroll();
+    if (e.input && window.innerWidth > 767) e.input.focus({ preventScroll: true });
+  }
+  function botActionButtons(kind) {
+    var e = botEls();
+    if (!e.msgs || !kind) return;
+    var defs = {
+      diamond: [['Diamond কিনুন', function () { botOpen(false); openProduct(75, 'diamond'); }],
+                ['Membership নিন', function () { botOpen(false); openProduct(105, 'membership'); }]],
+      order: [['অর্ডার ট্র্যাক করুন', function () {
+                botOpen(false);
+                var t = document.getElementById('trackCard');
+                if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }]],
+      payment: [['Payment Guide', function () {
+                  var info = INFO.payment;
+                  if (info) openModal(info[0], typeof info[1] === 'function' ? info[1]() : info[1]);
+                }]],
+      wallet: [['Add Money', function () { botOpen(false); openAddMoney(); }]],
+      login: [['Login', function () { botOpen(false); openAuth('login'); }]],
+      contact: [['WhatsApp করুন', 'https://wa.me/AbuHasan.ce?s=t'],
+                ['Telegram', 'https://t.me/bd21hasan1']]
+    }[kind];
+    if (!defs) return;
+    var row = el('div', 'bot-actions');
+    defs.forEach(function (d) {
+      if (typeof d[1] === 'string') {
+        var a = el('a', '', d[0]);
+        a.href = d[1]; a.target = '_blank'; a.rel = 'noopener';
+        row.appendChild(a);
+      } else {
+        var b = el('button', '', d[0]);
+        b.type = 'button';
+        b.addEventListener('click', d[1]);
+        row.appendChild(b);
+      }
+    });
+    e.msgs.appendChild(row);
+    botScroll();
+  }
+  function botSendBot(text, kind) {
+    botBubble('visitor', text);
+    botLocalSave('visitor', text);
+    botTyping(true);
+    setTimeout(function () {
+      botTyping(false);
+      var ans = botAnswer(text);
+      if (ans && typeof ans === 'object') {
+        botBubble('bot', ans.text);
+        botLocalSave('bot', ans.text);
+        if (ans.human) botSetMode('human');
+      } else {
+        botBubble('bot', ans);
+        botLocalSave('bot', ans);
+        botActionButtons(kind);
+      }
+    }, 450);
+  }
+  function botSendHuman(text) {
+    var e = botEls();
+    var ident = botIdent();
+    var name = (e.name.value || ident.name || '').trim();
+    var mobile = normalizeMobile(e.mobile.value || ident.mobile || '');
+    if (!name) {
+      if (e.ident) e.ident.hidden = false;
+      e.name.setAttribute('aria-invalid', 'true');
+      botSetStatus('Sir, আগে আপনার নাম লিখুন — তাহলে Admin আপনাকে চিনতে পারবেন।', true);
+      e.name.focus();
+      return;
+    }
+    if (!validMobile(mobile) && !botMobileSkipped && !ident.skip) {
+      if (e.ident) e.ident.hidden = false;
+      e.mobile.setAttribute('aria-invalid', 'true');
+      botSetStatus('Sir, সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX) — অথবা “মোবাইল নম্বর দেব না” বাটনে চাপ দিন।', true);
+      e.mobile.focus();
+      return;
+    }
+    if (!validMobile(mobile)) mobile = '';
+    e.name.removeAttribute('aria-invalid');
+    e.mobile.removeAttribute('aria-invalid');
+    if (e.ident) e.ident.hidden = true;
+    botBubble('visitor', text);
+    e.send.disabled = true;
+    botSetStatus('পাঠানো হচ্ছে…');
+    botEnsureSession().then(function (ok) {
+      if (!ok) {
+        e.send.disabled = false;
+        botSetStatus('Sir, মেসেজ পাঠানো যায়নি — Human Chat সেটআপ বাকি অথবা নেটের সমস্যা। Telegram: @bd21hasan1', true);
+        return;
+      }
+      botRpc('bot_send_message', { p_visitor_id: botVisitorId(), p_body: text.slice(0, 1000) })
+        .then(function (r) {
+          e.send.disabled = false;
+          if (r.status === 200) {
+            botSetStatus('Sir, মেসেজ Admin-এর কাছে গেছে। উত্তর এখানেই আসবে (সাপোর্ট সময় সকাল ১১টা – রাত ১০টা)।');
+            botLoadHumanMessages(false);
+            botStartPolling();
+          } else {
+            botSetStatus('Sir, মেসেজ পাঠানো যায়নি — একটু পরে আবার চেষ্টা করুন, অথবা Telegram: @bd21hasan1', true);
+          }
+        });
+    });
+  }
+  (function botInit() {
+    var e = botEls();
+    if (!e.panel || !e.fab) return;
+    e.fab.addEventListener('click', function () { botOpen(); });
+    document.getElementById('botClose').addEventListener('click', function () { botOpen(false); });
+    var footerBtn = document.getElementById('footerSupport');
+    if (footerBtn) footerBtn.addEventListener('click', function () {
+      botOpen(true);
+      e.panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    document.getElementById('botForm').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var text = e.input.value.trim();
+      if (!text) return;
+      e.input.value = '';
+      if (botMode === 'human') botSendHuman(text);
+      else botSendBot(text);
+    });
+    var skipBtn = document.getElementById('botSkipMobile');
+    if (skipBtn) skipBtn.addEventListener('click', function () {
+      botMobileSkipped = true;
+      e.mobile.value = '';
+      e.mobile.removeAttribute('aria-invalid');
+      botSetStatus('ঠিক আছে, Sir — মোবাইল নম্বর ছাড়াই মেসেজ পাঠান, Admin এখানেই উত্তর দেবেন।');
+      e.input.focus();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      if (botHumanReady) botLoadHumanMessages(false);
+      if (isAdmin()) loadAdminNotifs(true);
+    });
+    botPaintBadge();
+  })();
+
+  /* ----- Ding sound (Web Audio, no file needed) ----- */
+  function botDing() {
+    try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!botAudioCtx) botAudioCtx = new AC();
+      if (botAudioCtx.state === 'suspended') botAudioCtx.resume();
+      var t = botAudioCtx.currentTime;
+      [880, 1318].forEach(function (freq, i) {
+        var osc = botAudioCtx.createOscillator();
+        var gain = botAudioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, t + i * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.18, t + i * 0.16 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.16 + 0.35);
+        osc.connect(gain); gain.connect(botAudioCtx.destination);
+        osc.start(t + i * 0.16);
+        osc.stop(t + i * 0.16 + 0.4);
+      });
+    } catch (err) {}
+  }
+
+  /* ----- Admin: chat list, reply, notifications ----- */
+  var adminChatSessionId = '';
+  var adminChatSessionsCache = [];
+  var adminNotifSeen = null; /* {id:true}; null until first load */
+  var adminChatTimer = null;
+  var botRealtimeWs = null;
+  function adminChatMsg(kind, text) {
+    var m = document.getElementById('adminChatMsg');
+    if (!m) return;
+    m.className = 'admin-msg' + (kind ? ' ' + kind : '');
+    m.textContent = text || '';
+  }
+  function botTimeText(iso) {
+    try {
+      return new Date(iso).toLocaleString('bn-BD', {
+        timeZone: 'Asia/Dhaka', day: 'numeric', month: 'short',
+        hour: 'numeric', minute: '2-digit'
+      });
+    } catch (e) { return String(iso || '').slice(0, 16); }
+  }
+  function loadAdminChat() {
+    if (!isAdmin()) return;
+    sbRestAuthed('/rest/v1/chat_sessions?select=*&order=last_message_at.desc&limit=50')
+      .then(function (r) {
+        var box = document.getElementById('adminChatSessions');
+        if (!box) return;
+        if (r.status !== 200 || !Array.isArray(r.data)) {
+          box.textContent = '';
+          box.appendChild(el('p', 'admin-chat-empty',
+            'Human Chat এখনো চালু হয়নি — Supabase-এ BD21-Bot-Supabase-Setup.sql-এর পুরো SQL একবার Run করুন, তারপর রিফ্রেশ দিন। Bot-এর উত্তর ততক্ষণেও চলবে।'));
+          adminChatMsg('warn', 'Chat টেবিল পাওয়া যায়নি — owner SQL Run করা বাকি।');
+          return;
+        }
+        adminChatMsg('', '');
+        adminChatSessionsCache = r.data;
+        box.textContent = '';
+        if (!r.data.length) {
+          box.appendChild(el('p', 'admin-chat-empty', 'এখনো কোনো কাস্টমার Human Chat-এ মেসেজ পাঠায়নি।'));
+          return;
+        }
+        r.data.forEach(function (s) {
+          var b = el('button', 'admin-chat-item');
+          b.type = 'button';
+          b.setAttribute('aria-current', s.id === adminChatSessionId ? 'true' : 'false');
+          var title = el('strong', '', (s.name || 'নাম নেই') + (s.mobile ? ' — ' + s.mobile : ''));
+          if (s.unread_admin > 0) title.appendChild(el('span', 'unread-dot', String(s.unread_admin)));
+          b.appendChild(title);
+          b.appendChild(el('small', '', (s.last_message || '') + '  •  ' + botTimeText(s.last_message_at || s.created_at)));
+          b.addEventListener('click', function () { openAdminChatSession(s); });
+          box.appendChild(b);
+        });
+      }, function () {});
+    loadAdminNotifs(false);
+  }
+  function openAdminChatSession(s) {
+    adminChatSessionId = s.id;
+    document.getElementById('adminChatTitle').textContent =
+      (s.name || 'কাস্টমার') + (s.mobile ? ' — ' + s.mobile : '');
+    loadAdminChat();
+    sbRestAuthed('/rest/v1/chat_messages?select=*&session_id=eq.' + encodeURIComponent(s.id) +
+      '&order=created_at.asc&limit=200')
+      .then(function (r) {
+        var box = document.getElementById('adminChatMsgs');
+        if (!box) return;
+        box.textContent = '';
+        if (r.status !== 200 || !Array.isArray(r.data) || !r.data.length) {
+          box.appendChild(el('p', 'admin-chat-empty', 'এই চ্যাটে এখনো মেসেজ নেই।'));
+          return;
+        }
+        r.data.forEach(function (m) {
+          var row = el('div', 'bot-row ' + (m.sender === 'admin' ? 'me' : m.sender));
+          var bubble = el('div', 'bot-bubble', m.body);
+          row.appendChild(bubble);
+          box.appendChild(row);
+        });
+        box.scrollTop = box.scrollHeight;
+        /* Mark visitor messages read + clear the unread counter. */
+        sbRestAuthed('/rest/v1/chat_messages?session_id=eq.' + encodeURIComponent(s.id) +
+          '&sender=eq.visitor&is_read=eq.false', {
+            method: 'PATCH', prefer: 'return=minimal', body: { is_read: true }
+          });
+        sbRestAuthed('/rest/v1/chat_sessions?id=eq.' + encodeURIComponent(s.id), {
+          method: 'PATCH', prefer: 'return=minimal', body: { unread_admin: 0 }
+        }).then(function () { loadAdminChat(); });
+      }, function () {});
+  }
+  function loadAdminNotifs(announce) {
+    if (!isAdmin()) return;
+    sbRestAuthed('/rest/v1/notifications?select=*&order=created_at.desc&limit=30')
+      .then(function (r) {
+        var box = document.getElementById('adminChatNotifs');
+        if (r.status !== 200 || !Array.isArray(r.data)) {
+          if (box) {
+            box.textContent = '';
+            box.appendChild(el('p', 'admin-chat-empty', 'Notification টেবিল এখনো তৈরি হয়নি — owner SQL Run করুন।'));
+          }
+          return;
+        }
+        var first = !adminNotifSeen;
+        var seen = adminNotifSeen || {};
+        var fresh = [];
+        r.data.forEach(function (n) {
+          if (!first && announce && !seen[n.id] && !n.is_read) fresh.push(n);
+          seen[n.id] = true;
+        });
+        adminNotifSeen = seen;
+        fresh.slice(0, 3).forEach(function (n) {
+          /* New-order already notifies via the order poller;
+             ding + Web Notification here for sms / payment /
+             password reset so Admin is not notified twice. */
+          if (n.type === 'order') return;
+          botDing();
+          var titles = {
+            sms: 'নতুন Human Chat মেসেজ',
+            payment: 'নতুন পেমেন্ট / Add Money অনুরোধ',
+            password_reset: 'পাসওয়ার্ড রিসেট অনুরোধ'
+          };
+          showOrderNotification(titles[n.type] || 'BD21 Hasan Shop', n.text || '', 'bd21-notif-' + n.id);
+        });
+        if (!box) return;
+        box.textContent = '';
+        if (!r.data.length) {
+          box.appendChild(el('p', 'admin-chat-empty', 'এখনো কোনো notification নেই।'));
+          return;
+        }
+        var labels = { sms: 'মেসেজ', order: 'অর্ডার', payment: 'পেমেন্ট', password_reset: 'পাসওয়ার্ড রিসেট' };
+        r.data.forEach(function (n) {
+          var item = el('div', 'admin-notif-item' + (n.is_read ? '' : ' unread'));
+          item.appendChild(document.createTextNode('[' + (labels[n.type] || n.type) + '] ' + (n.text || '')));
+          item.appendChild(el('small', '', botTimeText(n.created_at)));
+          box.appendChild(item);
+        });
+      }, function () {});
+  }
+  /* Background check while Admin is logged in (app/tab open or
+     in background): poll notifications + chat list every 15s,
+     plus Supabase Realtime websocket when available. */
+  function startAdminChatWatch() {
+    if (!isAdmin() || adminChatTimer) return;
+    loadAdminNotifs(false);
+    adminChatTimer = setInterval(function () {
+      if (!isAdmin()) { stopAdminChatWatch(); return; }
+      loadAdminNotifs(true);
+      var panel = document.getElementById('adminChatPanel');
+      if (panel && !panel.hidden && !adminView.hidden) loadAdminChat();
+    }, 15000);
+    botStartRealtime();
+  }
+  function stopAdminChatWatch() {
+    if (adminChatTimer) { clearInterval(adminChatTimer); adminChatTimer = null; }
+    adminNotifSeen = null;
+    if (botRealtimeWs) { try { botRealtimeWs.close(); } catch (e) {} botRealtimeWs = null; }
+  }
+  function botStartRealtime() {
+    if (botRealtimeWs || !window.WebSocket || !session || !session.access_token) return;
+    try {
+      var wsUrl = SB_URL.replace('https://', 'wss://') +
+        '/realtime/v1/websocket?apikey=' + encodeURIComponent(SB_KEY) + '&vsn=1.0.0';
+      var ws = new WebSocket(wsUrl);
+      botRealtimeWs = ws;
+      var ref = 0;
+      ws.onopen = function () {
+        ['chat_messages', 'notifications'].forEach(function (table) {
+          ref++;
+          ws.send(JSON.stringify({
+            topic: 'realtime:public:' + table,
+            event: 'phx_join',
+            payload: {
+              config: {
+                broadcast: { self: false },
+                presence: { key: '' },
+                postgres_changes: [{ event: 'INSERT', schema: 'public', table: table }]
+              },
+              access_token: session.access_token
+            },
+            ref: String(ref)
+          }));
+        });
+        setInterval(function () {
+          if (ws.readyState === 1) {
+            ref++;
+            ws.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(ref) }));
+          }
+        }, 25000);
+      };
+      ws.onmessage = function (ev) {
+        try {
+          var msg = JSON.parse(ev.data);
+          if (msg.event === 'postgres_changes') {
+            loadAdminNotifs(true);
+            var panel = document.getElementById('adminChatPanel');
+            if (panel && !panel.hidden && !adminView.hidden) loadAdminChat();
+          }
+        } catch (e) {}
+      };
+      ws.onclose = function () { if (botRealtimeWs === ws) botRealtimeWs = null; };
+      ws.onerror = function () { try { ws.close(); } catch (e) {} };
+    } catch (e) { botRealtimeWs = null; }
+  }
+  (function adminChatInit() {
+    var refresh = document.getElementById('adminChatRefreshBtn');
+    if (refresh) refresh.addEventListener('click', loadAdminChat);
+    var notifyBtn = document.getElementById('adminChatNotifyBtn');
+    if (notifyBtn) notifyBtn.addEventListener('click', function () {
+      enableOrderNotifications(function (kind, text) { adminChatMsg(kind, text); });
+      botDing();
+    });
+    var readBtn = document.getElementById('adminNotifReadBtn');
+    if (readBtn) readBtn.addEventListener('click', function () {
+      sbRestAuthed('/rest/v1/notifications?is_read=eq.false', {
+        method: 'PATCH', prefer: 'return=minimal', body: { is_read: true }
+      }).then(function () { loadAdminNotifs(false); });
+    });
+    var form = document.getElementById('adminChatReplyForm');
+    if (form) form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var input = document.getElementById('adminChatReplyInput');
+      var text = input.value.trim();
+      if (!text) return;
+      if (!adminChatSessionId) {
+        adminChatMsg('warn', 'আগে বাম দিক থেকে একটি কাস্টমার চ্যাট বেছে নিন।');
+        return;
+      }
+      var btn = document.getElementById('adminChatReplyBtn');
+      btn.disabled = true;
+      sbRestAuthed('/rest/v1/chat_messages', {
+        method: 'POST', prefer: 'return=minimal',
+        body: { session_id: adminChatSessionId, sender: 'admin', body: text.slice(0, 1000) }
+      }).then(function (r) {
+        btn.disabled = false;
+        if (r.status === 201 || r.status === 200 || r.status === 204) {
+          input.value = '';
+          adminChatMsg('ok', 'উত্তর পাঠানো হয়েছে — কাস্টমারের চ্যাটে live যাবে।');
+          var s = adminChatSessionsCache.filter(function (x) { return x.id === adminChatSessionId; })[0];
+          if (s) openAdminChatSession(s);
+        } else {
+          adminChatMsg('err', 'উত্তর পাঠানো যায়নি (সার্ভার উত্তর: ' + r.status + ')।');
+        }
+      }, function () {
+        btn.disabled = false;
+        adminChatMsg('err', 'উত্তর পাঠানো যায়নি — নেটের সমস্যা।');
+      });
+    });
+  })();
+
   /* ----- Reviews: auto submit (public.reviews) + Admin-published
      legacy list (site_settings key='reviews') -----
      Submit inserts straight into the reviews table and the review
@@ -14542,13 +15553,13 @@
     var reviews = (Array.isArray(list) ? list : []).filter(function (r) { return r && r.text; }).slice(0, 6);
     if (!reviews.length) {
       [
-        ['\uE40C', 'কাস্টমার রিভিউ', 'সাবমিট করা রিভিউ সাথে সাথে এখানে দেখায় — কোনো বানানো রিভিউ নয়।'],
-        ['\uE412', 'দ্রুত ডেলিভারি', 'পেমেন্ট যাচাইয়ের পর যত দ্রুত সম্ভব UID-তে ডেলিভারি — অর্ডারের স্ট্যাটাস ট্র্যাকিংয়ে দেখতে পাবেন।'],
-        ['\uE416', 'প্রথম রিভিউটি আপনার হোক', 'অর্ডার সম্পন্ন হলে নিচের ফর্মে সাবমিট করুন — আপনার রিভিউই এখানে সবার আগে দেখাবে।']
+        ['\uE40C', 'কাস্টমার রিভিউ', ''],
+        ['\uE412', 'দ্রুত ডেলিভারি', ''],
+        ['\uE416', 'প্রথম রিভিউটি আপনার হোক', '']
       ].forEach(function (item) {
         var card = el('article', 'review-card');
         card.appendChild(el('div', 'review-stars', item[0]));
-        card.appendChild(el('p', '', item[2]));
+        if (item[2]) card.appendChild(el('p', '', item[2]));
         card.appendChild(el('div', 'rv-name', item[1]));
         grid.appendChild(card);
       });
@@ -14802,7 +15813,7 @@
       nameEl.placeholder = 'যেমন: রাহিম';
       buyEl.value = '';
       buyEl.placeholder = 'লগইন করলে আপনার শেষ কেনাকাটা এখানে অটো আসবে';
-      hint.textContent = '\uE433 লগইন করলে নাম ও শেষ কেনাকাটা অটো আসবে — লগইন ছাড়াও নাম লিখে সাবমিট করতে পারবেন।';
+      hint.textContent = '';
       return;
     }
     nameEl.value = String(customerName() || '').slice(0, 40);
@@ -14810,21 +15821,21 @@
     reviewNameWasAuto = true;
     if (reviewAutoState === 'loading') {
       buyEl.value = 'শেষ কেনাকাটা লোড হচ্ছে…';
-      hint.textContent = '\uE431 অ্যাকাউন্টের নাম অটো বসেছে — শেষ কেনাকাটা লোড হচ্ছে…';
+      hint.textContent = '';
     } else if (reviewAutoState === 'done' && reviewLastBuy) {
       buyEl.value = reviewLastBuy + (reviewLastBuyStatus && reviewLastBuyStatus !== 'completed'
         ? ' (' + (STATUS_BN[reviewLastBuyStatus] || reviewLastBuyStatus) + ')' : '');
       hint.textContent = '';
     } else if (reviewAutoState === 'none') {
       buyEl.value = 'এখনো কেনাকাটা হয়নি';
-      hint.textContent = '\uE431 অ্যাকাউন্টের নাম অটো বসেছে — এই অ্যাকাউন্টে এখনো কোনো কেনাকাটা হয়নি।';
+      hint.textContent = '';
     } else if (reviewAutoState === 'error') {
       buyEl.value = '';
       buyEl.placeholder = 'শেষ কেনাকাটা লোড হয়নি';
-      hint.textContent = '\uE431 অ্যাকাউন্টের নাম অটো বসেছে — শেষ কেনাকাটা লোড হয়নি, তবু রিভিউ সাবমিট করতে পারবেন।';
+      hint.textContent = '';
     } else {
       buyEl.value = '';
-      hint.textContent = '\uE431 অ্যাকাউন্টের নাম অটো বসেছে।';
+      hint.textContent = '';
     }
   }
   function fetchReviewLastBuy(force) {
@@ -15295,7 +16306,7 @@ var BD21_ICON_PATHS = {
     'headphones': '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4" height="6.5" rx="2"/><rect x="17" y="13.5" width="4" height="6.5" rx="2"/><path d="M19.5 20c-.5 1-2 1.5-4.5 1.5"/>',
     'receipt': '<path d="M6 3.5h12V20l-2-1.4L14 20l-2-1.4L10 20l-2-1.4L6 20Z"/><path d="M9 8h6M9 12h6"/>',
     'gamepad': '<path d="M7 8h10a5 5 0 0 1 5 5v1.5a3 3 0 0 1-5.4 1.8L15 14.5H9l-1.6 1.8A3 3 0 0 1 2 14.5V13a5 5 0 0 1 5-5Z"/><path d="M7.5 11v4M5.5 13h4M16 11.5h.01M18.5 14h.01"/>',
-    'rocket': '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9s-2.1-.8-2.9-.1Z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A13.0 13.0 0 0 1 22 2c0 2.7-.9 7.5-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M15 9h.01"/>',
+    'rocket': '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9s-2.1-.8-2.9-.1Z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.5-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M15 9h.01"/>',
     'shirt': '<path d="M8.5 4 4 7l2 3.5L8 9.5V20h8V9.5l2 1L20 7l-4.5-3a3.5 3.5 0 0 1-7 0Z"/>',
     'crosshair': '<circle cx="12" cy="12" r="7.5"/><path d="M12 2.5V6M12 18v3.5M2.5 12H6M18 12h3.5M12 12h.01"/>',
     'pencil': '<path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4Z"/><path d="m14.5 6.5 3 3"/>',
